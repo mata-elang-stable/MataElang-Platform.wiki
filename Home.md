@@ -12,6 +12,7 @@ Installation Step :
 4. [MataElang-MongoDB](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-MongoDB)
 5. [MataElang-Apache_Hadoop](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/5.-Apache-Hadoop)
 6. [MataElang-Confluent](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-Confluent)
-7. [MataElang-Apache_Spark](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Install-Apache-Spark)
+7. [MataElang-Kaspacoresystem](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Install-Kaspacoresystem)
+7. [MataElang-Kaspacoresystem(Docker_version)](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Install-Kaspacoresystem-(Docker-version))
 8. [MataElang-Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Mata-Elang-Dashboard)
 9. [MataElang-Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-Mata-Elang-Stevia)
