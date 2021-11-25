@@ -10,6 +10,7 @@ sudo timedatectl
 The result is
 
 > Local time: Mon 2021-08-23 20:14:02 WIB
+
 >                   Universal time: Mon 2021-08-23 13:14:02 UTC
 >                         RTC time: Mon 2021-08-23 13:14:02
 >                        Time zone: Asia/Jakarta (WIB, +0700)
