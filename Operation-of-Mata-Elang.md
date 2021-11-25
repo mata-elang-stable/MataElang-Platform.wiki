@@ -2,9 +2,9 @@
 
 To Update Snort Rules use these command :
 
-    ```
-    $ sudo ./update-rule.sh
-    ```
+  ```
+  $ sudo ./update-rule.sh
+  ```
 
 再起動手順
 
