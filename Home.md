@@ -2,10 +2,8 @@
 **Mata Elang Platform v1.0**  
 Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for Indonesia. This project was initialized as a private repository in 2018 by  LabJarkomC307 - Politeknik Elektronika Negeri Surabaya. Currently, Mata Elang becomes one of collaboration research between PENS, Universitas Indonesia and BPPT.
 
-Preparation : 
-[Configuring Timezone](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Timezone-and-configuring-NTP-client)
-
 Installation Step :
+0. [Configuring Timezone](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Timezone-and-configuring-NTP-client)
 1. [MataElang-Sensor](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-Mata-Elang-Sensor)
 2. [MataElang-Mosquitto](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-Mosquitto-(MQTT-Broker))
 3. [MataElang-Apache_Cassandra](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/3.-Apache-Cassandra)
