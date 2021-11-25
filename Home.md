@@ -10,11 +10,11 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
     1. [MataElang-Sensor](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-Mata-Elang-Sensor)
 2. Defense Center
     1. [MataElang-Mosquitto](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-Mosquitto-(MQTT-Broker))
-    3. [MataElang-Apache_Cassandra](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/3.-Apache-Cassandra)
-    4. [MataElang-MongoDB](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-MongoDB)
-    5. [MataElang-Apache_Hadoop](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/5.-Apache-Hadoop)
-    6. [MataElang-Confluent](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-Confluent)
-    7. [MataElang-Kaspacoresystem](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Install-Kaspacoresystem)
+    2. [MataElang-Apache_Cassandra](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/3.-Apache-Cassandra)
+    3. [MataElang-MongoDB](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-MongoDB)
+    4. [MataElang-Apache_Hadoop](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/5.-Apache-Hadoop)
+    5. [MataElang-Confluent](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-Confluent)
+    6. [MataElang-Kaspacoresystem](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Install-Kaspacoresystem)
 3. Serve Data
-    8. [MataElang-Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Mata-Elang-Dashboard)
-    9. [MataElang-Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-Mata-Elang-Stevia)
+    1. [MataElang-Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Mata-Elang-Dashboard)
+    2. [MataElang-Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-Mata-Elang-Stevia)
