@@ -14,7 +14,7 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
     3. [Storing Data-MongoDB](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-MongoDB)
     4. [Processing Data-Apache_Hadoop](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/5.-Apache-Hadoop)
     5. [Collecting Data-Confluent](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-Confluent)
-    6. [Processing Data-Kaspacoresystem](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Install-Kaspacoresystem)
+    6. [Processing Data-Kaspacoresystem](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Apache-Spark)
 3. Serve Data
     1. [Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Mata-Elang-Dashboard)
     2. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-Mata-Elang-Stevia)
