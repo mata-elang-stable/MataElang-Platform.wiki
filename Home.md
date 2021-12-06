@@ -9,11 +9,11 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 1. Data Source (Sensor)
     1. [Mata Elang Sensor](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-Mata-Elang-Sensor)
 2. Defense Center
-    1. [CollectingData-Mosquitto](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-Mosquitto-(MQTT-Broker))
+    1. [Collecting Data-Mosquitto](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-Mosquitto-(MQTT-Broker))
     2. [Storing Data-Apache_Cassandra](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/3.-Apache-Cassandra)
     3. [Storing Data-MongoDB](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-MongoDB)
     4. [Processing Data-Apache_Hadoop](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/5.-Apache-Hadoop)
-    5. [Collecting Data-Confluent](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Collecting Data : Confluent)
+    5. [Collecting Data-Confluent](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/CollectingData : Confluent)
     6. [Processing Data-Kaspacoresystem](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Apache-Spark)
 3. Serve Data
     1. [Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Mata-Elang-Dashboard) <br>
