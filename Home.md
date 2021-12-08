@@ -7,7 +7,7 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 ![picture1](https://user-images.githubusercontent.com/89955708/143383083-5f780f4d-9e13-4556-a546-5ab45d8929c1.png)
 
 # Installation Process
-### 1. Setting for all severs
+### 1. The setting for all severs
 
 1.[Configuring Timezone](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Timezone-and-configuring-NTP-client) 
 
