@@ -22,7 +22,7 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 5. [Collecting Data-Confluent](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Confluent)
 6. [Processing Data-Kaspacoresystem](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Apache-Spark)
 
-###3. Serve Data server
+### 3. Serve Data server
 
 1. [Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Mata-Elang-Dashboard) <br>
 2. Processing Data? [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-Mata-Elang-Stevia)
