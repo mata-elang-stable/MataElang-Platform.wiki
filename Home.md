@@ -10,7 +10,8 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 0. [Configuring Timezone](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Timezone-and-configuring-NTP-client) for all severs
 
 ### 1. Data Source server
-    1. [Mata Elang Sensor](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-Mata-Elang-Sensor)
+
+1. [Mata Elang Sensor](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-Mata-Elang-Sensor)
 
 ### 2. Defense Center server
     1. [Mosquitto for Collecting Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-Mosquitto-(MQTT-Broker))
