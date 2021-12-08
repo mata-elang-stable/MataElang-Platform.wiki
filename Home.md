@@ -20,7 +20,7 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 1. [Mosquitto for Collecting Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/3.-Mosquitto-(MQTT-Broker)-for-Collecting-Data)
 2. [Apache_Cassandra for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-Apache-Cassandra-for-Storing-Data)
 3. [MongoDB for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/5.-MongoDB-for-Storing-Data)
-4. [Apache_Hadoop for Processing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-Apache-Hadoop-for-Processing-Data)
+4. [Apache_Hadoop for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-Apache-Hadoop-for-Storing-Data)
 5. [Confluent for Collecting Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Confluent-for-Collecting-Data)
 6. [Apache_Spark (Kaspacoresystem) for Processing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Apache-Spark-for-Processing-Data)
 
