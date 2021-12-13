@@ -1,5 +1,5 @@
 ## Overview
-[Mata Elang Platform v1.0 - HOME](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki)
+[HOME - Mata Elang Platform v1.0](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki)
 
 ## Installation Process
 
