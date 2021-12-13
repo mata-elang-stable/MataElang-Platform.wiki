@@ -21,5 +21,3 @@
 1. [Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-Mata-Elang-Dashboard) <br>
 2. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-Mata-Elang-Stevia)
 * [HOME](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki)
-  * [Sensor](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-Mata-Elang-Sensor)
-    
