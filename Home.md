@@ -18,13 +18,13 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 ### Defense Center server
 
 3. [Mosquitto for Collecting Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/3.-Mosquitto-(MQTT-Broker)-for-Collecting-Data)
-2. [Apache_Cassandra for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-Apache-Cassandra-for-Storing-Data)
-3. [MongoDB for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/5.-MongoDB-for-Storing-Data)
-4. [Apache_Hadoop for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-Apache-Hadoop-for-Storing-Data)
-5. [Confluent for Collecting Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Confluent-for-Collecting-Data)
-6. [Apache_Spark (Kaspacoresystem) for Processing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Apache-Spark-for-Processing-Data)
+4. [Apache_Cassandra for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-Apache-Cassandra-for-Storing-Data)
+5. [MongoDB for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/5.-MongoDB-for-Storing-Data)
+6. [Apache_Hadoop for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-Apache-Hadoop-for-Storing-Data)
+7. [Confluent for Collecting Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Confluent-for-Collecting-Data)
+8. [Apache_Spark (Kaspacoresystem) for Processing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Apache-Spark-for-Processing-Data)
 
 ### Serve Data server
 
-7. [Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-Mata-Elang-Dashboard) <br>
-8. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-Mata-Elang-Stevia)
+9. [Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-Mata-Elang-Dashboard) <br>
+10. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-Mata-Elang-Stevia)
