@@ -1,6 +1,6 @@
 ### Mata Elang Platform v1.0
 -----
-## [Installation Guide](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki)
+## [HOME](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki)
 
 ### Setting for all severs
 1. [Configuring Timezone](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-Timezone-and-configuring-NTP-client) 
