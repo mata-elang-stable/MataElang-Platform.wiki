@@ -1,6 +1,8 @@
 ## Overview
 [HOME](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki)
 
+## [Configuration Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Configuration-Guides)
+
 ## Installation Process
 
 ### Setting for all severs
