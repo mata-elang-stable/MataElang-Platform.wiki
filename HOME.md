@@ -19,8 +19,8 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 4. [Apache_Cassandra for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-Apache-Cassandra-for-Storing-Data)
 5. [MongoDB for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/5.-MongoDB-for-Storing-Data)
 6. [Apache_Hadoop for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-Apache-Hadoop-for-Storing-Data)
-7. [Confluent for Collecting Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Confluent-for-Collecting-Data)
-8. [Apache_Spark (Kaspacoresystem) for Processing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Apache-Spark-for-Processing-Data)
+7. [Kafka for Collecting Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Confluent-for-Collecting-Data)
+8. [Apache_Spark for Processing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Apache-Spark-for-Processing-Data)
 
 ### Serve Data server
 
