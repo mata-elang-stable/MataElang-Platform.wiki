@@ -1,5 +1,5 @@
-## [Installation Guide ‐ Mata Elang Platform v1.0](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki)
-
+### [Installation Guide ‐ Mata Elang Platform v1.0](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki)
+-----
 ### Setting for all severs
 1. [Configuring Timezone](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-Timezone-and-configuring-NTP-client) 
 
@@ -21,4 +21,4 @@
 9. [Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-Mata-Elang-Dashboard) <br>
 10. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-Mata-Elang-Stevia)
 
-## [Configuration Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Configuration-Guides)
+### [Configuration Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Configuration-Guides)
