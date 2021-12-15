@@ -1,4 +1,4 @@
-## Installation Guide ‐ Mata Elang Platform v1.0
+## Mata Elang Platform v1.0
 -----
 ## [Installation Guide](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki)
 
