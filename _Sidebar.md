@@ -23,5 +23,5 @@
 
 9. [Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-Mata-Elang-Dashboard) <br>
 10. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-Mata-Elang-Stevia)
------
-### [Configuration Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Configuration-Guides)
+
+## [Configuration Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Configuration-Guides)
