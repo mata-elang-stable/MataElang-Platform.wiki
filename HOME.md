@@ -11,7 +11,7 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 
 ### Data Source server
 
-2. [Mata Elang Sensor](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-Mata-Elang-Sensor)
+2. [Sensor](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-Mata-Elang-Sensor)
 
 ### Defense Center server
 
