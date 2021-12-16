@@ -28,4 +28,4 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 10. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-Mata-Elang-Stevia)
 
 ## Configuration Guides
-[Configuration Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Configuration-Guides)
+[・ Configuration Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Configuration-Guides)
