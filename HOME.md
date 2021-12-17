@@ -5,10 +5,10 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 ![AWS環境構築ネットワーク図_1 HOME_ver1 drawio](https://user-images.githubusercontent.com/89955708/146322029-5bf86427-ca7a-4192-8bc4-2539acda5b04.png)
 
 ## Installation Process
-### Setting for all severs
+#### Setting for all severs
 1. [Configuring Timezone](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-Timezone-and-configuring-NTP-client) 
 
-### Data Source server
+#### Data Source server
 
 2. [Sensor](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-Mata-Elang-Sensor)
 
