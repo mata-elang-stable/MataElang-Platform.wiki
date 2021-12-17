@@ -12,14 +12,14 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 <a name="headers"/>
 ## Headers
 
-### Setting for all severs
+#### Setting for all severs
 1. [Configuring Timezone](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-Timezone-and-configuring-NTP-client) 
 
-### Data Source server
+#### Data Source server
 
 2. [Sensor](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-Mata-Elang-Sensor)
 
-### Defense Center server
+#### Defense Center server
 
 3. [Mosquitto for Collecting Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/3.-Mosquitto-(MQTT-Broker)-for-Collecting-Data)
 4. [Apache_Cassandra for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-Apache-Cassandra-for-Storing-Data)
@@ -28,7 +28,7 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 7. [Kafka for Collecting Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Kafka-for-Collecting-Data)
 8. [Apache_Spark for Processing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Apache-Spark-for-Processing-Data)
 
-### Serve Data server
+#### Serve Data server
 
 9. [Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-Mata-Elang-Dashboard) <br>
 10. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-Mata-Elang-Stevia)
