@@ -5,7 +5,7 @@
 
 ## Installation process
 ### Setting for all severs
-1. [Configuring Time and Date](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-Configuring-Time-Zone-and-NTP-Client) 
+1. [Configuring the Date and Time](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-Configuring-Time-Zone-and-NTP-Client) 
 
 ### Data Source server
 
