@@ -5,11 +5,11 @@
 
 ## Installation process
 ### Setting for all severs
-1. [Configuring Timezone](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-Configuring-Time-Zone-and-NTP-Client) 
+1. [Configuring Time and Date](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-Configuring-Time-Zone-and-NTP-Client) 
 
 ### Data Source server
 
-2. [Mata Elang Sensor](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-Mata-Elang-Sensor)
+2. [Sensor](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-Sensor)
 
 ### Defense Center server
 
