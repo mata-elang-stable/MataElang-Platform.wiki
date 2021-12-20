@@ -2,7 +2,7 @@
 ## Overview
 Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for Indonesia. This project was initialized as a private repository in 2018 by  LabJarkomC307 - Politeknik Elektronika Negeri Surabaya. Currently, Mata Elang becomes one of collaboration research between PENS, Universitas Indonesia and BPPT.
 
-![AWS環境構築ネットワーク図_1 HOME_ver1 drawio](https://user-images.githubusercontent.com/89955708/146322029-5bf86427-ca7a-4192-8bc4-2539acda5b04.png)
+![HOME](https://user-images.githubusercontent.com/89955708/146713141-4364965a-185d-4706-94f6-5dd1d8d5c6bb.png)
 
 ## Installation Process
 #### Setting for all severs
