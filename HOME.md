@@ -5,8 +5,8 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 ![HOME](https://user-images.githubusercontent.com/89955708/146713141-4364965a-185d-4706-94f6-5dd1d8d5c6bb.png)
 
 ## Installation Process
-Here, as an example, how to set up the Mataelang System with **3 server configurations** is described. 
-Set a static IP for each server referring to the **static IP address in the above figure**, and start the installation process. 
+Here, as an example, how to set up the Mataelang System with **3 server configurations** is described. <br>
+**Set a static IP for each server** referring to the static **IP address in the above figure**, and start the installation process. 
 #### Setting for all severs
 1. [Configuring the Date and Time](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-Configuring-Time-Zone-and-NTP-Client) 
 
