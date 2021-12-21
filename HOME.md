@@ -29,5 +29,4 @@ Set a static IP for each server referring to the **static IP address in the abov
 10. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-Mata-Elang-Stevia)
 
 ## Configuration Guides
-If you want to change the configuration of the server, see Configuration Guides <br>
-[・ Configuration Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Configuration-Guides)
+If you want to change the configuration of the server, see [Configuration Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Configuration-Guides)
