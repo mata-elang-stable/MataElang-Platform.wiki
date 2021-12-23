@@ -14,11 +14,11 @@
 ### Defense Center server
 
 3. [Mosquitto for Collecting Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/3.-Mosquitto-(MQTT-Broker)-for-Collecting-Data)
-4. [Apache_Cassandra for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-Apache-Cassandra-for-Storing-Data)
+4. [Apache Cassandra for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-Apache-Cassandra-for-Storing-Data)
 5. [MongoDB for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/5.-MongoDB-for-Storing-Data)
-6. [Apache_Hadoop for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-Apache-Hadoop-for-Storing-Data)
+6. [Apache Hadoop for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-Apache-Hadoop-for-Storing-Data)
 7. [Kafka for Collecting Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Kafka-for-Collecting-Data)
-8. [Apache_Spark (Kaspacoresystem) for Processing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Apache-Spark-for-Processing-Data)
+8. [Apache Spark (Kaspacoresystem) for Processing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Apache-Spark-for-Processing-Data)
 
 ### Serve Data server
 
