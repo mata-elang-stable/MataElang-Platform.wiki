@@ -6,7 +6,7 @@
 ## Installation process
 
 ### All Servers
-1. [Time Zone and NTP](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.time-zone-and-ntp) 
+1. [Time Zone and NTP](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-time-zone-and-ntp) 
 
 ### Data Source server
 
