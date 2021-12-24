@@ -19,7 +19,6 @@
 |  iface eth1/eth2 inet static  |  TD  |  TD  |
 |   up ip link set eth1 promisc on |  TD  |  TD  |
 |   down ip link set eth1 promisc off  |  TD  |  TD  |
-|  address [IP address/netmask of eht1 (e.g. 172.16.1.8/24)]  |  TD  |  TD  |
 
 # 3. Mosquitto
 ## /etc/snort/rules/local.rules
