@@ -27,4 +27,4 @@
 10. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-stevia)
 
 ## Configuration Guides
-[・ Confifuration Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Configuration-Guides)
+[・ Configuration Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Configuration-Guides)
