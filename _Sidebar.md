@@ -17,7 +17,7 @@
 3. [Mosquitto for Collecting Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/3.-Mosquitto-(MQTT-Broker)-for-Collecting-Data)
 4. [Apache Cassandra for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-Apache-Cassandra-for-Storing-Data)
 5. [MongoDB](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/5.-mongodb)
-6. [Apache Hadoop for Storing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-Apache-Hadoop-for-Storing-Data)
+6. [Hadoop](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-hadoop)
 7. [Kafka for Collecting Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Kafka-for-Collecting-Data)
 8. [Apache Spark (Kaspacoresystem) for Processing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Apache-Spark-for-Processing-Data)
 
