@@ -19,7 +19,7 @@
 5. [MongoDB](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/5.-mongodb)
 6. [Hadoop](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-hadoop)
 7. [Kafka for Collecting Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-Kafka-for-Collecting-Data)
-8. [Apache Spark (Kaspacoresystem) for Processing Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Apache-Spark-for-Processing-Data)
+8. [Spark & KaspaCore](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-spark-&-kaspacore)
 
 ### Serve Data server
 
