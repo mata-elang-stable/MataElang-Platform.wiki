@@ -14,7 +14,7 @@ Here, as an example, we will show you how to set up the Mataelang System with `t
 
 #### Data Source server
 
-2. [Sensor](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-Sensor)
+2. [Snort](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-snort)
 
 #### Defense Center server
 
