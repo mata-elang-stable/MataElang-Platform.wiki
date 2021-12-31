@@ -10,7 +10,7 @@
 
 ### Data Source server
 
-2. [Snort](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-Snort)
+2. [Snort](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-snort)
 
 ### Defense Center server
 
