@@ -8,11 +8,11 @@
 ### All Servers
 1. [Time Zone and NTP](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-time-zone-and-ntp) 
 
-### Data Source server
+### Sensor
 
 2. [Snort](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-snort)
 
-### Defense Center server
+### Defense Center
 
 3. [Mosquitto](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/3.-mosquitto)
 4. [Cassandra](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-cassandra)
@@ -21,7 +21,7 @@
 7. [Kafka](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-kafka)
 8. [Spark & KaspaCore](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-spark-&-kaspacore)
 
-### Serve Data server
+### Dashboard
 
 9. [Kaspa Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-kaspa-dashboard) <br>
 10. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-stevia)
