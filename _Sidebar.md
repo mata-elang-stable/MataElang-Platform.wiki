@@ -14,7 +14,7 @@
 
 ### Defense Center server
 
-3. [Mosquitto for Collecting Data](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/3.-Mosquitto-(MQTT-Broker)-for-Collecting-Data)
+3. [Mosquitto](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/3.-mosquitto)
 4. [Cassandra](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-cassandra)
 5. [MongoDB](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/5.-mongodb)
 6. [Hadoop](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-hadoop)
