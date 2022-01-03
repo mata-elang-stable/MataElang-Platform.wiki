@@ -20,10 +20,7 @@
 6. [Hadoop](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-hadoop)
 7. [Kafka](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-kafka)
 8. [Spark & KaspaCore](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-spark-&-kaspacore)
-
-### Dashboard
-
-9. [Kaspa Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-kaspa-dashboard) <br>
+9. [Kaspa Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-kaspa-dashboard)
 10. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-stevia)
 
 ## Configuration Guides
