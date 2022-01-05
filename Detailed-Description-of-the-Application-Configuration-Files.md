@@ -27,7 +27,7 @@
 ## /etc/cassandra/cassandra.yaml
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-| authenticator | PasswordAuthenticator｜DSE Advanced Securityにおいて認証のバックエンド。|
+| authenticator | PasswordAuthenticator | DSE Advanced Securityにおいて認証のバックエンド。|
 | rpc_address | 0.0.0.0 | クライアント接続用のリッスン・アドレス。すべての構成済みインターフェイスをリッスンします。|
 | broadcast_rpc_address | localhost | ドライバーやその他のノードにブロードキャストするRPCアドレス。rpc_addressまたはrpc_interfaceが0.0.0.0に設定されている場合、このプロパティを設定する必要があります|
 
