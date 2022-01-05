@@ -17,18 +17,30 @@
 ## /etc/network/interfaces
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-|  auto eth1/eth2 |  TD  |  TD  |
-|  iface eth1/eth2 inet static  |  TD  |  TD  |
-|   up ip link set eth1 promisc on |  TD  |  TD  |
-|   down ip link set eth1 promisc off  |  TD  |  TD  |
+| auto [NIC] |  (e.g. eth1)  |  インターフェイス名  |
+| iface  [NIC] inet static  |  (e.g. eth1)  |  インターフェイスの定義  静的IPに設定|
+| up | - | インターフェース起動後に実行されるコマンド。  |
+| down | - |  インターフェース停止前に実行されるコマンド  |
+|ip link set [NIC] promisc on| (e.g. eth1) | em1 のプロミスキャスモードを有効にする (ip command)|
 
-# 3. Mosquitto
-## /etc/snort/rules/local.rules
 # 4. Apache Cassandra
 ## /etc/cassandra/cassandra.yaml
+|  Configuration |  value  |  Description  |
+| ---- | ---- | ---- |
+| authenticator | PasswordAuthenticator｜DSE Advanced Securityにおいて認証のバックエンド。|
+| rpc_address | 0.0.0.0 | クライアント接続用のリッスン・アドレス。すべての構成済みインターフェイスをリッスンします。|
+| broadcast_rpc_address | localhost | ドライバーやその他のノードにブロードキャストするRPCアドレス。rpc_addressまたはrpc_interfaceが0.0.0.0に設定されている場合、このプロパティを設定する必要があります|
+
 # 5. MongoDB
 ## /etc/mongod.conf
+|  Configuration |  value  |  Description  |
+| ---- | ---- | ---- |
+
+
 ## /home/[USERNAME]/Work_Hadoop/etc/hadoop/hadoop-env.sh
+|  Configuration |  value  |  Description  |
+| ---- | ---- | ---- |
+
 ## /home/[USERNAME]/hadoop/etc/hadoop/core-site.xml 
 ## /home/[USERNAME]/hadoop/etc/hadoop/hdfs-site.xml
 ## /home/[USERNAME]/hadoop/etc/hadoop/mapred-site.xml
