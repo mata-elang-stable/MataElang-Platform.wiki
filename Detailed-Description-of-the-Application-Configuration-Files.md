@@ -35,13 +35,13 @@
 ## /etc/mongod.conf
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-| net: | - | net section / 外部からmongoDBへアクセスできるようにネットワークを設定する |
+| net: | - | net section :: 外部からmongoDBへアクセスできるようにネットワークを設定する |
 | port: [port number] | 27017 | 27017 for mongod (if not a shard member or a config server member) or mongos instance |
 | bindIp: [IP address] | 0.0.0.0 | 全てのIPアドレスをリッスンする　|
-| replication: | - | replication section / レプリカセットを作成するための設定 |
+| replication: | - | replication section :: レプリカセットを作成するための設定 |
 | replSetName: [replica set name] | rs0 | The name of the replica set that the mongod is part of. All hosts in the replica set must have the same set name. |
-| security: | - | security section / セキュリティの設定 |
-| authorization: [enabled/disabled] | enabled | A user can access only the database resources and actions for which they have been granted privileges. |
+| security: | - | security section :: セキュリティの設定 |
+| authorization: [enabled/disabled] | enabled | A user can access only the database resources and actions for which they have been granted privileges./ ユーザーは、権限を付与されたデータベースリソースとアクションにのみアクセスすることができます。 |
 
 *Reference : https://docs.mongodb.com/manual/reference/configuration-options/#configuration-file*
 
@@ -49,12 +49,16 @@
 ## ~/Work_Kafka/docker-compose.yml
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-| KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://broker:29092,PLAINTEXT_HOST://[Kafka Server]:9092 | (e.g. 172.16.2.40) | |
+| KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://broker:29092,PLAINTEXT_HOST://[Kafka Server]:9092 | (e.g. 172.16.2.40) |This will allow you to access Kafka from outside the container by advertising the location of Kafka on the Docker host./ Dockerホスト上のKafkaの場所を宣伝することで、コンテナ外からKafkaにアクセスできるようになります。 |
+
+*Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
 
 ## ~/Work_Kafka/connector.json
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
 |"connect.mqtt.hosts" : "tcp://[MQTT server]:1883",| (e.g. 172.16.2.30) | Set a private IP to connect the MQTT server. |
+
+*
 
 # 8. Apache Spark
 ## usr/local/spark/conf/spark-env.sh
