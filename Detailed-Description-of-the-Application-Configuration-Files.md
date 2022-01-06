@@ -46,6 +46,11 @@
 *Reference : https://docs.mongodb.com/manual/reference/configuration-options/#configuration-file*
 
 # 7.Kafka
+## ~/Work_Kafka/docker-compose.yml
+|  Configuration |  value  |  Description  |
+| ---- | ---- | ---- |
+| KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://broker:29092,PLAINTEXT_HOST://[Kafka Server]:9092 | (e.g. 172.16.2.40) | |
+
 ## ~/Work_Kafka/connector.json
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
