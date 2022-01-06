@@ -45,6 +45,12 @@
 
 *Reference : https://docs.mongodb.com/manual/reference/configuration-options/#configuration-file*
 
+# 7.Kafka
+## ~/Work_Kafka/connector.json
+|  Configuration |  value  |  Description  |
+| ---- | ---- | ---- |
+|"connect.mqtt.hosts" : "tcp://[IP address]:1883",| (e.g. 172.16.2.30) | Set a private IP to connect the MQTT server. |
+
 # 8. Apache Spark
 ## usr/local/spark/conf/spark-env.sh
 |  Configuration |  value  |  Description  |
@@ -57,9 +63,23 @@
 *Reference : https://spark.apache.org/docs/latest/spark-standalone.html*
 
 ## ~/Work_Spark/KaspaCoreSystem/src/main/resources/application.conf 
+
 ## ~/Work_Spark/KaspaCoreSystem/src/main/scala/me/mamotis/kaspacore/jobs/DataStream.scala
+|  Configuration |  value  |  Description  |
+| ---- | ---- | ---- |
+|val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "mongodb://[MongoDB User]:[MongoDB Password]@[IP address]:27017/stevia.event?replicaSet=rs0&authSource=admin"))| (e.g. 172.16.2.80) |Set a private IP to connect the MongoDB Server. |
+| .foreach(writerMongoSig("mongodb://[MongoDB User]:[MongoDB Password]@[IP address]:27017/stevia.event1s?replicaSet=rs0&authSource=admin"))| (e.g. 172.16.2.80) | Set a private IP to connect the mongoDB server.|
+
 # 9. Kaspa Dashboard
-## ~/dashboard/docker-compose.yml
 ## ~/dashboard/KaspaServices/kaspaservices.env
+|  Configuration |  value  |  Description  |
+| ---- | ---- | ---- |
+| CASSANDRA_USERNAME=[Cassandra User]| - | set ID to login cassandra |
+| CASSANDRA_PASSWORD=[Cassandra Password]| - | set password to login cassandra | 
+| CASSANDRA_CLUSTER_HOST=[IP address]| (e.g. 172.16.2.70) | Set a private IP to connect the cassandra server. |
+
 # 10. Stevia
 ## ~/stevia/resources/values.js
+|  Configuration |  value  |  Description  |
+| ---- | ---- | ---- |
+| mongoUrl: mongodb://[MongoDB User]:[MongoDB Password]@[IP address]:27017/,| (e.g. 172.16.2.80)| Set a private IP to connect the mongoDB server |
