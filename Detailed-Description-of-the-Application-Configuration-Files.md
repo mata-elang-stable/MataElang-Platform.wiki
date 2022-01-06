@@ -35,24 +35,22 @@
 ## /etc/mongod.conf
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
+| net: | - | net section / 外部からmongoDBへアクセスできるようにネットワークを設定する |
+| port: [port number] | 27017 | 27017 for mongod (if not a shard member or a config server member) or mongos instance |
+| bindIp: [IP address] | 0.0.0.0 | 全てのIPアドレスをリッスンする　|
+| replication: | - | レプリカセットを作成するための設定 |
+| replSetName: [replica set name] | rs0 | The name of the replica set that the mongod is part of. All hosts in the replica set must have the same set name. |
+| security: | - | セキュリティの設定 |
+| authorization: [enabled/disabled] | enabled | A user can access only the database resources and actions for which they have been granted privileges. |
 
+*Reference : https://docs.mongodb.com/manual/reference/configuration-options/#configuration-file*
 
-## /home/[USERNAME]/Work_Hadoop/etc/hadoop/hadoop-env.sh
+# 8. Apache Spark
+## usr/local/spark/conf/spark-env.sh
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
 
-## /home/[USERNAME]/hadoop/etc/hadoop/core-site.xml 
-## /home/[USERNAME]/hadoop/etc/hadoop/hdfs-site.xml
-## /home/[USERNAME]/hadoop/etc/hadoop/mapred-site.xml
-## /home/[USERNAME]/hadoop/etc/hadoop/yarn-site.xml 
-# 6. Apache Hadoop
-## /home/[USERNAME]/.bashrc
-# 7. Kafka
-## ~/Work_Kafka/docker-compose.yml
-## ~/Work_Kafka/connector.json
-# 8. Apache Spark
-## ~/.bashrc
-## usr/local/spark/conf/spark-env.sh
+
 ## ~/Work_Spark/KaspaCoreSystem/src/main/resources/application.conf 
 ## ~/Work_Spark/KaspaCoreSystem/src/main/scala/me/mamotis/kaspacore/jobs/DataStream.scala
 # 9. Kaspa Dashboard
