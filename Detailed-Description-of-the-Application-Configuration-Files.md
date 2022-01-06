@@ -19,8 +19,8 @@
 | ---- | ---- | ---- |
 | auto [NIC] |  (e.g. eth1)  |  インターフェイス名  |
 | iface  [NIC] inet static  |  (e.g. eth1)  |  インターフェイスの定義  静的IPに設定|
-| up | - | インターフェース起動後に実行されるコマンド。  |
-| down | - |  インターフェース停止前に実行されるコマンド  |
+| up [ip command]| - | インターフェース起動後に実行されるコマンド。  |
+| down [ip command] | - |  インターフェース停止前に実行されるコマンド  |
 |ip link set [NIC] promisc on| (e.g. eth1) | em1 のプロミスキャスモードを有効にする (ip command)|
 
 # 4. Apache Cassandra
@@ -49,7 +49,12 @@
 ## usr/local/spark/conf/spark-env.sh
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
+| SPARK_MASTER_HOST=[IP address] | localhost | Bind the master to a specific hostname or IP address, for example a public one. |
+| SPARK_MASTER_PORT=[Port number] | 7077 | Start the master on a different port (default: 7077). |
+| SPARK_PUBLIC_DNS=[Public Address of Spark Server] | (e.g. 172.16.2.50) | The public DNS name of the Spark master and workers (default: none). |
+| SPARK_WORKER_OPTS=-Dspark.worker.cleanup.enabled=[true/false] |true | Configuration properties that apply only to the worker in the form "-Dx=y" (default: none). Enable periodic cleanup of worker / application directories. Note that this only affects standalone mode, as YARN works differently. Only the directories of stopped applications are cleaned up. This should be enabled if spark.shuffle.service.db.enabled is "true" |
 
+*Reference : https://spark.apache.org/docs/latest/spark-standalone.html*
 
 ## ~/Work_Spark/KaspaCoreSystem/src/main/resources/application.conf 
 ## ~/Work_Spark/KaspaCoreSystem/src/main/scala/me/mamotis/kaspacore/jobs/DataStream.scala
