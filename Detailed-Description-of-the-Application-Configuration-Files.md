@@ -2,11 +2,11 @@
 ## /etc/ntp.conf
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-|  restrict [your network address] mask [your netmask] |  (e.g. 172.20.1.0) / (e.g. 255.255.255.0) | NTP通信を許可するためのアクセスリスト |
+|  restrict [your network address] mask [your netmask] |  (e.g. 172.20.1.0) / (e.g. 255.255.255.0) | NTP通信を許可するためのアクセスリストにネットワークアドレスを追加する |
 |  nomodify  (option)  |  127.127.1.0  |  時刻問い合わせに応答するが、時刻の変更要求などは無視する  |
 |  notrap (option)  |  127.127.1.0   |  ntpdc 制御メッセージプロトコルトラップを防ぐ  |
 |  server [IP address of the server] prefer  |  127.127.1.0  |   時刻を同期する上位NTPサーバーを指定  |
-|  fudge [IP address of the server] stratum 10  | 127.127.1.0 |  指定したホスト（たいていは自分自身）のハードウェア時計を読み込む。(外部の NTP サーバーを参照するなら、コメントアウトでも OK。） Strumが10番目と優先度は低く、最終手段としてハードウェアの時計を読み込む設定  |
+|  fudge [IP address of the server] stratum 10  | 127.127.1.0 |  指定したホスト（たいていは自分自身）のハードウェア時計を読み込む。Strumが10番目と優先度は低く、最終手段としてハードウェアの時計を読み込む設定　(外部の NTP サーバーを参照するなら、コメントアウトでも OK。）   |
 
 ## /etc/systemd/timesyncd.conf
 |  Configuration |  value  |  Description  |
@@ -17,11 +17,11 @@
 ## /etc/network/interfaces
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-| auto [NIC] |  (e.g. eth1)  |  インターフェイス名  |
+| auto [NIC] |  (e.g. eth1)  |  NICを設定する  |
 | iface  [NIC] inet static  |  (e.g. eth1)  |  インターフェイスの定義  静的IPに設定|
-| up [ip command]| - | インターフェース起動後に実行されるコマンド。  |
-| down [ip command] | - |  インターフェース停止前に実行されるコマンド  |
-|ip link set [NIC] promisc on| (e.g. eth1) | em1 のプロミスキャスモードを有効にする (ip command)|
+| up -ip command- | - | インターフェース起動後に実行されるコマンド。  |
+| down -ip command- | - |  インターフェース停止前に実行されるコマンド  |
+|ip link set [NIC] promisc on| (e.g. eth1) | ip command. 指定したNICのプロミスキャスモードを有効にする |
 
 # 4. Apache Cassandra
 ## /etc/cassandra/cassandra.yaml
@@ -49,7 +49,7 @@
 ## ~/Work_Kafka/connector.json
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-|"connect.mqtt.hosts" : "tcp://[IP address]:1883",| (e.g. 172.16.2.30) | Set a private IP to connect the MQTT server. |
+|"connect.mqtt.hosts" : "tcp://[MQTT server]:1883",| (e.g. 172.16.2.30) | Set a private IP to connect the MQTT server. |
 
 # 8. Apache Spark
 ## usr/local/spark/conf/spark-env.sh
@@ -84,13 +84,13 @@
 | CASSANDRA_USERNAME = "[Cassandra User]" | - | |
 | CASSANDRA_PASSWORD = "[Cassandra Password]"| - | |
 | CASSANDRA_KEYSPACE = "kaspa" | - | |
-| MONGODB_URI = "mongodb://<MongoDB User>:<MongoDB Password>@[MongoDB Server]:27017/stevia?replicaSet=rs0&authSource=admin"| (e.g. 172.16.2.80) | |
+| MONGODB_URI = "mongodb://[MongoDB User]:[MongoDB Password]@[MongoDB Server]:27017/stevia?replicaSet=rs0&authSource=admin"| (e.g. 172.16.2.80) | |
 
 ## ~/Work_Spark/KaspaCoreSystem/src/main/scala/me/mamotis/kaspacore/jobs/DataStream.scala
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-|val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "mongodb://[MongoDB User]:[MongoDB Password]@[IP address]:27017/stevia.event?replicaSet=rs0&authSource=admin"))| (e.g. 172.16.2.80) |Set a private IP to connect the MongoDB Server. |
-| .foreach(writerMongoSig("mongodb://[MongoDB User]:[MongoDB Password]@[IP address]:27017/stevia.event1s?replicaSet=rs0&authSource=admin"))| (e.g. 172.16.2.80) | Set a private IP to connect the mongoDB server.|
+|val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "mongodb://[MongoDB User]:[MongoDB Password]@[MongoDB Server]:27017/stevia.event?replicaSet=rs0&authSource=admin"))| (e.g. 172.16.2.80) |Set a private IP to connect the MongoDB Server. |
+| .foreach(writerMongoSig("mongodb://[MongoDB User]:[MongoDB Password]@[mongoDB server]:27017/stevia.event1s?replicaSet=rs0&authSource=admin"))| (e.g. 172.16.2.80) | Set a private IP to connect the mongoDB server.|
 
 # 9. Kaspa Dashboard
 ## ~/dashboard/KaspaServices/kaspaservices.env
@@ -98,10 +98,10 @@
 | ---- | ---- | ---- |
 | CASSANDRA_USERNAME=[Cassandra User]| - | set ID to login cassandra |
 | CASSANDRA_PASSWORD=[Cassandra Password]| - | set password to login cassandra | 
-| CASSANDRA_CLUSTER_HOST=[IP address]| (e.g. 172.16.2.70) | Set a private IP to connect the cassandra server. |
+| CASSANDRA_CLUSTER_HOST=[cassandra server]| (e.g. 172.16.2.70) | Set a private IP to connect the cassandra server. |
 
 # 10. Stevia
 ## ~/stevia/resources/values.js
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-| mongoUrl: mongodb://[MongoDB User]:[MongoDB Password]@[IP address]:27017/,| (e.g. 172.16.2.80)| Set a private IP to connect the mongoDB server |
+| mongoUrl: mongodb://[MongoDB User]:[MongoDB Password]@[mongoDB server]:27017/,| (e.g. 172.16.2.80)| Set a private IP to connect the mongoDB server |
