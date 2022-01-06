@@ -75,15 +75,15 @@
 | SPARK_APP_NAME = "Kaspa Core System Ultimate" | - | |
 | SPARK_APP_ID = "KaspaCoreUltimate" | - | |
 | SPARK_CASSANDRA_CONNECTION_HOST = "[Cassandra Server]"| (e.g. 172.16.2.70) | |
-| GEOIP_PATH = "hdfs://localhost:9000/user/<username>/file/maxmind/GeoLite2-City.mmdb" | - | |
+| GEOIP_PATH = "hdfs://localhost:9000/user/[username]/file/maxmind/GeoLite2-City.mmdb" | - | |
 | GEOIP_FILENAME = "GeoLite2-City.mmdb" | - | |
-| HADOOP_EVENT_FILE_PATH = "hdfs://localhost:9000/user/<username>/kaspa/" | | |
-| HADOOP_SCHEMA_FILE_PATH = "hdfs://localhost:9000/user/<username>/schema/raw_kaspa/schema.json" | | |
-| CHECKPOINT_LOCATION = "hdfs://localhost:9000/user/<username>/kaspa-checkpoint/" | | |
-| KAFKA_CHECKPOINT_LOCATION = "hdfs://localhost:9000/user/<username>/kafka-checkpoint/" | | |
-| CASSANDRA_USERNAME = "<Cassandra User>" | | |
-| CASSANDRA_PASSWORD = "<Cassandra Password>"| | |
-| CASSANDRA_KEYSPACE = "kaspa" | | |
+| HADOOP_EVENT_FILE_PATH = "hdfs://localhost:9000/user/[username]/kaspa/" | - | |
+| HADOOP_SCHEMA_FILE_PATH = "hdfs://localhost:9000/user/[username]/schema/raw_kaspa/schema.json" | - | |
+| CHECKPOINT_LOCATION = "hdfs://localhost:9000/user/[username]/kaspa-checkpoint/" | - | |
+| KAFKA_CHECKPOINT_LOCATION = "hdfs://localhost:9000/user/[username]/kafka-checkpoint/" | - | |
+| CASSANDRA_USERNAME = "[Cassandra User]" | - | |
+| CASSANDRA_PASSWORD = "[Cassandra Password]"| - | |
+| CASSANDRA_KEYSPACE = "kaspa" | - | |
 | MONGODB_URI = "mongodb://<MongoDB User>:<MongoDB Password>@[MongoDB Server]:27017/stevia?replicaSet=rs0&authSource=admin"| (e.g. 172.16.2.80) | |
 
 ## ~/Work_Spark/KaspaCoreSystem/src/main/scala/me/mamotis/kaspacore/jobs/DataStream.scala
