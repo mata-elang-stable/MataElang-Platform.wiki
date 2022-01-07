@@ -18,7 +18,7 @@
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
 | auto [NIC] |  (e.g. eth1)  |  NICを設定する  |
-| iface  [NIC] inet static  |  (e.g. eth1)  |  インターフェイスの定義  静的IPに設定|
+| iface  [NIC] inet static  |  (e.g. eth1)  |  インターフェイスの定義。静的IPに設定|
 | up -ip command- | - | インターフェース起動後に実行されるコマンド。  |
 | down -ip command- | - |  インターフェース停止前に実行されるコマンド  |
 |ip link set [NIC] promisc on| (e.g. eth1) | ip command. 指定したNICのプロミスキャスモードを有効にする |
@@ -40,7 +40,7 @@
 | bindIp: [IP address] | 0.0.0.0 | 全てのIPアドレスをリッスンする　|
 | replication: | - | replication section :: レプリカセットを作成するための設定 |
 | replSetName: [replica set name] | rs0 | The name of the replica set that the mongod is part of. All hosts in the replica set must have the same set name. mongodが所属するレプリカセットの名前です。レプリカセットに含まれる全てのホストは同じセット名でなければなりません。|
-| security: | - | security section :: セキュリティの設定 |
+| security: | - | security section :: アクセスを制限する |
 | authorization: [enabled/disabled] | enabled | A user can access only the database resources and actions for which they have been granted privileges./ ユーザーは、権限を付与されたデータベースリソースとアクションにのみアクセスすることができます。 |
 
 *Reference : https://docs.mongodb.com/manual/reference/configuration-options/#configuration-file*
