@@ -11,8 +11,8 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 | ------- | -------------- |
 | MQ      | 172.16.2.30/24 |
 | Kafka   | 172.16.2.40/24 |
-| Spak    | 172.16.2.50/24 |
-| Hadoop  | 172.16.2.60/24 |
+| Spark & Hadoop | 172.16.2.50/24 |
+| (n/a) | 172.16.2.60/24 |
 | Cassandra | 172.16.2.70/24 |
 | MongoDB  | 172.16.2.80/24 |
 | Kaspa   | 172.16.2.100/24 |
