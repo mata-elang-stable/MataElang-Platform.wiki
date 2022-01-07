@@ -18,7 +18,7 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 | Kaspa   | 172.16.2.100/24 |
 | Stevia  | 172.16.2.105/24 |
 | ELK  | 172.16.2.110/24 |
-| Snort | 172.16.2.150/24 |
+| Snort | 172.16.1.8/24 <br> 172.16.2.24/24 |
 
 ## Installation Process
 
