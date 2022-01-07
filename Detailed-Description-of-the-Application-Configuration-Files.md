@@ -56,18 +56,18 @@
 ## ~/Work_Kafka/connector.json
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-|"connect.mqtt.hosts" : "tcp://[MQTT server]:1883",| (e.g. 172.16.2.30) | Set a private IP to connect the MQTT server. |
+|"connect.mqtt.hosts" : "tcp://[MQTT server]:1883",| (e.g. 172.16.2.30) | Contains the MQTT connection end points. Set a private IP to connect the MQTT server. MQTT接続のエンドポイントを含みます|
 
-*
+*Reference: https://docs.lenses.io/4.3/integrations/connectors/stream-reactor/sources/mqttsourceconnector/#options*
 
 # 8. Apache Spark
 ## usr/local/spark/conf/spark-env.sh
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-| SPARK_MASTER_HOST=[IP address] | localhost | Bind the master to a specific hostname or IP address, for example a public one. |
-| SPARK_MASTER_PORT=[Port number] | 7077 | Start the master on a different port (default: 7077). |
-| SPARK_PUBLIC_DNS=[Public Address of Spark Server] | (e.g. 172.16.2.50) | The public DNS name of the Spark master and workers (default: none). |
-| SPARK_WORKER_OPTS=-Dspark.worker.cleanup.enabled=[true/false] |true | Configuration properties that apply only to the worker in the form "-Dx=y" (default: none). Enable periodic cleanup of worker / application directories. Note that this only affects standalone mode, as YARN works differently. Only the directories of stopped applications are cleaned up. This should be enabled if spark.shuffle.service.db.enabled is "true" |
+| SPARK_MASTER_HOST=[IP address] | localhost | Bind the master to a specific hostname or IP address, for example a public one. マスターを特定のホスト名またはIPアドレス（例えば公開されているもの）にバインドします。|
+| SPARK_MASTER_PORT=[Port number] | 7077 | Start the master on a different port (default: 7077).マスターを別のポートで起動する（デフォルト：7077）。 |
+| SPARK_PUBLIC_DNS=[Public Address of Spark Server] | (e.g. 172.16.2.50) | The public DNS name of the Spark master and workers (default: none). SparkマスターとワーカーのパブリックDNS名（デフォルト：なし）。|
+| SPARK_WORKER_OPTS=-Dspark.worker.cleanup.enabled=[true/false] |true | Configuration properties that apply only to the worker in the form "-Dx=y" (default: none). Enable periodic cleanup of worker / application directories. Note that this only affects standalone mode, as YARN works differently. Only the directories of stopped applications are cleaned up. This should be enabled if spark.shuffle.service.db.enabled is "true" Dx=y" の形式でワーカーにのみ適用される設定プロパティ (デフォルト: なし)。Worker / アプリケーションディレクトリの定期的なクリーンアップを有効にします。YARN は異なる動作をするので、これはスタンドアロン・モードのみに影響することに注意してください。停止したアプリケーションのディレクトリのみがクリーンアップされます。spark.shuffle.service.db.enabled が "true" の場合、この機能を有効にする必要があります。|
 
 *Reference : https://spark.apache.org/docs/latest/spark-standalone.html*
 
@@ -98,8 +98,8 @@
 ## ~/Work_Spark/KaspaCoreSystem/src/main/scala/me/mamotis/kaspacore/jobs/DataStream.scala
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-|val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "mongodb://[MongoDB User]:[MongoDB Password]@[MongoDB Server]:27017/stevia.event?replicaSet=rs0&authSource=admin"))| (e.g. 172.16.2.80) |Set a private IP to connect the MongoDB Server. |
-| .foreach(writerMongoSig("mongodb://[MongoDB User]:[MongoDB Password]@[mongoDB server]:27017/stevia.event1s?replicaSet=rs0&authSource=admin"))| (e.g. 172.16.2.80) | Set a private IP to connect the mongoDB server.|
+|val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "mongodb://[MongoDB User]:[MongoDB Password]@[MongoDB Server]:27017/stevia.event?replicaSet=rs0&authSource=admin"))| (e.g. 172.16.2.80) | Writes to MongoDB. Set a private IP to connect the MongoDB Server. mongoDBへの書き込み処理|
+| .foreach(writerMongoSig("mongodb://[MongoDB User]:[MongoDB Password]@[mongoDB server]:27017/stevia.event1s?replicaSet=rs0&authSource=admin"))| (e.g. 172.16.2.80) | JavaScript function to apply to each document from the cursor. Override the abstract method. set the private IP to connect to the mongoDB server. カーソルから各文書に適用するJavaScript関数です。 抽象メソッドをオーバーライドします。mongoDBサーバーに接続するためのプライベートIPを設定します。|
 
 # 9. Kaspa Dashboard
 ## ~/dashboard/KaspaServices/kaspaservices.env
@@ -107,10 +107,10 @@
 | ---- | ---- | ---- |
 | CASSANDRA_USERNAME=[Cassandra User]| - | set ID to login cassandra |
 | CASSANDRA_PASSWORD=[Cassandra Password]| - | set password to login cassandra | 
-| CASSANDRA_CLUSTER_HOST=[cassandra server]| (e.g. 172.16.2.70) | Set a private IP to connect the cassandra server. |
+| CASSANDRA_CLUSTER_HOST=[cassandra server]| (e.g. 172.16.2.70) | Configure the host to use the Cassandra cluster カサンドラのクラスターを利用するために、ホストを設定します|
 
 # 10. Stevia
 ## ~/stevia/resources/values.js
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-| mongoUrl: mongodb://[MongoDB User]:[MongoDB Password]@[mongoDB server]:27017/,| (e.g. 172.16.2.80)| Set a private IP to connect the mongoDB server |
+| mongoUrl: mongodb://[MongoDB User]:[MongoDB Password]@[mongoDB server]:27017/,| (e.g. 172.16.2.80)| Set a private IP to connect the mongoDB server mongoDBサーバーに接続するためのプライベートIPを設定します。|
