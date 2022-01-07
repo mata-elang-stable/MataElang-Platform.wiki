@@ -36,10 +36,10 @@
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
 | net: | - | net section :: 外部からmongoDBへアクセスできるようにネットワークを設定する |
-| port: [port number] | 27017 | 27017 for mongod (if not a shard member or a config server member) or mongos instance |
+| port: [port number] | 27017 | 27017 for mongod (if not a shard member or a config server member) or mongos instance / mongodの27017（シャードメンバーまたはコンフィグサーバーメンバーでない場合）またはmongosインスタンス|
 | bindIp: [IP address] | 0.0.0.0 | 全てのIPアドレスをリッスンする　|
 | replication: | - | replication section :: レプリカセットを作成するための設定 |
-| replSetName: [replica set name] | rs0 | The name of the replica set that the mongod is part of. All hosts in the replica set must have the same set name. |
+| replSetName: [replica set name] | rs0 | The name of the replica set that the mongod is part of. All hosts in the replica set must have the same set name. mongodが所属するレプリカセットの名前です。レプリカセットに含まれる全てのホストは同じセット名でなければなりません。|
 | security: | - | security section :: セキュリティの設定 |
 | authorization: [enabled/disabled] | enabled | A user can access only the database resources and actions for which they have been granted privileges./ ユーザーは、権限を付与されたデータベースリソースとアクションにのみアクセスすることができます。 |
 
