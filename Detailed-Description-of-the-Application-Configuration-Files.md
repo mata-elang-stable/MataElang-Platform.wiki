@@ -2,7 +2,7 @@
 ## /etc/ntp.conf
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-|  restrict [your network address] mask [your netmask] |  (e.g. 172.20.1.0) / (e.g. 255.255.255.0) | NTP通信を許可するためのアクセスリストにネットワークアドレスを追加する |
+|  restrict [your network address] mask [your netmask]　(option) |  (e.g. 172.20.1.0) / (e.g. 255.255.255.0) | NTP通信を許可するためのアクセスリストにネットワークアドレスを追加する。nomodify:時刻問い合わせに応答するが、時刻の変更要求などは無視する 。notrap:制御メッセージプロトコルトラップを防ぐ|
 |  nomodify  (option)  |  127.127.1.0  |  時刻問い合わせに応答するが、時刻の変更要求などは無視する  |
 |  notrap (option)  |  127.127.1.0   |  ntpdc 制御メッセージプロトコルトラップを防ぐ  |
 |  server [IP address of the server] prefer  |  127.127.1.0  |   時刻を同期する上位NTPサーバーを指定  |
