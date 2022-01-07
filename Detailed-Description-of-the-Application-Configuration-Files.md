@@ -82,12 +82,12 @@
 ## ~/dashboard/KaspaServices/kaspaservices.env
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-| CASSANDRA_USERNAME=[Cassandra User]| - | set ID to login cassandra |
-| CASSANDRA_PASSWORD=[Cassandra Password]| - | set password to login cassandra | 
-| CASSANDRA_CLUSTER_HOST=[cassandra server]| 172.16.2.70 | Configure the host to use the Cassandra cluster カサンドラのクラスターを利用するために、ホストを設定します|
+| CASSANDRA_USERNAME=[Cassandra User]| user | set ID to login cassandra |
+| CASSANDRA_PASSWORD=[Cassandra Password]| password | set password to login cassandra | 
+| CASSANDRA_CLUSTER_HOST=[cassandra server]| 172.16.2.70 | IP address of the Cassandra server |
 
 # 10. Stevia
 ## ~/stevia/resources/values.js
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-| mongoUrl: mongodb://[MongoDB User]:[MongoDB Password]@[mongoDB server]:27017/,| 172.16.2.80 | Set a private IP to connect the mongoDB server mongoDBサーバーに接続するためのプライベートIPを設定します。|
+| mongoUrl: [Connection URL of MongoDB] | mongodb://user:password@172.16.2.80:27017/ | mongoDBから読み込むための接続URL|
