@@ -2,23 +2,23 @@
 ## /etc/ntp.conf
 |  Configuration | Sample value  |  Description  |
 | ---- | ---- | ---- |
-|  restrict [your network address] mask [your netmask] [option] |  172.20.1.0 / 255.255.255.0 | NTP通信を許可するためのアクセスリストにネットワークアドレスを追加する。<br>----<br>option:<br>&nbsp; &nbsp; nomodify: &nbsp; &nbsp; 時刻問い合わせに応答するが、時刻の変更要求などは無視する 。<br> &nbsp; &nbsp; notrap:  &nbsp; &nbsp; 制御メッセージプロトコルトラップを防ぐ|
-|  server [IP address of the server] prefer  |  127.127.1.0  |   時刻を同期する上位NTPサーバーを指定  |
-|  fudge [IP address of the server] stratum 10  | 127.127.1.0 |  指定したホスト（たいていは自分自身）のハードウェア時計を読み込む。Strumが10番目と優先度は低く、最終手段としてハードウェアの時計を読み込む設定　(外部の NTP サーバーを参照するなら、コメントアウトでも OK。）   |
+|  restrict [your network address] mask [your netmask] [option] |  172.20.1.0 / 255.255.255.0 | Allow the specified IP address to access NTP <br>----<br>option:<br>&nbsp; &nbsp; nomodify: &nbsp; &nbsp; Responds to time queries, but ignores requests to change the time <br> &nbsp; &nbsp; notrap:  &nbsp; &nbsp; Prevent control message protocol traps|
+|  server [IP address of the server] prefer  |  127.127.1.0  | Specifies the preferred NTP server when synchronizing the time |
+|  fudge [IP address of the server] stratum 10  | 127.127.1.0 | Reads the hardware clock of the specified host (usually itself), with Strum set to the tenth lowest priority. (If you want to refer to an external NTP server, you can comment it out.) |
 
 ## /etc/systemd/timesyncd.conf
 |  Configuration | Sample value  |  Description  |
 | ---- | ---- | ---- |
-|  NTP=[NTP server] or [your own NTP Server]  | 0.id.pool.ntp.org / 172.20.1.188 | 同期サーバを指定する  |
+|  NTP=[NTP server] or [your own NTP Server]  | 0.id.pool.ntp.org / 172.20.1.188 | Specify the synchronization server |
 
 # 5. MongoDB
 ## /etc/mongod.conf
 |  Configuration | Sample value  |  Description  |
 | ---- | ---- | ---- |
 | net: <br> &nbsp; &nbsp; port: [port number] | 27017 | Default port number of the MongoDB server|
-| net: <br> &nbsp; &nbsp; bindIp: [IP address] | 0.0.0.0 | 全てのクライアントからアクセスを許可する|
+| net: <br> &nbsp; &nbsp; bindIp: [IP address] | 0.0.0.0 | Allow access from all clients |
 | replication: <br> &nbsp; &nbsp; replSetName: [name] | rs0 | The name of the replica set |
-| security: <br> &nbsp; &nbsp; authorization: [status] | enabled | ユーザー認証を有効にする |
+| security: <br> &nbsp; &nbsp; authorization: [status] | enabled | Enable user authentication |
 
 *Reference : https://docs.mongodb.com/manual/reference/configuration-options/#configuration-file*
 
@@ -26,14 +26,14 @@
 ## docker-compose.yml
 |  Configuration | Sample value  |  Description  |
 | ---- | ---- | ---- |
-| KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://broker:29092,PLAINTEXT_HOST://[Kafka broker]:9092 | 172.16.2.40 |Dockerコンテナ外からKafka brokerにアクセスするためのアドレス |
+| KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://broker:29092,PLAINTEXT_HOST://[Kafka broker]:9092 | 172.16.2.40 |Specify the address to access the Kafka broker from outside the Docker container |
 
 *Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
 
 ## connector.json
 |  Configuration | Sample value  |  Description  |
 | ---- | ---- | ---- |
-|"connect.mqtt.hosts" : "tcp://[MQTT broker]:1883"| 172.16.2.30 | MQTT broker のアドレス|
+|"connect.mqtt.hosts" : "tcp://[MQTT broker]:1883"| 172.16.2.30 | Address of MQTT broker |
 
 *Reference: https://docs.lenses.io/4.3/integrations/connectors/stream-reactor/sources/mqttsourceconnector/#options*
 
@@ -41,7 +41,7 @@
 ## /usr/local/spark/conf/spark-env.sh
 |  Configuration | Sample value  |  Description  |
 | ---- | ---- | ---- |
-| SPARK_MASTER_HOST=[IP address] | localhost | 自身からのSpark masterへのアクセスのみを許可し、外部からのアクセスを禁止する|
+| SPARK_MASTER_HOST=[IP address] | localhost | Allow only access to the Spark master from yourself and prohibit access from outside |
 | SPARK_MASTER_PORT=[Port number] | 7077 | Default port number of the Spark master |
 | SPARK_PUBLIC_DNS=[Public Address of Spark Server] | 172.16.2.50 | The public DNS name or IP address of the Spark master and workers.|
 | SPARK_WORKER_OPTS=[option] | -Dspark.worker.cleanup.enabled=true | Configuration properties that apply only to the worker in the form "-Dx=y". <br>----<br>option:<br>&nbsp; &nbsp; -Dspark.worker.cleanup.enabled: &nbsp; &nbsp; Enable periodic cleanup of worker / application directories. <br>|
@@ -75,8 +75,8 @@
 ## KaspaCoreSystem/src/main/scala/me/mamotis/kaspacore/jobs/DataStream.scala
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-|val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "[Connection URL of MongoDB]"))| mongodb://user:password@172.16.2.80:27017/stevia.event?replicaSet=rs0&authSource=admin | mongoDBへ書き込むための接続URL|
-| .foreach(writerMongoSig("[Connection URL of MongoDB]"))| mongodb://user:password@172.16.2.80:27017/stevia.event1s?replicaSet=rs0&authSource=admin | mongoDBへ書き込むための接続URL |
+|val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "[Connection URL of MongoDB]"))| mongodb://user:password@172.16.2.80:27017/stevia.event?replicaSet=rs0&authSource=admin | Connection URL for writing to mongoDB |
+| .foreach(writerMongoSig("[Connection URL of MongoDB]"))| mongodb://user:password@172.16.2.80:27017/stevia.event1s?replicaSet=rs0&authSource=admin | Connection URL for writing to mongoDB |
 
 # 9. Kaspa Dashboard
 ## ~/dashboard/KaspaServices/kaspaservices.env
@@ -90,4 +90,4 @@
 ## ~/stevia/resources/values.js
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-| mongoUrl: [Connection URL of MongoDB] | mongodb://user:password@172.16.2.80:27017/ | mongoDBから読み込むための接続URL|
+| mongoUrl: [Connection URL of MongoDB] | mongodb://user:password@172.16.2.80:27017/ | Connection URL for reading to mongoDB|
