@@ -5,13 +5,13 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 
 ![R D](https://user-images.githubusercontent.com/11935643/147902302-3ad2dc36-861f-4a9a-b841-c268e48f578a.png)
 
-## Assuming allocation of IP Address
+## Assumed IP Address Assignment
 
 | Service | IP Address     |
 | ------- | -------------- |
 | MQ      | 172.16.2.30/24 |
 | Kafka   | 172.16.2.40/24 |
-| Spark & Hadoop | 172.16.2.50/24 |
+| Spark<br />Hadoop | 172.16.2.50/24 |
 | (n/a) | 172.16.2.60/24 |
 | Cassandra | 172.16.2.70/24 |
 | MongoDB  | 172.16.2.80/24 |
