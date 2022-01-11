@@ -63,10 +63,10 @@
 | SPARK_CASSANDRA_CONNECTION_HOST = "[Cassandra server]"| 172.16.2.70 | IP address of Cassandra server |
 | GEOIP_PATH = "[connection path of GeoLite2-City]" | hdfs://localhost:9000/user/username/ <br> file/maxmind/GeoLite2-City.mmdb | The connection path of GeoLite2-City |
 | GEOIP_FILENAME = "[file name]" | GeoLite2-City.mmdb | The file name of GeoLite2-City for reading |
-| HADOOP_EVENT_FILE_PATH = "[path of kaspa file]" | hdfs://localhost:9000/user/username/ <br> kaspa/ | |
-| HADOOP_SCHEMA_FILE_PATH = "[path of raw_kaspa file]" | hdfs://localhost:9000/user/username/ <br> schema/raw_kaspa/schema.json | |
-| CHECKPOINT_LOCATION = "[path of kaspa-checkpoint file]" | hdfs://localhost:9000/user/username/ <br> kaspa-checkpoint/ | |
-| KAFKA_CHECKPOINT_LOCATION = "[path of kafka-checkpoint file]" | hdfs://localhost:9000/user/username/ <br> kafka-checkpoint/ | |
+| HADOOP_EVENT_FILE_PATH = "[path of kaspa file]" | hdfs://localhost:9000/user/username/ <br> kaspa/ | The folder path of Hadoop-HDFS |
+| HADOOP_SCHEMA_FILE_PATH = "[path of raw_kaspa file]" | hdfs://localhost:9000/user/username/ <br> schema/raw_kaspa/schema.json | The folder path of Hadoop-HDFS |
+| CHECKPOINT_LOCATION = "[path of kaspa-checkpoint file]" | hdfs://localhost:9000/user/username/ <br> kaspa-checkpoint/ | The folder path of Hadoop-HDFS |
+| KAFKA_CHECKPOINT_LOCATION = "[path of kafka-checkpoint file]" | hdfs://localhost:9000/user/username/ <br> kafka-checkpoint/ | The folder path of Hadoop-HDFS |
 | CASSANDRA_USERNAME = "[Cassandra User]" | user | Set the ID to login cassandra |
 | CASSANDRA_PASSWORD = "[Cassandra Password]"| password | Set the password to login cassandra |
 | CASSANDRA_KEYSPACE = "[keyspace]" | kaspa | Keyspace of Cassandra |
