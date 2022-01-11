@@ -52,7 +52,7 @@
 |  Configuration | Sample value  |  Description  |
 | ---- | ---- | ---- |
 | KAFKA_BROKER_URL = "[connection URL of Kafka broker]" | 172.16.2.40:9092 | Connection URL for reading to Kafka broker |
-| SCHEMA_REGISTRY_URL = "[connection URL of Kafka schema registry]"| http://172.16.2.40:8081 | |
+| SCHEMA_REGISTRY_URL = "[connection URL of Kafka schema registry]"| http://172.16.2.40:8081 | Connection URL for reading to Kafka schema registry |
 | KAFKA_INPUT_TOPIC = "[name]"| snoqttv5 | The name of the input topic |
 | KAFKA_STARTING_OFFSET = "[offset]" | latest | Start Kafka Streaming from the latest data |
 | KAFKA_BROKER_URL_OUTPUT = "[connection URL of Kafka broker]" | 172.16.2.40:9092 | Connection URL for reading to Kafka broker |
@@ -61,16 +61,16 @@
 | SPARK_APP_NAME = "[name]" | Kaspa Core System Ultimate | The name of the spark application |
 | SPARK_APP_ID = "[ID]" | KaspaCoreUltimate | The ID of the spark application |
 | SPARK_CASSANDRA_CONNECTION_HOST = "[Cassandra server]"| 172.16.2.70 | IP address of Cassandra server |
-| GEOIP_PATH = "[connection path of GeoLite2-City]" | hdfs://localhost:9000/user/username/file/maxmind/GeoLite2-City.mmdb | Connection path of GeoLite2-City |
+| GEOIP_PATH = "[connection path of GeoLite2-City]" | hdfs://localhost:9000/user/username/ <br> file/maxmind/GeoLite2-City.mmdb | Connection path of GeoLite2-City |
 | GEOIP_FILENAME = "[file name]" | GeoLite2-City.mmdb | The file name of GeoLite2-City for reading |
-| HADOOP_EVENT_FILE_PATH = "[file path of kaspa]" | hdfs://localhost:9000/user/username/kaspa/ | |
-| HADOOP_SCHEMA_FILE_PATH = "[file path of raw_kaspa]" | hdfs://localhost:9000/user/username/schema/raw_kaspa/schema.json | |
-| CHECKPOINT_LOCATION = "[file path of kaspa-checkpoint]" | hdfs://localhost:9000/user/username/kaspa-checkpoint/ | |
-| KAFKA_CHECKPOINT_LOCATION = "[file path of kafka-checkpoint]" | hdfs://localhost:9000/user/username/kafka-checkpoint/ | |
-| CASSANDRA_USERNAME = "[Cassandra User]" | user | set ID to login cassandra |
-| CASSANDRA_PASSWORD = "[Cassandra Password]"| password | set password to login cassandra |
-| CASSANDRA_KEYSPACE = "[keyspace]" | kaspa |  |
-| MONGODB_URI = "[connection URL of MongoDB]" | mongodb://user:password@172.16.2.80:27017/stevia?replicaSet=rs0&authSource=admin | Connection URL for reading and writing to mongoDB |
+| HADOOP_EVENT_FILE_PATH = "[path of kaspa file]" | hdfs://localhost:9000/user/username/ <br> kaspa/ | |
+| HADOOP_SCHEMA_FILE_PATH = "[path of raw_kaspa file]" | hdfs://localhost:9000/user/username/ <br> schema/raw_kaspa/schema.json | |
+| CHECKPOINT_LOCATION = "[path of kaspa-checkpoint file]" | hdfs://localhost:9000/user/username/ <br> kaspa-checkpoint/ | |
+| KAFKA_CHECKPOINT_LOCATION = "[path of kafka-checkpoint file]" | hdfs://localhost:9000/user/username/ <br> kafka-checkpoint/ | |
+| CASSANDRA_USERNAME = "[Cassandra User]" | user | Set ID to login cassandra |
+| CASSANDRA_PASSWORD = "[Cassandra Password]"| password | Set password to login cassandra |
+| CASSANDRA_KEYSPACE = "[keyspace]" | kaspa | Keyspace of Cassandra |
+| MONGODB_URI = "[connection URL of MongoDB]" | mongodb://user:password@172.16.2.80:27017/ <br> stevia?replicaSet=rs0&authSource=admin | Connection URL for reading and writing to mongoDB |
 
 ## KaspaCoreSystem/src/main/scala/me/mamotis/kaspacore/jobs/DataStream.scala
 |  Configuration |  value  |  Description  |
