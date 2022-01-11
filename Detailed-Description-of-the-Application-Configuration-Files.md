@@ -1,19 +1,19 @@
 # 1. Time Zone and NTP
 ## /etc/ntp.conf
-|  Configuration | Sample value  |  Description  |
+|  Configuration | Sample Value |  Description  |
 | ---- | ---- | ---- |
-|  restrict [your network address] mask [your netmask] [option] |  172.20.1.0 / 255.255.255.0 | Allow the specified IP address to access NTP <br>----<br>option:<br>&nbsp; &nbsp; nomodify: &nbsp; &nbsp; Responds to time queries, but ignores requests to change the time <br> &nbsp; &nbsp; notrap:  &nbsp; &nbsp; Prevent control message protocol traps|
-|  server [IP address of the server] prefer  |  127.127.1.0  | Specifies the preferred NTP server when synchronizing the time |
+|  restrict [your network address] mask [your netmask] [option] |  172.20.1.0 / 255.255.255.0 | Allow the specified IP address to access NTP <br>----<br>Option:<br>&nbsp; &nbsp; nomodify: &nbsp; &nbsp; Responds to time queries, but ignores requests to change the time <br> &nbsp; &nbsp; notrap:  &nbsp; &nbsp; Prevent control message protocol traps|
+|  server [IP address of the server] prefer  | 127.127.1.0 | Specifies the preferred NTP server when synchronizing the time |
 |  fudge [IP address of the server] stratum 10  | 127.127.1.0 | Reads the hardware clock of the specified host (usually itself), with Strum set to the tenth lowest priority. (If you want to refer to an external NTP server, you can comment it out.) |
 
 ## /etc/systemd/timesyncd.conf
-|  Configuration | Sample value  |  Description  |
+|  Configuration | Sample Value |  Description  |
 | ---- | ---- | ---- |
 |  NTP=[NTP server] or [your own NTP Server]  | 0.id.pool.ntp.org / 172.20.1.188 | Specify the synchronization server |
 
 # 5. MongoDB
 ## /etc/mongod.conf
-|  Configuration | Sample value  |  Description  |
+|  Configuration | Sample Value |  Description  |
 | ---- | ---- | ---- |
 | net: <br> &nbsp; &nbsp; port: [port number] | 27017 | Default port number of the MongoDB server|
 | net: <br> &nbsp; &nbsp; bindIp: [IP address] | 0.0.0.0 | Allow access from all clients |
@@ -24,14 +24,14 @@
 
 # 7.Kafka
 ## docker-compose.yml
-|  Configuration | Sample value  |  Description  |
+|  Configuration | Sample Value |  Description  |
 | ---- | ---- | ---- |
-| KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://broker:29092,PLAINTEXT_HOST://[Kafka broker]:9092 | 172.16.2.40 | Specify the address to access the Kafka broker from outside the Docker container |
+| KAFKA_ADVERTISED_LISTENERS: PLAINTEXT:// <br> broker:29092,PLAINTEXT_HOST://[Kafka broker]:9092 | 172.16.2.40 | Specify the address to access the Kafka broker from outside the Docker container |
 
 *Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
 
 ## connector.json
-|  Configuration | Sample value  |  Description  |
+|  Configuration | Sample Value |  Description  |
 | ---- | ---- | ---- |
 |"connect.mqtt.hosts" : "tcp://[MQTT broker]:1883"| 172.16.2.30 | IP address of MQTT broker |
 
@@ -39,55 +39,55 @@
 
 # 8. Spark & KaspaCore
 ## /usr/local/spark/conf/spark-env.sh
-|  Configuration | Sample value  |  Description  |
+|  Configuration | Sample Value | Description |
 | ---- | ---- | ---- |
 | SPARK_MASTER_HOST=[IP address] | localhost | Allow only access to the Spark master from yourself and prohibit access from outside |
 | SPARK_MASTER_PORT=[port number] | 7077 | Default port number of the Spark master |
 | SPARK_PUBLIC_DNS=[public address of Spark server] | 172.16.2.50 | The public DNS name or IP address of the Spark master and workers.|
-| SPARK_WORKER_OPTS=[option] | -Dspark.worker.cleanup.enabled=true | Configuration properties that apply only to the worker in the form "-Dx=y". <br>----<br>option:<br>&nbsp; &nbsp; -Dspark.worker.cleanup.enabled: &nbsp; &nbsp; Enable periodic cleanup of worker / application directories. <br>|
+| SPARK_WORKER_OPTS=[option] | -Dspark.worker.cleanup.enabled=true | Configuration properties that apply only to the worker in the form "-Dx=y". <br>----<br>Option:<br>&nbsp; &nbsp; -Dspark.worker.cleanup.enabled: &nbsp; &nbsp; Enable periodic cleanup of worker / application directories <br>|
 
 *Reference : https://spark.apache.org/docs/latest/spark-standalone.html*
 
 ## KaspaCoreSystem/src/main/resources/application.conf 
-|  Configuration | Sample value  |  Description  |
+|  Configuration | Sample Value |  Description  |
 | ---- | ---- | ---- |
-| KAFKA_BROKER_URL = "[connection URL of Kafka broker]" | 172.16.2.40:9092 | Connection URL for reading to Kafka broker |
-| SCHEMA_REGISTRY_URL = "[connection URL of Kafka schema registry]"| http://172.16.2.40:8081 | Connection URL for reading to Kafka schema registry |
+| KAFKA_BROKER_URL = "[connection URL of Kafka broker]" | 172.16.2.40:9092 | The connection URL for reading to Kafka broker |
+| SCHEMA_REGISTRY_URL = "[connection URL of Kafka schema registry]"| http://172.16.2.40:8081 | The connection URL for reading to Kafka schema registry |
 | KAFKA_INPUT_TOPIC = "[name]"| snoqttv5 | The name of the input topic |
 | KAFKA_STARTING_OFFSET = "[offset]" | latest | Start Kafka Streaming from the latest data |
-| KAFKA_BROKER_URL_OUTPUT = "[connection URL of Kafka broker]" | 172.16.2.40:9092 | Connection URL for reading to Kafka broker |
+| KAFKA_BROKER_URL_OUTPUT = "[connection URL of Kafka broker]" | 172.16.2.40:9092 | The connection URL for reading to Kafka broker |
 | KAFKA_OUTPUT_TOPIC = "[name]" | hitcountsec | The name of the output topic |
-| SPARK_MASTER = "[connection URL of spark master]" | spark://localhost:7077 | connection URL of spark master |
+| SPARK_MASTER = "[connection URL of spark master]" | spark://localhost:7077 | The connection URL of spark master |
 | SPARK_APP_NAME = "[name]" | Kaspa Core System Ultimate | The name of the spark application |
 | SPARK_APP_ID = "[ID]" | KaspaCoreUltimate | The ID of the spark application |
 | SPARK_CASSANDRA_CONNECTION_HOST = "[Cassandra server]"| 172.16.2.70 | IP address of Cassandra server |
-| GEOIP_PATH = "[connection path of GeoLite2-City]" | hdfs://localhost:9000/user/username/ <br> file/maxmind/GeoLite2-City.mmdb | Connection path of GeoLite2-City |
+| GEOIP_PATH = "[connection path of GeoLite2-City]" | hdfs://localhost:9000/user/username/ <br> file/maxmind/GeoLite2-City.mmdb | The connection path of GeoLite2-City |
 | GEOIP_FILENAME = "[file name]" | GeoLite2-City.mmdb | The file name of GeoLite2-City for reading |
 | HADOOP_EVENT_FILE_PATH = "[path of kaspa file]" | hdfs://localhost:9000/user/username/ <br> kaspa/ | |
 | HADOOP_SCHEMA_FILE_PATH = "[path of raw_kaspa file]" | hdfs://localhost:9000/user/username/ <br> schema/raw_kaspa/schema.json | |
 | CHECKPOINT_LOCATION = "[path of kaspa-checkpoint file]" | hdfs://localhost:9000/user/username/ <br> kaspa-checkpoint/ | |
 | KAFKA_CHECKPOINT_LOCATION = "[path of kafka-checkpoint file]" | hdfs://localhost:9000/user/username/ <br> kafka-checkpoint/ | |
-| CASSANDRA_USERNAME = "[Cassandra User]" | user | Set ID to login cassandra |
-| CASSANDRA_PASSWORD = "[Cassandra Password]"| password | Set password to login cassandra |
+| CASSANDRA_USERNAME = "[Cassandra User]" | user | Set the ID to login cassandra |
+| CASSANDRA_PASSWORD = "[Cassandra Password]"| password | Set the password to login cassandra |
 | CASSANDRA_KEYSPACE = "[keyspace]" | kaspa | Keyspace of Cassandra |
-| MONGODB_URI = "[connection URL of MongoDB]" | mongodb://user:password@172.16.2.80:27017/ <br> stevia?replicaSet=rs0&authSource=admin | Connection URL for reading and writing to mongoDB |
+| MONGODB_URI = "[connection URL of MongoDB]" | mongodb://user:password@172.16.2.80:27017/ <br> stevia?replicaSet=rs0&authSource=admin | The connection URL for reading and writing to mongoDB |
 
 ## KaspaCoreSystem/src/main/scala/me/mamotis/kaspacore/jobs/DataStream.scala
-|  Configuration |  value  |  Description  |
+|  Configuration | Sample Value |  Description  |
 | ---- | ---- | ---- |
-|val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "[Connection URL of MongoDB]"))| mongodb://user:password@172.16.2.80:27017/stevia.event?replicaSet=rs0&authSource=admin | Connection URL for writing to MongoDB |
-| .foreach(writerMongoSig("[connection URL of MongoDB]"))| mongodb://user:password@172.16.2.80:27017/stevia.event1s?replicaSet=rs0&authSource=admin | Connection URL for writing to mongoDB |
+|val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "[Connection URL of MongoDB]"))| mongodb://user:password@172.16.2.80:27017/stevia.event?replicaSet=rs0&authSource=admin | The connection URL for writing to MongoDB |
+| .foreach(writerMongoSig("[connection URL of MongoDB]"))| mongodb://user:password@172.16.2.80:27017/stevia.event1s?replicaSet=rs0&authSource=admin | The connection URL for writing to mongoDB |
 
 # 9. Kaspa Dashboard
 ## ~/dashboard/KaspaServices/kaspaservices.env
-|  Configuration |  value  |  Description  |
+|  Configuration | Sample Value |  Description  |
 | ---- | ---- | ---- |
-| CASSANDRA_USERNAME=[Cassandra user]| user | Set ID to login Cassandra |
-| CASSANDRA_PASSWORD=[Cassandra password]| password | Set password to login Cassandra | 
+| CASSANDRA_USERNAME=[Cassandra user]| user | Set the ID to login Cassandra |
+| CASSANDRA_PASSWORD=[Cassandra password]| password | Set the password to login Cassandra | 
 | CASSANDRA_CLUSTER_HOST=[Cassandra server]| 172.16.2.70 | IP address of the Cassandra server |
 
 # 10. Stevia
 ## ~/stevia/resources/values.js
-|  Configuration |  value  |  Description  |
+|  Configuration | Sample Value |  Description  |
 | ---- | ---- | ---- |
-| mongoUrl: [connection URL of MongoDB] | mongodb://user:password@172.16.2.80:27017/ | Connection URL for reading to MongoDB|
+| mongoUrl: [connection URL of MongoDB] | mongodb://user:password@172.16.2.80:27017/ | The connection URL for reading to MongoDB|
