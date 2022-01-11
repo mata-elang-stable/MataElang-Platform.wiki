@@ -5,21 +5,6 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 
 ![R D](https://user-images.githubusercontent.com/11935643/147902302-3ad2dc36-861f-4a9a-b841-c268e48f578a.png)
 
-## Assumed IP Address Assignment
-
-| Service | IP Address     |
-| ------- | -------------- |
-| MQ      | 172.16.2.30/24 |
-| Kafka   | 172.16.2.40/24 |
-| Spark<br />Hadoop | 172.16.2.50/24 |
-| (n/a) | 172.16.2.60/24 |
-| Cassandra | 172.16.2.70/24 |
-| MongoDB  | 172.16.2.80/24 |
-| Kaspa   | 172.16.2.100/24 |
-| Stevia  | 172.16.2.105/24 |
-| ELK  | 172.16.2.110/24 |
-| Snort | 172.16.1.8/24 <br> 172.16.2.24/24 |
-
 ## Installation Process
 
 Here, as an example, we will show you how to set up the Mata Elang Platform.
@@ -48,3 +33,18 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 ・ If you want to change the configuration of the server, see [Configuration Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Configuration-Guides)
 
 ・ [Descriotion of the Apprication Configuration Files](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Detailed-Description-of-the-Application-Configuration-Files)
+
+## Assumed IP Address Assignment
+
+| Service | IP Address     |
+| ------- | -------------- |
+| MQ      | 172.16.2.30/24 |
+| Kafka   | 172.16.2.40/24 |
+| Spark<br />Hadoop | 172.16.2.50/24 |
+| (n/a) | 172.16.2.60/24 |
+| Cassandra | 172.16.2.70/24 |
+| MongoDB  | 172.16.2.80/24 |
+| Kaspa   | 172.16.2.100/24 |
+| Stevia  | 172.16.2.105/24 |
+| ELK  | 172.16.2.110/24 |
+| Snort | 172.16.1.8/24 <br> 172.16.2.24/24 |
