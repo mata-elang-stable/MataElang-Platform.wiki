@@ -26,14 +26,14 @@
 ## docker-compose.yml
 |  Configuration | Sample value  |  Description  |
 | ---- | ---- | ---- |
-| KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://broker:29092,PLAINTEXT_HOST://[Kafka broker]:9092 | 172.16.2.40 |Specify the address to access the Kafka broker from outside the Docker container |
+| KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://broker:29092,PLAINTEXT_HOST://[Kafka broker]:9092 | 172.16.2.40 | Specify the address to access the Kafka broker from outside the Docker container |
 
 *Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
 
 ## connector.json
 |  Configuration | Sample value  |  Description  |
 | ---- | ---- | ---- |
-|"connect.mqtt.hosts" : "tcp://[MQTT broker]:1883"| 172.16.2.30 | Address of MQTT broker |
+|"connect.mqtt.hosts" : "tcp://[MQTT broker]:1883"| 172.16.2.30 | IP address of MQTT broker |
 
 *Reference: https://docs.lenses.io/4.3/integrations/connectors/stream-reactor/sources/mqttsourceconnector/#options*
 
@@ -42,8 +42,8 @@
 |  Configuration | Sample value  |  Description  |
 | ---- | ---- | ---- |
 | SPARK_MASTER_HOST=[IP address] | localhost | Allow only access to the Spark master from yourself and prohibit access from outside |
-| SPARK_MASTER_PORT=[Port number] | 7077 | Default port number of the Spark master |
-| SPARK_PUBLIC_DNS=[Public Address of Spark Server] | 172.16.2.50 | The public DNS name or IP address of the Spark master and workers.|
+| SPARK_MASTER_PORT=[port number] | 7077 | Default port number of the Spark master |
+| SPARK_PUBLIC_DNS=[public address of Spark server] | 172.16.2.50 | The public DNS name or IP address of the Spark master and workers.|
 | SPARK_WORKER_OPTS=[option] | -Dspark.worker.cleanup.enabled=true | Configuration properties that apply only to the worker in the form "-Dx=y". <br>----<br>option:<br>&nbsp; &nbsp; -Dspark.worker.cleanup.enabled: &nbsp; &nbsp; Enable periodic cleanup of worker / application directories. <br>|
 
 *Reference : https://spark.apache.org/docs/latest/spark-standalone.html*
@@ -51,43 +51,43 @@
 ## KaspaCoreSystem/src/main/resources/application.conf 
 |  Configuration | Sample value  |  Description  |
 | ---- | ---- | ---- |
-| KAFKA_BROKER_URL = "[Kafka Server]:9092" | 172.16.2.40 | |
-| SCHEMA_REGISTRY_URL = "http://[Kafka Server]:8081"| 172.16.2.40 | |
-| KAFKA_INPUT_TOPIC = "snoqttv5"| snoqttv5 | |
-| KAFKA_STARTING_OFFSET = "latest" | latest | |
-| KAFKA_BROKER_URL_OUTPUT = "[Kafka Server]:9092" | 172.16.2.40 | |
-| KAFKA_OUTPUT_TOPIC = "hitcountsec" | - | |
-| SPARK_MASTER = "spark://localhost:7077" | - | |
-| SPARK_APP_NAME = "Kaspa Core System Ultimate" | - | |
-| SPARK_APP_ID = "KaspaCoreUltimate" | - | |
-| SPARK_CASSANDRA_CONNECTION_HOST = "[Cassandra Server]"| 172.16.2.70 | |
-| GEOIP_PATH = "hdfs://localhost:9000/user/[username]/file/maxmind/GeoLite2-City.mmdb" | - | |
-| GEOIP_FILENAME = "GeoLite2-City.mmdb" | - | |
-| HADOOP_EVENT_FILE_PATH = "hdfs://localhost:9000/user/[username]/kaspa/" | - | |
-| HADOOP_SCHEMA_FILE_PATH = "hdfs://localhost:9000/user/[username]/schema/raw_kaspa/schema.json" | - | |
-| CHECKPOINT_LOCATION = "hdfs://localhost:9000/user/[username]/kaspa-checkpoint/" | - | |
-| KAFKA_CHECKPOINT_LOCATION = "hdfs://localhost:9000/user/[username]/kafka-checkpoint/" | - | |
-| CASSANDRA_USERNAME = "[Cassandra User]" | - | |
-| CASSANDRA_PASSWORD = "[Cassandra Password]"| - | |
-| CASSANDRA_KEYSPACE = "kaspa" | - | |
-| MONGODB_URI = "mongodb://[MongoDB User]:[MongoDB Password]@[MongoDB Server]:27017/stevia?replicaSet=rs0&authSource=admin"| 172.16.2.80 | |
+| KAFKA_BROKER_URL = "[connection URL of Kafka broker]" | 172.16.2.40:9092 | Connection URL for reading to Kafka broker |
+| SCHEMA_REGISTRY_URL = "[connection URL of Kafka schema registry]"| http://172.16.2.40:8081 | |
+| KAFKA_INPUT_TOPIC = "[name]"| snoqttv5 | The name of the input topic |
+| KAFKA_STARTING_OFFSET = "[offset]" | latest | Start Kafka Streaming from the latest data |
+| KAFKA_BROKER_URL_OUTPUT = "[connection URL of Kafka broker]" | 172.16.2.40:9092 | Connection URL for reading to Kafka broker |
+| KAFKA_OUTPUT_TOPIC = "[name]" | hitcountsec | The name of the output topic |
+| SPARK_MASTER = "[connection URL of spark master]" | spark://localhost:7077 | connection URL of spark master |
+| SPARK_APP_NAME = "[name]" | Kaspa Core System Ultimate | The name of the spark application |
+| SPARK_APP_ID = "[ID]" | KaspaCoreUltimate | The ID of the spark application |
+| SPARK_CASSANDRA_CONNECTION_HOST = "[Cassandra server]"| 172.16.2.70 | IP address of Cassandra server |
+| GEOIP_PATH = "[connection path of GeoLite2-City]" | hdfs://localhost:9000/user/username/file/maxmind/GeoLite2-City.mmdb | Connection path of GeoLite2-City |
+| GEOIP_FILENAME = "[file name]" | GeoLite2-City.mmdb | The file name of GeoLite2-City for reading |
+| HADOOP_EVENT_FILE_PATH = "[file path of kaspa]" | hdfs://localhost:9000/user/username/kaspa/ | |
+| HADOOP_SCHEMA_FILE_PATH = "[file path of raw_kaspa]" | hdfs://localhost:9000/user/username/schema/raw_kaspa/schema.json | |
+| CHECKPOINT_LOCATION = "[file path of kaspa-checkpoint]" | hdfs://localhost:9000/user/username/kaspa-checkpoint/ | |
+| KAFKA_CHECKPOINT_LOCATION = "[file path of kafka-checkpoint]" | hdfs://localhost:9000/user/username/kafka-checkpoint/ | |
+| CASSANDRA_USERNAME = "[Cassandra User]" | user | set ID to login cassandra |
+| CASSANDRA_PASSWORD = "[Cassandra Password]"| password | set password to login cassandra |
+| CASSANDRA_KEYSPACE = "[keyspace]" | kaspa |  |
+| MONGODB_URI = "[connection URL of MongoDB]" | mongodb://user:password@172.16.2.80:27017/stevia?replicaSet=rs0&authSource=admin | Connection URL for reading and writing to mongoDB |
 
 ## KaspaCoreSystem/src/main/scala/me/mamotis/kaspacore/jobs/DataStream.scala
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-|val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "[Connection URL of MongoDB]"))| mongodb://user:password@172.16.2.80:27017/stevia.event?replicaSet=rs0&authSource=admin | Connection URL for writing to mongoDB |
-| .foreach(writerMongoSig("[Connection URL of MongoDB]"))| mongodb://user:password@172.16.2.80:27017/stevia.event1s?replicaSet=rs0&authSource=admin | Connection URL for writing to mongoDB |
+|val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "[Connection URL of MongoDB]"))| mongodb://user:password@172.16.2.80:27017/stevia.event?replicaSet=rs0&authSource=admin | Connection URL for writing to MongoDB |
+| .foreach(writerMongoSig("[connection URL of MongoDB]"))| mongodb://user:password@172.16.2.80:27017/stevia.event1s?replicaSet=rs0&authSource=admin | Connection URL for writing to mongoDB |
 
 # 9. Kaspa Dashboard
 ## ~/dashboard/KaspaServices/kaspaservices.env
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-| CASSANDRA_USERNAME=[Cassandra User]| user | set ID to login cassandra |
-| CASSANDRA_PASSWORD=[Cassandra Password]| password | set password to login cassandra | 
-| CASSANDRA_CLUSTER_HOST=[cassandra server]| 172.16.2.70 | IP address of the Cassandra server |
+| CASSANDRA_USERNAME=[Cassandra user]| user | Set ID to login Cassandra |
+| CASSANDRA_PASSWORD=[Cassandra password]| password | Set password to login Cassandra | 
+| CASSANDRA_CLUSTER_HOST=[Cassandra server]| 172.16.2.70 | IP address of the Cassandra server |
 
 # 10. Stevia
 ## ~/stevia/resources/values.js
 |  Configuration |  value  |  Description  |
 | ---- | ---- | ---- |
-| mongoUrl: [Connection URL of MongoDB] | mongodb://user:password@172.16.2.80:27017/ | Connection URL for reading to mongoDB|
+| mongoUrl: [connection URL of MongoDB] | mongodb://user:password@172.16.2.80:27017/ | Connection URL for reading to MongoDB|
