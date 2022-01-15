@@ -32,7 +32,7 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 
 ・ If you want to change the configuration of the server, see [Configuration Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Configuration-Guides)
 
-・ [Descriotion of the Apprication Configuration Files](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Detailed-Description-of-the-Application-Configuration-Files)
+・ [Description of the Application Configuration Files](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Detailed-Description-of-the-Application-Configuration-Files)
 
 ## Assumed IP Address Assignment
 
