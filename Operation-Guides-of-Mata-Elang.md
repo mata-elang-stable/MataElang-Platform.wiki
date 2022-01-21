@@ -7,32 +7,32 @@
 sudo systemctl start mataelang-snort
 ```
 
-> ***NOTE** : You don't need to use the above command at reboot. The `systemd` starts the service automatically due to the 'enable' command.*  
-    
+> ***NOTE** : You don't need to use the command above at reboot. The `systemd` starts the service automatically due to the 'enable' command.*  
+<br>    
   
 ### 2. Mosquitto
 ```
 sudo systemctl start mosquitto
 ```
 
-> ***NOTE** : You don't need to use the above command at reboot. The `systemd` starts the service automatically due to the 'enable' command.*  
-  
+> ***NOTE** : You don't need to use the command above at reboot. The `systemd` starts the service automatically due to the 'enable' command.*  
+<br>  
 
 ### 3. Cassadra
 ```
 sudo systemctl start cassandra
 ```
 
-> ***NOTE** : You don't need to use the above command at reboot. The `systemd` starts the service automatically due to the 'enable' command.*  
-  
+> ***NOTE** : You don't need to use the command above at reboot. The `systemd` starts the service automatically due to the 'enable' command.*  
+<br>  
 
 ### 4. MongoDB
 ```
 systemctl start mongod
 ```
 
-> ***NOTE** : You don't need to use the above command at reboot. The `systemd` starts the service automatically due to the 'enable' command.*  
-  
+> ***NOTE** : You don't need to use the command above at reboot. The `systemd` starts the service automatically due to the 'enable' command.*  
+<br>  
 
 ### 5. Hadoop
 ```
@@ -63,6 +63,7 @@ nohup spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class 
 > ***NOTE** :*
 > *- Notice that the CPU core to be used is set to `--total-executor-cores 4`. For example, if you have 4 cores, set `--total-executor-cores 2` to pass 2 CPU cores to the other.*  
 >*- When you got the **error** to submit the spark application, see [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors#case-1--error-for-the-submit-of-spark-application)*    
+<br>
 
 ### 8. Kaspa Dashboard
 ```
@@ -83,10 +84,12 @@ nohup npm start &
 ```
 sudo systemctl stop mataelang-snort
 ```
+
 ### 2. Mosquitto
 ```
 sudo systemctl stop mosquitto
 ```
+
 ### 3. Kafka
 ```
 cd ~/MataElang-Confluent  
