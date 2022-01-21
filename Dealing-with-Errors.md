@@ -27,18 +27,18 @@ sh ~/MataElang-Hadoop/reset-mataelang-hdfs.sh
 
 > **The main contents of the reset-mataelang-hdfs.sh :**  
 > #Delete directories
-> hdfs dfs -rm -r hdfs://localhost:9000/user/[current user]/job  
-> hdfs dfs -rm -r hdfs://localhost:9000/user/[current user]/kaspa  
-> hdfs dfs -rm -r hdfs://localhost:9000/user/[current user]/kafka-checkpoint  
-> hdfs dfs -rm -r hdfs://localhost:9000/user/[current user]/kaspa-checkpoint  
-> hdfs dfs -rm -r hdfs://localhost:9000/user/[current user]/schema/raw_kaspa  
+> hdfs dfs -rm -r hdfs://localhost:9000/user/**[current user]**/job  
+> hdfs dfs -rm -r hdfs://localhost:9000/user/**[current user]**/kaspa  
+> hdfs dfs -rm -r hdfs://localhost:9000/user/**[current user]**/kafka-checkpoint  
+> hdfs dfs -rm -r hdfs://localhost:9000/user/**[current user]**/kaspa-checkpoint  
+> hdfs dfs -rm -r hdfs://localhost:9000/user/**[current user]**/schema/raw_kaspa  
 > 
 >#Reconstruct directries  
-> hdfs dfs -mkdir -p hdfs://localhost:9000/user/[current user]/job  
-> hdfs dfs -mkdir -p hdfs://localhost:9000/user/[current user]/kaspa  
-> hdfs dfs -mkdir -p hdfs://localhost:9000/user/[current user]/kafka-checkpoint  
-> hdfs dfs -mkdir -p hdfs://localhost:9000/user/[current user]/kaspa-checkpoint  
-> hdfs dfs -mkdir -p hdfs://localhost:9000/user/[current user]/schema/raw_kaspa
+> hdfs dfs -mkdir -p hdfs://localhost:9000/user/**[current user]**/job  
+> hdfs dfs -mkdir -p hdfs://localhost:9000/user/**[current user]**/kaspa  
+> hdfs dfs -mkdir -p hdfs://localhost:9000/user/**[current user]**/kafka-checkpoint  
+> hdfs dfs -mkdir -p hdfs://localhost:9000/user/**[current user]**/kaspa-checkpoint  
+> hdfs dfs -mkdir -p hdfs://localhost:9000/user/**[current user]**/schema/raw_kaspa
 
 
 ### 3. Start Kafka
