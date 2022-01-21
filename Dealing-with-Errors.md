@@ -1,4 +1,4 @@
-- [Case 1 : Error for the Submit of Spark Application](##Case-1)
+- [Case 1 : Error for the Submit of Spark Application](##Case-1-Error-for-the-Submit-of-Spark-Application)
 
 ## Case 1 : Error for the Submit of Spark Application 
 **The example of error :**  
