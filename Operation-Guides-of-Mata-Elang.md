@@ -53,10 +53,10 @@ Attack to the sensor server
 ### 7. Spark & KaspaCore
 ```
 start-master.sh && start-slave.sh spark://localhost:7077
-cd ~/KaspaCoreSystem
 ```
 
 ```
+cd ~/KaspaCoreSystem
 nohup spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class me.mamotis.kaspacore.jobs.DataStream --total-executor-cores 4 --conf spark.submit.deployMode=client --conf spark.executor.cores=1 --conf spark.executor.memory=2g file:///usr/local/spark/jars/KaspaCore-assembly-0.1.jar &
 ```
 
