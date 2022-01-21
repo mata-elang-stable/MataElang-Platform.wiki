@@ -9,9 +9,8 @@
  > topic was processed. If you don't want your streaming query to fail on such cases, set the
  > source option "failOnDataLoss" to "false".
 
-You will need to reset the Hadoop-HDFS files. Please check that `start-dfs.sh` is already working.  
-Then, execute the following commands to deal with the error:
-
+#### You will need to reset the Hadoop-HDFS files. Please check that `start-dfs.sh` is already working. <br> Then, execute the following commands to deal with the error:
+----
 ### 1. Stop Kafka
 ```
 cd ~/MataElang-Confluent  
@@ -19,14 +18,14 @@ sudo docker-compose down
 ```
 
 ### 2. Reset HDFS files of Hadoop
-Use a file `reset-mataelang-hdfs.sh` :
+Use a file `reset-mataelang-hdfs.sh` 
 ```
 clone https://github.com/Mata-Elang-Stable/MataElang-Hadoop.git
 sh ~/MataElang-Hadoop/reset-mataelang-hdfs.sh
-```
+```  
 >***NOTE :** Check that **the current user** is the same user for Hadoop-HDFS directories.*  
 
-**The main contents of the reset-mataelang-hdfs.sh :**  
+> **The main contents of the reset-mataelang-hdfs.sh :**  
 > #Delete directories
 > hdfs dfs -rm -r hdfs://localhost:9000/user/[current user]/job  
 > hdfs dfs -rm -r hdfs://localhost:9000/user/[current user]/kaspa  
