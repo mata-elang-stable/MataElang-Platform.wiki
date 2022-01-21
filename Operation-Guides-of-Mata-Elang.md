@@ -1,7 +1,7 @@
 - [1. Start Procedure](#1-start-procedure)
 - [2. Stop Procedure](#2-stop-procedure)
 
-## 1. Start Procedure
+# 1. Start Procedure
 ### 1. Snort
 ```
 sudo systemctl start mataelang-snort
@@ -64,9 +64,7 @@ nohup spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class 
 > ***NOTE** : Notice that the CPU core to be used is set to `--total-executor-cores 4`. For example, if you have 4 cores, set `--total-executor-cores 2` to pass 2 CPU cores to the other.*  
   
 
-> - When you got the error to submit the spark application： <br>
-> *→　エラーが出たときはKafkaを止めて、Hadoopのshファイル実行をする <br>
-> →　再びKafkaを起動して、Spark submitする*   
+> - When you got the error to submit the spark application： [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors)    
 
 ### 8. Kaspa Dashboard
 ```
@@ -81,7 +79,7 @@ cd ~/stevia
 nohup npm start &
 ```
 
-## 2. Stop Procedure
+# 2. Stop Procedure
 
 ### 1. Snort
 ```
