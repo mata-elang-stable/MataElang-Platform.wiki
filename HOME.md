@@ -34,7 +34,7 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 
 ・ [Description of the Application Configuration Files](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Detailed-Description-of-the-Application-Configuration-Files)
 
-[・ Operation Guide of Mata Elang](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Operation-Guide-of-Mata-Elang)
+[・ Operation Guides of Mata Elang](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Operation-Guides-of-Mata-Elang)
 
 ## Assumed IP Address Assignment
 
