@@ -90,7 +90,7 @@ sudo systemctl stop mosquitto
 ```
 ### 3. Kafka
 ```
-cd ~/MataElang-Confluent <br>
+cd ~/MataElang-Confluent  
 sudo docker-compose down
 ```
 
@@ -116,7 +116,7 @@ systemctl stop mongod
 
 ### 8. Kaspa Dashboard
 ```
-cd ~/KaspaDashboard <br>
+cd ~/KaspaDashboard  
 sudo docker-compose down
 ```
 
