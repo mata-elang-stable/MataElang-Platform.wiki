@@ -1,4 +1,4 @@
-## Start Procedure of Mata Elang
+## 1. Start Procedure
 ### 1. Snort
 ```
 sudo systemctl start mataelang-snort
@@ -78,7 +78,7 @@ cd ~/stevia
 nohup npm start &
 ```
 
-## Stop Procedure of Mata Elang
+## 2. Stop Procedure
 
 ### 1. Snort
 ```
