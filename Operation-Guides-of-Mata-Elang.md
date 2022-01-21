@@ -10,7 +10,7 @@ To Update Snort Rules use these command :
 ◆疎通確認 手順
 
 ## ◆ Restart of MataElang
-## 1. MataElang停止手順
+## 1. Stop Procedure
 
 ### 1. Snort
 ```
@@ -60,7 +60,7 @@ kill [PID of node]
 
 <br>
 
-## 2. MataElang起動手順
+## 2. Start Procedure
 ### 1. Snort
 ```
 sudo systemctl start mataelang-snort
