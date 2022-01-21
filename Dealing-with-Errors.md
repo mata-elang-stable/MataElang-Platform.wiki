@@ -1,6 +1,6 @@
-- [Case 1 : Error for the Submit of Spark Application](##Case-1-Error-for-the-Submit-of-Spark-Application)
+- [1. Case : Error for the Submit of Spark Application](##1-Case-Error-for-the-Submit-of-Spark-Application)
 
-## Case 1 : Error for the Submit of Spark Application 
+##1. Case : Error for the Submit of Spark Application 
 **The example of error :**  
 > **ERROR** MicroBatchExecution: Query [id = 4bc1c418-0e17-47a3-9b6a-4927a2e1b55c, runId = 96457dcd-ba81-4598-aa1c-195f29b4a6f8] terminated with error
 > java.lang.IllegalStateException: Partition snoqttv5-0's offset was changed from 59311 to 182, some data may have been missed. 
