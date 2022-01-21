@@ -26,3 +26,4 @@
 ## Others
 [・ Configuration Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Configuration-Guides)
 [・ Description of the Application Configuration Files](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Detailed-Description-of-the-Application-Configuration-Files)
+[・ Operation of Mata Elang](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Operation-of-Mata-Elang)
