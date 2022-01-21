@@ -16,7 +16,7 @@ To Update Snort Rules use these command :
 ```
 sudo systemctl stop mataelang-snort
 ```
-### 2. mosquitto
+### 2. Mosquitto
 ```
 sudo systemctl stop mosquitto
 ```
@@ -26,7 +26,7 @@ cd ~/MataElang-Confluent <br>
 sudo docker-compose down
 ```
 
-### 4. Spark
+### 4. Spark & KaspaCore
 ```
 stop-slave.sh && stop-master.sh
 ```
@@ -69,7 +69,7 @@ sudo systemctl start mataelang-snort
 > ***NOTE** : You don't need to use the above command at reboot. The `systemd` starts the service automatically due to the 'enable' command.*
 <br>
 
-### 2. mosquitto
+### 2. Mosquitto
 ```
 sudo systemctl start mosquitto
 ```
@@ -110,7 +110,7 @@ sudo docker-compose ps
 <br>
 Attack to the sensor server
 
-### 7. Spark 
+### 7. Spark & KaspaCore
 ```
 start-master.sh && start-slave.sh spark://localhost:7077
 cd ~/KaspaCoreSystem
