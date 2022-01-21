@@ -43,9 +43,9 @@ start-dfs.sh
 ```
 cd ~/MataElang-Confluent
 sudo docker-compose up -d
-sudo docker-compose ps
+
 sudo docker-compose start connect-add
-sudo docker-compose ps
+
 ```
 
   
