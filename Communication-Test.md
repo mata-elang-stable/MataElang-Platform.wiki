@@ -174,4 +174,6 @@ http:// Public IP or DNS of the Kafpa server:8800
 ```
 http:// Public IP or DNS of the Stevia server:1228
 ```
+- If Stevia is running, you can view this page.
+<br>
 [>> Back to the communication test flow](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Communication-Test/_edit#communication-test-flow-)
