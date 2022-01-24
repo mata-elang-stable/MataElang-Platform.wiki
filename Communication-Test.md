@@ -97,11 +97,13 @@ http:// Public IP or DNS of the Stevia server:1228
 - If Stevia is running, you can view this page.
   
 > #### When you got an error : >> [Check Status 6](#-check-status-6-stevia)
+<br>
+
 ## Finish
 [>> Back to the communication test flow](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Communication-Test/_edit#communication-test-flow-)
 <br>
 <br>
-
+<br>
 
 ## ◆ Check Status 1 : Snort, MQTT
 #### 1. Check Snort with Snort REST API  
@@ -112,7 +114,6 @@ http://snort.aws.tokyo-ict.com:5000/snort/api/v0.1/checkstatus
 > Result:  
 >  ->   "running": true, 
 > - If you could see the result of `"running": true,`, the Snort is working correctly.
-<br>
 
 #### 2. Make sure you can connect MQTTX
 - If you could connect to [MQTTX](https://mqttx.app/), it means that MQTT is working.
@@ -176,4 +177,5 @@ http:// Public IP or DNS of the Stevia server:1228
 ```
 - If Stevia is running, you can view this page.
 <br>
+
 [>> Back to the communication test flow](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Communication-Test/_edit#communication-test-flow-)
