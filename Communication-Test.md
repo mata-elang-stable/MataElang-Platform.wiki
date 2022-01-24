@@ -17,6 +17,7 @@
 > &emsp;&emsp;&emsp;&emsp;Finish  
 <br>
 
+## Start
 ## ◆ Communication Test 1 : Receiving Data from the Internet to MQTT
 #### 1. Open the MQTT Client（e.g. [MQTTX](https://mqttx.app/)), check for incoming messages.
 #### 2. Attack to the protected subnet or the snort server
@@ -96,8 +97,11 @@ http:// Public IP or DNS of the Stevia server:1228
 - If Stevia is running, you can view this page.
   
 > #### When you got an error : >> [Check Status 6](#-check-status-6)
-
+## Finish
+[>> Back to the communication test flow](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Communication-Test/_edit#communication-test-flow-)
 <br>
+<br>
+
 
 ## ◆ Check Status 1 : Snort, MQTT
 #### 1. Check Snort with Snort REST API  
@@ -171,3 +175,4 @@ http:// Public IP or DNS of the Kafpa server:8800
 ```
 http:// Public IP or DNS of the Stevia server:1228
 ```
+[>> Back to the communication test flow](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Communication-Test/_edit#communication-test-flow-)
