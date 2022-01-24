@@ -38,7 +38,7 @@ http:// Public IP or DNS of the Kafka server:9021
 
 #### 3. Select `Topics` → `messeges`. Then, if you could see the data in a data table, receiving data with Kafka is confirmed.
 
-> #### When you cannot find the data with Kafka : >> [Check Status 2](#-check-status-2)
+> #### When you cannot find the data with Kafka : >> [Check Status 2](#-check-status-2--kafka)
 <br>
 
 ## ◆ Communication Test 3 : Checking the jobs on Spark and Hadoop
@@ -61,7 +61,7 @@ http:// Public IP or DNS of the Hadoop server:9870
 
 - If Hadoop is running, you can view this page.
 
-> #### When you got an error: >> [Check Status 3](#-check-status-3)
+> #### When you got an error: >> [Check Status 3](#-check-status-3--spark-hadoop)
 <br>
 
 ## ◆ Communication Test 4 : Receiving Data from the Internet to Data Base
@@ -71,7 +71,7 @@ http:// Public IP or DNS of the Hadoop server:9870
 #### 2. Make sure that the dates of the data registered in the databases are the latest.
 
 
-> #### When you got an error : >> [Check Status 4](#-check-status-4)
+> #### When you got an error : >> [Check Status 4](#-check-status-4-mongodb-cassandra)
 <br>
 
 ## ◆ Communication Test 5 : Receiving Data from the Internet to Kaspa Dashboard
@@ -85,7 +85,7 @@ http:// Public IP or DNS of the Kafpa server:8800
 #### 2. Select `Monitoring` and click `Sensor Static`.
 #### 3. Make sure that the current data is not zero.
 
-> #### When you got an error : >> [Check Status 5](#-check-status-5)
+> #### When you got an error : >> [Check Status 5](#-check-status-5-kaspa-dashboard)
 
 <br>
 
@@ -96,7 +96,7 @@ http:// Public IP or DNS of the Stevia server:1228
 ```
 - If Stevia is running, you can view this page.
   
-> #### When you got an error : >> [Check Status 6](#-check-status-6)
+> #### When you got an error : >> [Check Status 6](#-check-status-6-stevia)
 ## Finish
 [>> Back to the communication test flow](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Communication-Test/_edit#communication-test-flow-)
 <br>
