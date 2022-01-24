@@ -26,5 +26,5 @@
 ## Others
 [・ Description of the Application Configuration Files](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Detailed-Description-of-the-Application-Configuration-Files)
 [・ Operation Guides of Mata Elang](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Operation-Guides-of-Mata-Elang)
-[・ Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors)
 [・ Communication Test](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Communication-Test)
+[・ Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors)
