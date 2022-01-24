@@ -18,7 +18,7 @@
 <br>
 
 ## Start
-## ◆ Communication Test 1 : Receiving Data from the Internet to MQTT
+## ◆ Communication Test 1 : Receiving Data from the Sensor to MQTT
 #### 1. Open the MQTT Client（e.g. [MQTTX](https://mqttx.app/)), check for incoming messages.
 #### 2. Attack to the protected subnet or the snort server
 - Filtering with icmp might make it easier to see.
@@ -27,7 +27,7 @@
 > #### When you got an error : >> [Check Status 1](#-check-status-1--snort-mqtt)
 <br>
 
-## ◆ Communication Test 2 : Receiving Data from the Internet to Kafka
+## ◆ Communication Test 2 : Receiving Data from the Sensor to Kafka
 #### 1. Open Kafka <br>
 -Use the browser- <br>
 ```
@@ -111,7 +111,7 @@ http://snort.aws.tokyo-ict.com:5000/snort/api/v0.1/checkstatus
 ```
 > Result:  
 >  ->   "running": true, 
-
+> - If you could see the result of `"running": true,`, the Snort is working correctly.
 <br>
 
 #### 2. Make sure you can connect MQTTX
@@ -148,13 +148,12 @@ http:// Public IP or DNS of the Hadoop server:9870
 - Make sure that there are data in `kaspa`
 <br>
 
-## ◆ Check Status 4 MongoDB, Cassandra
+## ◆ Check Status 4 : MongoDB, Cassandra
 #### 1. SSH connect to MongoDB server
 #### 2. Check status of MongoDB
 ```
 systemctl status mongod
 ```
-<br>
 
 #### 3. Check status of Cassandra
 ```
@@ -162,7 +161,7 @@ systemctl status cassandra
 ```
 <br>
 
-## ◆ Check Status 5 Kaspa Dashboard
+## ◆ Check Status 5 : Kaspa Dashboard
 -Use the browser-
 ```
 http:// Public IP or DNS of the Kafpa server:8800
@@ -170,7 +169,7 @@ http:// Public IP or DNS of the Kafpa server:8800
 - If Kaspa Dashboard is running, you can view this page.
 <br>
 
-## ◆ Check Status 6 Stevia
+## ◆ Check Status 6 : Stevia
 -Use the browser-
 ```
 http:// Public IP or DNS of the Stevia server:1228
