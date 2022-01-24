@@ -24,7 +24,7 @@
 - Filtering with icmp might make it easier to see.
 <br>
 
-> #### When you got an error : >> [Check Status 1](#-check-status-1)
+> #### When you got an error : >> [Check Status 1](#-check-status-1--snort-mqtt)
 <br>
 
 ## ◆ Communication Test 2 : Receiving Data from the Internet to Kafka
