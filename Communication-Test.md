@@ -1,0 +1,173 @@
+# **Communication Test Flow** <br>
+#### To confirm the data streaming is fine, please test the following.
+> &emsp;&emsp;&emsp;&emsp;Start  
+> &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
+> [Communication Test 1](#-communication-test-1--receiving-data-from-the-internet-to-mqtt) → *Error :&ensp;[Check Status 1](#-check-status-1--snort-mqtt)*<br> 
+> &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
+[Communication Test 2](#-communication-test-2--receiving-data-from-the-internet-to-kafka) → *Error :&ensp;[Check Status 2](#-check-status-2--kafka)*<br> 
+&emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
+[Communication Test 3](#-communication-test-3--checking-the-jobs-on-spark-and-hadoop) → *Error :&ensp;[Check Status 3](#-check-status-3--spark-hadoop)*<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
+[Communication Test 4](#-communication-test-4--receiving-data-from-the-internet-to-data-base) → *Error :&ensp;[Check Status 4](#-check-status-4-mongodb-cassandra)*<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
+[Communication Test 5](#-communication-test-5--receiving-data-from-the-internet-to-kaspa-dashboard) → *Error :&ensp;[Check Status 5](#-check-status-5-kaspa-dashboard)*<br>
+&emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
+[Communication Test 6](#-communication-test-6--receiving-data-from-the-internet-to-stevia) → *Error :&ensp;[Check Status 6](#-check-status-6-stevia)*<br>
+> &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
+> &emsp;&emsp;&emsp;&emsp;Finish  
+<br>
+
+## ◆ Communication Test 1 : Receiving Data from the Internet to MQTT
+#### 1. Open the MQTT Client（e.g. [MQTTX](https://mqttx.app/)), check for incoming messages.
+#### 2. Attack to the protected subnet or the snort server
+- Filtering with icmp might make it easier to see.
+<br>
+
+> #### When you got an error : >> [Check Status 1](#-check-status-1)
+<br>
+
+## ◆ Communication Test 2 : Receiving Data from the Internet to Kafka
+#### 1. Open Kafka <br>
+-Use the browser- <br>
+```
+http:// Public IP or DNS of the Kafka server:9021
+```
+
+#### 2. Attack to the protected subnet or the snort server <br>
+
+#### 3. Select `Topics` → `messeges`. Then, if you could see the data in a data table, receiving data with Kafka is confirmed.
+
+> #### When you cannot find the data with Kafka : >> [Check Status 2](#-check-status-2)
+<br>
+
+## ◆ Communication Test 3 : Checking the jobs on Spark and Hadoop
+#### 1. Open Spark master
+```
+http:// Public IP or DNS of the Spark server:8080
+```
+
+#### 2. Click `Application ID` of Runnning Application. Then, select `Application Detail UI` to check the job status.
+
+#### 3. Attack to the protected subnet or the snort server
+
+#### 4. If you could see that the tasks of `Active Jobs` is working, you've succeeded. 
+- You can see the task running at the bottom of the page.
+
+#### 5. Open hadoop on a browser
+```
+http:// Public IP or DNS of the Hadoop server:9870
+```
+
+- If Hadoop is running, you can view this page.
+
+> #### When you got an error: >> [Check Status 3](#-check-status-3)
+<br>
+
+## ◆ Communication Test 4 : Receiving Data from the Internet to Data Base
+#### 1. Open client of MongoDB (e.g. [MongoDB Compass](https://www.mongodb.com/products/compass)) and Cassandra (e.g. [Table Plus (https://tableplus.com/)]
+
+
+#### 2. Make sure that the dates of the data registered in the databases are the latest.
+
+
+> #### When you got an error : >> [Check Status 4](#-check-status-4)
+<br>
+
+## ◆ Communication Test 5 : Receiving Data from the Internet to Kaspa Dashboard
+#### 1. Open Kaspa Dashboard
+-Use the browser-
+```
+http:// Public IP or DNS of the Kafpa server:8800
+```
+> - Login with your user account and password
+
+#### 2. Select `Monitoring` and click `Sensor Static`.
+#### 3. Make sure that the current data is not zero.
+
+> #### When you got an error : >> [Check Status 5](#-check-status-5)
+
+<br>
+
+## ◆ Communication Test 6 : Receiving Data from the Internet to Stevia
+-Use the browser-
+```
+http:// Public IP or DNS of the Stevia server:1228
+```
+- If Stevia is running, you can view this page.
+  
+> #### When you got an error : >> [Check Status 6](#-check-status-6)
+
+<br>
+
+## ◆ Check Status 1 : Snort, MQTT
+#### 1. Check Snort with Snort REST API  
+-Use the browser-
+```
+http://snort.aws.tokyo-ict.com:5000/snort/api/v0.1/checkstatus
+```
+> Result:  
+>  ->   "running": true, 
+
+<br>
+
+#### 2. Make sure you can connect MQTTX
+- If you could connect to [MQTTX](https://mqttx.app/), it means that MQTT is working.
+ <br>
+
+## ◆ Check Status 2 : Kafka
+#### 1. Open Kafka <br>
+-Use the browser- <br>
+```
+http:// Public IP or DNS of the Kafka server:9021
+```
+- If you could open Kafka, it means that Kafka is working.
+- Make sure that you can open Kafka on the browser
+<br>
+
+## ◆ Check Status 3 : Spark, Hadoop
+#### 1. Open Spark master
+```
+http:// Public IP or DNS of the Spark server:8080
+```
+- If you could open Spark master, it means that Spark is working.
+- Make sure that the spark application is working
+
+> - When you got the error to submit the spark application, see [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors#case-1--error-for-the-submit-of-spark-application)
+
+#### 2. Open Hadoop on the browser, then check the filesystem.
+```
+http:// Public IP or DNS of the Hadoop server:9870
+```
+#### 3. Select `Utilities` → `Browse the file system`.
+#### 4. Click the `User` → [your username] → `kaspa`.
+- Make sure that there are files in [your username].
+- Make sure that there are data in `kaspa`
+<br>
+
+## ◆ Check Status 4 MongoDB, Cassandra
+#### 1. SSH connect to MongoDB server
+#### 2. Check status of MongoDB
+```
+systemctl status mongod
+```
+<br>
+
+#### 3. Check status of Cassandra
+```
+systemctl status cassandra
+```
+<br>
+
+## ◆ Check Status 5 Kaspa Dashboard
+-Use the browser-
+```
+http:// Public IP or DNS of the Kafpa server:8800
+```
+- If Kaspa Dashboard is running, you can view this page.
+<br>
+
+## ◆ Check Status 6 Stevia
+-Use the browser-
+```
+http:// Public IP or DNS of the Stevia server:1228
+```
