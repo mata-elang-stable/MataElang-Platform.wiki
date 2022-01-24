@@ -20,8 +20,9 @@
 ## Start
 ## ◆ Communication Test 1 : Receiving Data from the Sensor to MQTT
 #### 1. Open the MQTT Client（e.g. [MQTTX](https://mqttx.app/)), check for incoming messages.
-#### 2. Attack to the protected subnet or the snort server
 - Filtering with icmp might make it easier to see.
+#### 2. Attack to the protected subnet or the snort server
+
 <br>
 
 > #### When you got an error : >> [Check Status 1](#-check-status-1--snort-mqtt)
