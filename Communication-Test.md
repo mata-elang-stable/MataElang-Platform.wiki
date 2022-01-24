@@ -35,9 +35,10 @@
 http:// Public IP or DNS of the Kafka server:9021
 ```
 
-#### 2. Attack to the protected subnet or the snort server <br>
+#### 2. Select `Topics` → `messeges`. 
 
-#### 3. Select `Topics` → `messeges`. Then, if you could see the data in a data table, receiving data with Kafka is confirmed.
+#### 3. Attack to the protected subnet or the snort server <br>　
+- if you could see the data in a data table, Kafka is receiving data correctly.
 
 > #### When you cannot find the data with Kafka : >> [Check Status 2](#-check-status-2--kafka)
 <br>
