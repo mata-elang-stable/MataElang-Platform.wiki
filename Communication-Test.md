@@ -75,12 +75,11 @@ http:// Public IP or DNS of the Hadoop server:9870
 <br>
 
 ## ◆ Communication Test 5 : Receiving Data from the Internet to Kaspa Dashboard
-#### 1. Open Kaspa Dashboard
+#### 1. Open Kaspa Dashboard, login with your user account and password
 -Use the browser-
 ```
 http:// Public IP or DNS of the Kafpa server:8800
 ```
-> - Login with your user account and password
 
 #### 2. Select `Monitoring` and click `Sensor Static`.
 #### 3. Make sure that the current data is not zero.
@@ -150,16 +149,18 @@ http:// Public IP or DNS of the Hadoop server:9870
 <br>
 
 ## ◆ Check Status 4 : MongoDB, Cassandra
-#### 1. SSH connect to MongoDB server
-#### 2. Check status of MongoDB
+#### 1. Connect to MongoDB server via SSH, check status of Mongod service
 ```
 systemctl status mongod
 ```
+- Confirm that the status of service is active
 
-#### 3. Check status of Cassandra
+#### 2. Connect to Cassandra server via SSH, check status of cassandra service
 ```
 systemctl status cassandra
 ```
+- Confirm that the status of service is active
+
 <br>
 
 ## ◆ Check Status 5 : Kaspa Dashboard
