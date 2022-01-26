@@ -8,11 +8,11 @@
 &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
 [Communication Test 3](#-communication-test-3--checking-the-jobs-on-spark-and-hadoop) → *Error :&ensp;[Check Status 3](#-check-status-3--spark-hadoop)*<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-[Communication Test 4](#-communication-test-4--receiving-data-from-the-internet-to-data-base) → *Error :&ensp;[Check Status 4](#-check-status-4-mongodb-cassandra)*<br>
+[Communication Test 4](#-communication-test-4--receiving-data-from-the-internet-to-data-base) → *Error :&ensp;[Check Status 4](#-check-status-4--mongodb-cassandra)*<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-[Communication Test 5](#-communication-test-5--receiving-data-from-the-internet-to-kaspa-dashboard) → *Error :&ensp;[Check Status 5](#-check-status-5-kaspa-dashboard)*<br>
+[Communication Test 5](#-communication-test-5--receiving-data-from-the-internet-to-kaspa-dashboard) → *Error :&ensp;[Check Status 5](#-check-status-5--kaspa-dashboard)*<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-[Communication Test 6](#-communication-test-6--receiving-data-from-the-internet-to-stevia) → *Error :&ensp;[Check Status 6](#-check-status-6-stevia)*<br>
+[Communication Test 6](#-communication-test-6--receiving-data-from-the-internet-to-stevia) → *Error :&ensp;[Check Status 6](#-check-status-6--stevia)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
 > &emsp;&emsp;&emsp;&emsp;Finish  
 <br>
