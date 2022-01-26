@@ -2,9 +2,9 @@
 #### To confirm the data streaming is fine, please test the following.
 > &emsp;&emsp;&emsp;&emsp;Start  
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Communication Test 1](#-communication-test-1--receiving-data-from-the-internet-to-mqtt) → *Error :&ensp;[Check Status 1](#-check-status-1--snort-mqtt)*<br> 
+> [Communication Test 1](#-communication-test-1--receiving-data-from-the-sensor-to-mqtt) → *Error :&ensp;[Check Status 1](#-check-status-1--snort-mqtt)*<br> 
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-[Communication Test 2](#-communication-test-2--receiving-data-from-the-internet-to-kafka) → *Error :&ensp;[Check Status 2](#-check-status-2--kafka)*<br> 
+[Communication Test 2](#-communication-test-2--receiving-data-from-the-sensor-to-kafka) → *Error :&ensp;[Check Status 2](#-check-status-2--kafka)*<br> 
 &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
 [Communication Test 3](#-communication-test-3--checking-the-jobs-on-spark-and-hadoop) → *Error :&ensp;[Check Status 3](#-check-status-3--spark-hadoop)*<br>
 &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
