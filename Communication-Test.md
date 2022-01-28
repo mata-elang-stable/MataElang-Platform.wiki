@@ -2,17 +2,17 @@
 #### To confirm the data streaming is fine, please test the following.
 > &emsp;&emsp;&emsp;&emsp;Start  
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Receiving Data from the Sensor to MQTT](#-communication-test-1--receiving-data-from-the-sensor-to-mqtt) → *Error :&ensp;[Check Status 1](#-check-status-1--snort-mqtt)*<br> 
+> [Test 1: Receiving Data from the Sensor to MQTT](#-communication-test-1--receiving-data-from-the-sensor-to-mqtt) → *Error :&ensp;[Check Status 1](#-check-status-1--snort-mqtt)*<br> 
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Receiving Data from the Sensor to Kafka](#-communication-test-2--receiving-data-from-the-sensor-to-kafka) → *Error :&ensp;[Check Status 2](#-check-status-2--kafka)*<br> 
+> [Test 2: Receiving Data from the Sensor to Kafka](#-communication-test-2--receiving-data-from-the-sensor-to-kafka) → *Error :&ensp;[Check Status 2](#-check-status-2--kafka)*<br> 
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Checking the jobs on Spark and Hadoop](#-communication-test-3--checking-the-jobs-on-spark-and-hadoop) → *Error :&ensp;[Check Status 3](#-check-status-3--spark-hadoop)*<br>
+> [Test 3: Checking the jobs on Spark and Hadoop](#-communication-test-3--checking-the-jobs-on-spark-and-hadoop) → *Error :&ensp;[Check Status 3](#-check-status-3--spark-hadoop)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Receiving Data from the Internet to Data Base](#-communication-test-4--receiving-data-from-the-internet-to-data-base) → *Error :&ensp;[Check Status 4](#-check-status-4--mongodb-cassandra)*<br>
+> [Test 4: Receiving Data from the Internet to Data Base](#-communication-test-4--receiving-data-from-the-internet-to-data-base) → *Error :&ensp;[Check Status 4](#-check-status-4--mongodb-cassandra)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Receiving Data from the Internet to Kaspa Dashboard](#-communication-test-5--receiving-data-from-the-internet-to-kaspa-dashboard) → *Error :&ensp;> [Check Status 5](#-check-status-5--kaspa-dashboard)*<br>
+> [Test 5: Receiving Data from the Internet to Kaspa Dashboard](#-communication-test-5--receiving-data-from-the-internet-to-kaspa-dashboard) → *Error :&ensp;> [Check Status 5](#-check-status-5--kaspa-dashboard)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Receiving Data from the Internet to Stevia](#-communication-test-6--receiving-data-from-the-internet-to-stevia) → *Error :&ensp;[Check Status 6](#-check-status-6--stevia)*<br>
+> [Test 6: Receiving Data from the Internet to Stevia](#-communication-test-6--receiving-data-from-the-internet-to-stevia) → *Error :&ensp;[Check Status 6](#-check-status-6--stevia)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
 > &emsp;&emsp;&emsp;&emsp;Finish  
 <br>
