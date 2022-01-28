@@ -18,7 +18,7 @@
 <br>
 
 ## Start
-## ◆ Communication Test 1 : Receiving Data from the Sensor to MQTT
+## Test 1 : Receiving Data from the Sensor to MQTT
 #### 1. Open the MQTT Client（e.g. [MQTTX](https://mqttx.app/)), check for incoming messages.
 - Filtering with icmp might make it easier to see.
 #### 2. Attack to the protected subnet or the snort server
@@ -28,7 +28,7 @@
 > #### When you got an error : >> [Check Status 1](#-check-status-1--snort-mqtt)
 <br>
 
-## ◆ Communication Test 2 : Receiving Data from the Sensor to Kafka
+## Test 2 : Receiving Data from the Sensor to Kafka
 #### 1. Open Kafka <br>
 -Use the browser- <br>
 ```
@@ -43,7 +43,7 @@ http:// Public IP or DNS of the Kafka server:9021
 > #### When you cannot find the data with Kafka : >> [Check Status 2](#-check-status-2--kafka)
 <br>
 
-## ◆ Communication Test 3 : Checking the jobs on Spark and Hadoop
+## Test 3 : Checking the jobs on Spark and Hadoop
 #### 1. Open Spark master
 ```
 http:// Public IP or DNS of the Spark server:8080
@@ -66,7 +66,7 @@ http:// Public IP or DNS of the Hadoop server:9870
 > #### When you got an error: >> [Check Status 3](#-check-status-3--spark-hadoop)
 <br>
 
-## ◆ Communication Test 4 : Receiving Data from the Internet to Data Base
+## Test 4 : Receiving Data from the Internet to Data Base
 #### 1. Open client of MongoDB (e.g. [MongoDB Compass](https://www.mongodb.com/products/compass)) and Cassandra (e.g. [Table Plus (https://tableplus.com/)]
 
 
@@ -76,7 +76,7 @@ http:// Public IP or DNS of the Hadoop server:9870
 > #### When you got an error : >> [Check Status 4](#-check-status-4--mongodb-cassandra)
 <br>
 
-## ◆ Communication Test 5 : Receiving Data from the Internet to Kaspa Dashboard
+## Test 5 : Receiving Data from the Internet to Kaspa Dashboard
 #### 1. Open Kaspa Dashboard, login with your user account and password
 -Use the browser-
 ```
@@ -90,7 +90,7 @@ http:// Public IP or DNS of the Kafpa server:8800
 
 <br>
 
-## ◆ Communication Test 6 : Receiving Data from the Internet to Stevia
+## Test 6 : Receiving Data from the Internet to Stevia
 -Use the browser-
 ```
 http:// Public IP or DNS of the Stevia server:1228
@@ -106,7 +106,7 @@ http:// Public IP or DNS of the Stevia server:1228
 <br>
 <br>
 
-## ◆ Check Status 1 : Snort, MQTT
+## Check Status 1 : Snort, MQTT
 #### 1. Check Snort with Snort REST API  
 -Use the browser-
 ```
@@ -120,7 +120,7 @@ http://snort.aws.tokyo-ict.com:5000/snort/api/v0.1/checkstatus
 - If you could connect to [MQTTX](https://mqttx.app/), it means that MQTT is working.
  <br>
 
-## ◆ Check Status 2 : Kafka
+## Check Status 2 : Kafka
 #### 1. Open Kafka <br>
 -Use the browser- <br>
 ```
@@ -130,7 +130,7 @@ http:// Public IP or DNS of the Kafka server:9021
 - Make sure that you can open Kafka on the browser
 <br>
 
-## ◆ Check Status 3 : Spark, Hadoop
+## Check Status 3 : Spark, Hadoop
 #### 1. Open Spark master
 ```
 http:// Public IP or DNS of the Spark server:8080
@@ -150,7 +150,7 @@ http:// Public IP or DNS of the Hadoop server:9870
 - Make sure that there are data in `kaspa`
 <br>
 
-## ◆ Check Status 4 : MongoDB, Cassandra
+## Check Status 4 : MongoDB, Cassandra
 #### 1. Connect to MongoDB server via SSH, check status of Mongod service
 ```
 systemctl status mongod
@@ -165,7 +165,7 @@ systemctl status cassandra
 
 <br>
 
-## ◆ Check Status 5 : Kaspa Dashboard
+## Check Status 5 : Kaspa Dashboard
 -Use the browser-
 ```
 http:// Public IP or DNS of the Kafpa server:8800
@@ -173,7 +173,7 @@ http:// Public IP or DNS of the Kafpa server:8800
 - If Kaspa Dashboard is running, you can view this page.
 <br>
 
-## ◆ Check Status 6 : Stevia
+## Check Status 6 : Stevia
 -Use the browser-
 ```
 http:// Public IP or DNS of the Stevia server:1228
