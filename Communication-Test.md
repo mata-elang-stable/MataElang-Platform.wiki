@@ -8,7 +8,7 @@
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
 > [Test 3: Checking the jobs on Spark and Hadoop](#-communication-test-3--checking-the-jobs-on-spark-and-hadoop) → *Error :&ensp;[Check Status 3](#-check-status-3--spark-hadoop)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Test 4: Receiving Data from the Internet to Data Base](#-communication-test-4--receiving-data-from-the-internet-to-data-base) → *Error :&ensp;[Check Status 4](#-check-status-4--mongodb-cassandra)*<br>
+> [Test 4: Receiving Data from the Internet to Data Base](#-communication-test-4--receiving-data-from-the-internet-to-data-base) → *Error :&ensp;[Check Status 4](#check-status-4--mongodb-cassandra)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
 > [Test 5: Receiving Data from the Internet to Kaspa Dashboard](#-communication-test-5--receiving-data-from-the-internet-to-kaspa-dashboard) → *Error :&ensp;[Check Status 5](#-check-status-5--kaspa-dashboard)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
