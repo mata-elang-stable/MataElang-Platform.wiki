@@ -175,7 +175,7 @@ systemctl status cassandra
 ```
 java -version
 ```
-If not,
+-- If not,
 ```
 sudo update-alternatives --config java
 ```
