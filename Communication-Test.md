@@ -151,19 +151,32 @@ http:// Public IP or DNS of the Hadoop server:9870
 <br>
 
 ## Check Status 4 : MongoDB, Cassandra
-#### 1. Connect to MongoDB server via SSH, check status of Mongod service
+
+#### 1. Check Mongod service status.
+
 ```
 systemctl status mongod
 ```
+
 - Confirm that the status of service is active
 
-#### 2. Connect to Cassandra server via SSH, check status of cassandra service
+#### 2. Check Cassandra service status
+
 ```
 systemctl status cassandra
 ```
+
+- Start Cassandra service manually and read the start-up log.
+
+```
+/usr/sbin/cassandra -R -f
+```
+
+
 - Confirm that the status of service is active
 
-<br>
+
+https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Communication-Test#check-status-4--mongodb-cassandra
 
 ## Check Status 5 : Kaspa Dashboard
 -Use the browser-
