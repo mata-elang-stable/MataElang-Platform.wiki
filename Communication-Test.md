@@ -154,7 +154,7 @@ http:// Public IP or DNS of the Hadoop server:9870
 
 #### 1. MongoDB 
 
-**Check MongoDB service is active.**
+**1.1 Check MongoDB service is active.**
 ```
 systemctl status mongod
 ```
