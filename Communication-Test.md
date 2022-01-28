@@ -152,21 +152,23 @@ http:// Public IP or DNS of the Hadoop server:9870
 
 ## Check Status 4 : MongoDB, Cassandra
 
-#### 1. Check Mongod service status.
+#### 1. MongoDB 
+
+- Check MongoDB service is active.
 
 ```
 systemctl status mongod
 ```
 
-- Confirm that the status of service is active
+#### 2. Cassandra
 
-#### 2. Check Cassandra service status
+- Confirm that the status of service is active
 
 ```
 systemctl status cassandra
 ```
 
-- Start Cassandra service manually and read the start-up log.
+- Start Cassandra manually and check the start-up log.
 
 ```
 /usr/sbin/cassandra -R -f
