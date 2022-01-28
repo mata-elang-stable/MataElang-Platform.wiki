@@ -155,24 +155,58 @@ http:// Public IP or DNS of the Hadoop server:9870
 #### 1. MongoDB 
 
 - Check MongoDB service is active.
-
 ```
 systemctl status mongod
 ```
 
 #### 2. Cassandra
 
-- Confirm that the status of service is active
-
+- Check Cassandra service is active.
 ```
 systemctl status cassandra
 ```
 
 - Start Cassandra manually and check the start-up log.
-
 ```
 /usr/sbin/cassandra -R -f
 ```
+
+- Check java version is "1.8"
+```
+java -version
+```
+- If not
+```
+sudo update-alternatives --config java
+```
+```
+There are 2 choices for the alternative java (providing /usr/bin/java).
+
+  Selection    Path                                            Priority   Status
+------------------------------------------------------------
+* 0            /usr/lib/jvm/java-11-openjdk-amd64/bin/java      1111      auto mode
+  1            /usr/lib/jvm/java-11-openjdk-amd64/bin/java      1111      manual mode
+  2            /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java   1081      manual mode
+
+Press <enter> to keep the current choice[*], or type selection number: 2
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java to provide /usr/bin/java (java) in manual mode
+```
+
+```
+sudo update-alternatives --config java
+```
+```
+There are 2 choices for the alternative java (providing /usr/bin/java).
+
+  Selection    Path                                            Priority   Status
+------------------------------------------------------------
+  0            /usr/lib/jvm/java-11-openjdk-amd64/bin/java      1111      auto mode
+  1            /usr/lib/jvm/java-11-openjdk-amd64/bin/java      1111      manual mode
+* 2            /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java   1081      manual mode
+
+Press <enter> to keep the current choice[*], or type selection number:
+```
+
 
 ## Check Status 5 : Kaspa Dashboard
 -Use the browser-
