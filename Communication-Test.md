@@ -171,11 +171,11 @@ systemctl status cassandra
 /usr/sbin/cassandra -R -f
 ```
 
-- Check java version is "1.8"
+- Check java version is "1.8" or "8".
 ```
 java -version
 ```
-- If not
+If not,
 ```
 sudo update-alternatives --config java
 ```
