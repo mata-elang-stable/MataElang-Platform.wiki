@@ -154,22 +154,25 @@ http:// Public IP or DNS of the Hadoop server:9870
 
 #### 1. MongoDB 
 
-- Check MongoDB service is active.
+**Check MongoDB service is active.**
 ```
 systemctl status mongod
 ```
 
 #### 2. Cassandra
 
-- Check Cassandra service is active.
+**Check Cassandra service is active.**
 ```
 systemctl status cassandra
 ```
 
-- Check java version is "1.8" or "8".
+**Check java version is "1.8" or "8".**
 ```
 java -version
+---
+openjdk version "1.8.0_312"
 ```
+
 - If not, change java version as below.
 ```
 sudo update-alternatives --config java
@@ -186,7 +189,7 @@ There are 2 choices for the alternative java (providing /usr/bin/java).
 Press <enter> to keep the current choice[*], or type selection number: 2
 ```
 
-- Start Cassandra manually and check the start-up log.
+**Start Cassandra manually and check the start-up log.**
 ```
 /usr/sbin/cassandra -R -f
 ```
