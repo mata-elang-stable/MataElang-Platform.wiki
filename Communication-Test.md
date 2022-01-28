@@ -12,9 +12,9 @@
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
 > [Receiving Data from the Internet to Kaspa Dashboard](#-communication-test-5--receiving-data-from-the-internet-to-kaspa-dashboard) → *Error :&ensp;> [Check Status 5](#-check-status-5--kaspa-dashboard)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> ### [Receiving Data from the Internet to Stevia](#-communication-test-6--receiving-data-from-the-internet-to-stevia) → *Error :&ensp;[Check Status 6](#-check-status-6--stevia)*<br>
-> ### &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> ### &emsp;&emsp;&emsp;&emsp;Finish  
+> [Receiving Data from the Internet to Stevia](#-communication-test-6--receiving-data-from-the-internet-to-stevia) → *Error :&ensp;[Check Status 6](#-check-status-6--stevia)*<br>
+> &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
+> &emsp;&emsp;&emsp;&emsp;Finish  
 <br>
 
 ## Start
@@ -73,7 +73,7 @@ http:// Public IP or DNS of the Hadoop server:9870
 #### 2. Make sure that the dates of the data registered in the databases are the latest.
 
 
-> #### When you got an error : >> [Check Status 4](#-check-status-4-mongodb-cassandra)
+> #### When you got an error : >> [Check Status 4](#-check-status-4--mongodb-cassandra)
 <br>
 
 ## ◆ Communication Test 5 : Receiving Data from the Internet to Kaspa Dashboard
@@ -86,7 +86,7 @@ http:// Public IP or DNS of the Kafpa server:8800
 #### 2. Select `Monitoring` and click `Sensor Static`.
 #### 3. Make sure that the current data is not zero.
 
-> #### When you got an error : >> [Check Status 5](#-check-status-5-kaspa-dashboard)
+> #### When you got an error : >> [Check Status 5](#-check-status-5--kaspa-dashboard)
 
 <br>
 
@@ -97,7 +97,7 @@ http:// Public IP or DNS of the Stevia server:1228
 ```
 - If Stevia is running, you can view this page.
   
-> #### When you got an error : >> [Check Status 6](#-check-status-6-stevia)
+> #### When you got an error : >> [Check Status 6](#-check-status-6--stevia)
 <br>
 
 ## Finish
