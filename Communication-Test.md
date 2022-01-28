@@ -171,7 +171,7 @@ systemctl status cassandra
 - Start Cassandra manually and check the start-up log.
 
 ```
-sudo /usr/sbin/cassandra -R -f
+/usr/sbin/cassandra -R -f
 ```
 
 ## Check Status 5 : Kaspa Dashboard
