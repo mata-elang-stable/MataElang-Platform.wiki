@@ -161,15 +161,16 @@ systemctl status mongod
 
 #### 2. Cassandra
 
-**Check Cassandra service is active.**
+**2.1 Check Cassandra service is active.**
 ```
 systemctl status cassandra
 ```
 
-**Check java version is "1.8" or "8".**
+**2.2 Check java version is "1.8" or "8".**
 ```
 java -version
----
+```
+```
 openjdk version "1.8.0_312"
 ```
 
@@ -188,8 +189,15 @@ There are 2 choices for the alternative java (providing /usr/bin/java).
 
 Press <enter> to keep the current choice[*], or type selection number: 2
 ```
+```
+  Selection    Path                                            Priority   Status
+------------------------------------------------------------
+  0            /usr/lib/jvm/java-11-openjdk-amd64/bin/java      1111      auto mode
+  1            /usr/lib/jvm/java-11-openjdk-amd64/bin/java      1111      manual mode
+* 2            /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java   1081      manual mode
+```
 
-**Start Cassandra manually and check the start-up log.**
+**2.3 Start Cassandra manually and check the start-up log.**
 ```
 /usr/sbin/cassandra -R -f
 ```
