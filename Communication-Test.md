@@ -166,16 +166,11 @@ systemctl status mongod
 systemctl status cassandra
 ```
 
-- Start Cassandra manually and check the start-up log.
-```
-/usr/sbin/cassandra -R -f
-```
-
 - Check java version is "1.8" or "8".
 ```
 java -version
 ```
-  - If not,
+- If not, change java version as below.
 ```
 sudo update-alternatives --config java
 ```
@@ -189,22 +184,11 @@ There are 2 choices for the alternative java (providing /usr/bin/java).
   2            /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java   1081      manual mode
 
 Press <enter> to keep the current choice[*], or type selection number: 2
-update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java to provide /usr/bin/java (java) in manual mode
 ```
 
+- Start Cassandra manually and check the start-up log.
 ```
-sudo update-alternatives --config java
-```
-```
-There are 2 choices for the alternative java (providing /usr/bin/java).
-
-  Selection    Path                                            Priority   Status
-------------------------------------------------------------
-  0            /usr/lib/jvm/java-11-openjdk-amd64/bin/java      1111      auto mode
-  1            /usr/lib/jvm/java-11-openjdk-amd64/bin/java      1111      manual mode
-* 2            /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java   1081      manual mode
-
-Press <enter> to keep the current choice[*], or type selection number:
+/usr/sbin/cassandra -R -f
 ```
 
 
