@@ -171,14 +171,8 @@ systemctl status cassandra
 - Start Cassandra manually and check the start-up log.
 
 ```
-/usr/sbin/cassandra -R -f
+sudo /usr/sbin/cassandra -R -f
 ```
-
-
-- Confirm that the status of service is active
-
-
-https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Communication-Test#check-status-4--mongodb-cassandra
 
 ## Check Status 5 : Kaspa Dashboard
 -Use the browser-
