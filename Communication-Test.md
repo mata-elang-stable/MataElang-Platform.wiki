@@ -158,7 +158,7 @@ http://<Spark Server>:8080/
 - [x] 2.3. Check Spark applications are running.
 
 - If Spark application is not running,
-- [x] 2.4 Submit Spark application manually and check if the log is normal.
+- [x] 2.4 Submit Spark application manually and see if there are any problems in the log.
 ```
 spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class me.mamotis.kaspacore.jobs.DataStream --total-executor-cores 2 --conf spark.submit.deployMode=client --conf spark.executor.cores=1 --conf spark.executor.memory=2g file:///usr/local/spark/jars/KaspaCore-assembly-0.1.jar
 ```
