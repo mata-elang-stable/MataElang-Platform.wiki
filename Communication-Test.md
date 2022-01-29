@@ -150,18 +150,16 @@ http:// Public IP or DNS of the Hadoop server:9870
 - Make sure that there are data in `kaspa`
 <br>
 
-## Check Status 4 : MongoDB, Cassandra
+## Check Status 4 : Cassandra & MongoDB 
 
-#### 1. MongoDB 
+#### 1. Cassandra
 
-**1.1 Check MongoDB service is active.**
-```
-systemctl status mongod
-```
+| A | B | C |
+| --- | --- | --- |
+| Check Cassandra service is active<br> | systemctl status cassandra | --- |
 
-#### 2. Cassandra
 
-**2.1 Check Cassandra service is active.**
+[ ] 2.1 Check Cassandra service is active.
 ```
 systemctl status cassandra
 ```
@@ -201,6 +199,14 @@ Press <enter> to keep the current choice[*], or type selection number: 2
 ```
 /usr/sbin/cassandra -R -f
 ```
+
+#### 1. MongoDB 
+
+**1.1 Check MongoDB service is active.**
+```
+systemctl status mongod
+```
+
 
 
 ## Check Status 5 : Kaspa Dashboard
