@@ -8,7 +8,7 @@
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
 > [Test 3: Checking the jobs on Spark and Hadoop](#-communication-test-3--checking-the-jobs-on-spark-and-hadoop) → *Error :&ensp;[Check 3](#-check-status-3--spark-hadoop)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Test 4: Receiving Data from the Internet to Data Base](#-communication-test-4--receiving-data-from-the-internet-to-data-base) → *Error :&ensp;[Check 4](#check-4--cassandra-mongodb)*<br>
+> [Test 4: Receiving Data from the Internet to Data Base](#-communication-test-4--receiving-data-from-the-internet-to-data-base) → *Error :&ensp;[Check 4](#check-4-cassandra--mongodb)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
 > [Test 5: Receiving Data from the Internet to Kaspa Dashboard](#-communication-test-5--receiving-data-from-the-internet-to-kaspa-dashboard) → *Error :&ensp;[Check 5](#-check-status-5--kaspa-dashboard)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
@@ -25,7 +25,7 @@
 
 <br>
 
-> #### When you got an error : >> [Check Status 1](#-check-status-1--snort-mqtt)
+> #### When you got an error : >> [Check 1](#-check-status-1--snort-mqtt)
 <br>
 
 ## Test 2 : Receiving Data from the Sensor to Kafka
@@ -40,7 +40,7 @@ http:// Public IP or DNS of the Kafka server:9021
 #### 3. Attack to the protected subnet or the snort server <br>　
 - if you could see the data in a data table, Kafka is receiving data correctly.
 
-> #### When you cannot find the data with Kafka : >> [Check Status 2](#-check-status-2--kafka)
+> #### When you cannot find the data with Kafka : >> [Check 2](#-check-status-2--kafka)
 <br>
 
 ## Test 3 : Checking the jobs on Spark and Hadoop
@@ -49,7 +49,7 @@ http:// Public IP or DNS of the Kafka server:9021
 http:// Public IP or DNS of the Spark server:8080
 ```
 
-#### 2. Click `Application ID` of Runnning Application. Then, select `Application Detail UI` to check the job status.
+#### 2. Click `Application ID` of Running Application. Then, select `Application Detail UI` to check the job status.
 
 #### 3. Attack to the protected subnet or the snort server
 
@@ -63,7 +63,7 @@ http:// Public IP or DNS of the Hadoop server:9870
 
 - If Hadoop is running, you can view this page.
 
-> #### When you got an error: >> [Check Status 3](#-check-status-3--spark-hadoop)
+> #### When you got an error: >> [Check 3](#check-4-cassandra--mongodb)
 <br>
 
 ## Test 4 : Receiving Data from the Internet to Data Base
@@ -73,7 +73,7 @@ http:// Public IP or DNS of the Hadoop server:9870
 #### 2. Make sure that the dates of the data registered in the databases are the latest.
 
 
-> #### When you got an error : >> [Check Status 4](#-check-status-4--mongodb-cassandra)
+> #### When you got an error : >> [Check 4](#-check-status-4--mongodb-cassandra)
 <br>
 
 ## Test 5 : Receiving Data from the Internet to Kaspa Dashboard
@@ -86,7 +86,7 @@ http:// Public IP or DNS of the Kafpa server:8800
 #### 2. Select `Monitoring` and click `Sensor Static`.
 #### 3. Make sure that the current data is not zero.
 
-> #### When you got an error : >> [Check Status 5](#-check-status-5--kaspa-dashboard)
+> #### When you got an error : >> [Check 5](#-check-status-5--kaspa-dashboard)
 
 <br>
 
@@ -97,7 +97,7 @@ http:// Public IP or DNS of the Stevia server:1228
 ```
 - If Stevia is running, you can view this page.
   
-> #### When you got an error : >> [Check Status 6](#-check-status-6--stevia)
+> #### When you got an error : >> [Check 6](#-check-status-6--stevia)
 <br>
 
 ## Finish
