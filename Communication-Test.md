@@ -137,27 +137,25 @@ http:// Public IP or DNS of the Kafka server:9021
 
 #### 1. Hadoop
 
-- [x] **1.1. Check Hadoop dashboard is active.**
+- [x] 1.1. Check Hadoop dashboard is active.
 ```
 http://<Hadoop Server>:9870/
 ```
 
-- [x] **1.2. Check Hadoop datanodes are in-service.**
+- [x] 1.2. Check Hadoop datanodes are in-service.
 
-- [x] **1.3. Check Hadoop datanodes are in-service.**
-
-- [x] 1.4. Check HDFS is accessible from Utilities menu.
+- [x] 1.3. Check HDFS is accessible from Utilities menu.
 
 #### 2. Spark
 
-- [x] **2.1. Check Spark dashboard is active.**
+- [x] 2.1. Check Spark dashboard is active.
 ```
 http://<Spark Server>:8080/
 ```
 
-- [x] **2.2. Check Spark workers are alive.**
+- [x] 2.2. Check Spark workers are alive.
 
-- [x] **2.3. Check Spark applications are running.**
+- [x] 2.3. Check Spark applications are running.
 
 
 > - When you got the error to submit the spark application, see [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors#case-1--error-for-the-submit-of-spark-application)
@@ -177,12 +175,12 @@ http:// Public IP or DNS of the Hadoop server:9870
 
 #### 1. Cassandra
 
-- [x] **1.1 Check Cassandra service is active.**
+- [x] 1.1 Check Cassandra service is active.
 ```
 systemctl status cassandra
 ```
 
-- [x] **1.2 Check java version is "1.8" or "8".**
+- [x] 1.2 Check java version is "1.8" or "8".
 ```
 java -version
 ```
@@ -213,14 +211,14 @@ Press <enter> to keep the current choice[*], or type selection number: 2
 * 2            /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java   1081      manual mode
 ```
 
-- [x] **1.3 Start Cassandra manually and check if the boot log is normal.**
+- [x] 1.3 Start Cassandra manually and check if the boot log is normal.
 ```
 /usr/sbin/cassandra -R -f
 ```
 
 #### 2. MongoDB 
 
-- [x] **2.1 Check MongoDB service is active.**
+- [x] 2.1 Check MongoDB service is active.
 ```
 systemctl status mongod
 ```
