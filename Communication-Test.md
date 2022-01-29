@@ -157,19 +157,7 @@ http://<Spark Server>:8080/
 
 - [x] 2.3. Check Spark applications are running.
 
-
-> - When you got the error to submit the spark application, see [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors#case-1--error-for-the-submit-of-spark-application)
-
-- [x] **2. Open Hadoop on the browser, then check the filesystem.**
-```
-http:// Public IP or DNS of the Hadoop server:9870
-```
-- [x] **3. Select `Utilities` → `Browse the file system`.**
-
-- [x] **4. Click the `User` → [your username] → `kaspa`.**
-- Make sure that there are files in [your username].
-- Make sure that there are data in `kaspa`
-
+If not, refer to [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors#case-1--error-for-the-submit-of-spark-application)
 
 ## Check 4: Cassandra & MongoDB 
 
