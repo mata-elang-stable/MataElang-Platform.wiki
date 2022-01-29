@@ -137,34 +137,42 @@ http:// Public IP or DNS of the Kafka server:9021
 
 #### 1. Hadoop
 
-- [x] 1.1. Check Hadoop dashboard is active.
+- [x] 1.1 Check Hadoop dashboard is active.
 ```
 http://<Hadoop Server>:9870/
 ```
 
-- [x] 1.2. Check Hadoop datanodes are in-service.
+- [x] 1.2 Check Hadoop datanodes are in-service.
 
-- [x] 1.3. Check HDFS is accessible from Utilities menu.
+- [x] 1.3 Check HDFS is accessible from Utilities menu.
 
 #### 2. Spark
 
-- [x] 2.1. Check Spark dashboard is active.
+- [x] 2.1 Check Spark dashboard is active.
 ```
 http://<Spark Server>:8080/
 ```
 
-- [x] 2.2. Check Spark workers are alive.
+- [x] 2.2 Check Spark workers are alive.
 
-- [x] 2.3. Check Spark applications are running.
+- [x] 2.3 Check Spark applications are running.
+
+- [x] 2.4 Check IP address of the master node matches the boot parameters of the slave node.
+
+![Master IP](https://user-images.githubusercontent.com/11935643/151662256-afbd2b9e-57fa-4036-91bc-787b75a838b2.png)
+
+```
+start-slave.sh spark://127.0.1.1:7077
+```
 
 - If Spark application is not running,
-- [x] 2.4 Submit Spark application manually and see if there are any problems in the log.
+- [x] 2.5 Submit Spark application manually and see if there are any problems in the log.
 ```
 spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class me.mamotis.kaspacore.jobs.DataStream --total-executor-cores 2 --conf spark.submit.deployMode=client --conf spark.executor.cores=1 --conf spark.executor.memory=2g file:///usr/local/spark/jars/KaspaCore-assembly-0.1.jar
 ```
 
 - If the above checks can not solve the problem,
-- [x] 2.5 refer to [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors#case-1--error-for-the-submit-of-spark-application).
+- [x] 2.6 refer to [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors#case-1--error-for-the-submit-of-spark-application).
 
 
 ## Check 4: Cassandra & MongoDB 
