@@ -6,9 +6,9 @@
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
 > [Test 2: Receiving Data from the Sensor to Kafka](#-communication-test-2--receiving-data-from-the-sensor-to-kafka) → *Error :&ensp;[Check 2](#-check-status-2--kafka)*<br> 
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Test 3: Checking the jobs on Spark and Hadoop](#-communication-test-3--checking-the-jobs-on-spark-and-hadoop) → *Error :&ensp;[Check 3](#-check-status-3--spark-hadoop)*<br>
+> [Test 3: Checking the jobs on Spark and Hadoop](#-communication-test-3--checking-the-jobs-on-spark-and-hadoop) → *Error :&ensp;[Check 3](#check-3-spark--hadoop)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Test 4: Receiving Data from the Internet to Data Base](#-communication-test-4--receiving-data-from-the-internet-to-data-base) → *Error :&ensp;[Check 4](#check-4-cassandra--mongodb)*<br>
+> [Test 4: Receiving Data from the Internet to Database](#-communication-test-4--receiving-data-from-the-internet-to-database) → *Error :&ensp;[Check 4](#check-4-cassandra--mongodb)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
 > [Test 5: Receiving Data from the Internet to Kaspa Dashboard](#-communication-test-5--receiving-data-from-the-internet-to-kaspa-dashboard) → *Error :&ensp;[Check 5](#-check-status-5--kaspa-dashboard)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
@@ -63,10 +63,11 @@ http:// Public IP or DNS of the Hadoop server:9870
 
 - If Hadoop is running, you can view this page.
 
-> #### When you got an error: >> [Check 3](#check-4-cassandra--mongodb)
+> #### When you got an error: >> [Check 3](#check-3-spark--hadoop)
 <br>
 
-## Test 4 : Receiving Data from the Internet to Data Base
+## Test 4 : Receiving Data from the Internet to Database
+
 #### 1. Open client of MongoDB (e.g. [MongoDB Compass](https://www.mongodb.com/products/compass)) and Cassandra (e.g. [Table Plus (https://tableplus.com/)]
 
 
@@ -132,7 +133,7 @@ http:// Public IP or DNS of the Kafka server:9021
 - Make sure that you can open Kafka on the browser
 <br>
 
-## Check 3 : Spark, Hadoop
+## Check 3: Spark & Hadoop
 
 #### 1. Open Spark master
 ```
