@@ -163,12 +163,12 @@ http:// Public IP or DNS of the Hadoop server:9870
 | Check Cassandra service is active | ```systemctl status cassandra<br>Active: active (running)`` | --- |
 
 
-[ ] 2.1 Check Cassandra service is active.
+- [ ] **1.1 Check Cassandra service is active.**
 ```
 systemctl status cassandra
 ```
 
-**2.2 Check java version is "1.8" or "8".**
+- [ ] **1.2 Check java version is "1.8" or "8".**
 ```
 java -version
 ```
@@ -199,14 +199,14 @@ Press <enter> to keep the current choice[*], or type selection number: 2
 * 2            /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java   1081      manual mode
 ```
 
-**2.3 Start Cassandra manually and check the start-up log.**
+- [ ] **1.3 Start Cassandra manually and check the start-up log.**
 ```
 /usr/sbin/cassandra -R -f
 ```
 
 #### 1. MongoDB 
 
-**1.1 Check MongoDB service is active.**
+- [ ] **2.1 Check MongoDB service is active.**
 ```
 systemctl status mongod
 ```
