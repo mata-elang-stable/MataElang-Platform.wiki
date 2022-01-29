@@ -157,7 +157,13 @@ http://<Spark Server>:8080/
 
 - [x] 2.3. Check Spark applications are running.
 
-If not, refer to [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors#case-1--error-for-the-submit-of-spark-application)
+If Spark application is not running,
+- [x] 2.4 Submit Spark application manually and check if the log is normal.
+```
+/usr/sbin/cassandra -R -f
+```
+
+If the above checks can not solve the problem, refer to [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors#case-1--error-for-the-submit-of-spark-application)
 
 ## Check 4: Cassandra & MongoDB 
 
