@@ -159,8 +159,7 @@ http:// Public IP or DNS of the Hadoop server:9870
 
 | A | B | C |
 | --- | --- | --- |
-| Check Cassandra service is active<br>
-`systemctl status cassandra` | --- | --- |
+| Check Cassandra service is active<br>`systemctl status cassandra` | ` Active: active (running)` | --- |
 
 
 [ ] 2.1 Check Cassandra service is active.
