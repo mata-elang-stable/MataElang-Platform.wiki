@@ -157,13 +157,12 @@ http://<Spark Server>:8080/
 
 - [x] 2.3 Check Spark applications are running.
 
-- [x] 2.4 Check IP address of the master node matches the boot parameters of the slave node.
-
-![Master IP](https://user-images.githubusercontent.com/11935643/151662256-afbd2b9e-57fa-4036-91bc-787b75a838b2.png)
-
+- [x] 2.4 Check the boot parameters of the slave node matches IP address of the master node.
 ```
 start-slave.sh spark://127.0.1.1:7077
 ```
+![Master IP](https://user-images.githubusercontent.com/11935643/151662256-afbd2b9e-57fa-4036-91bc-787b75a838b2.png)
+
 
 - If Spark application is not running,
 - [x] 2.5 Submit Spark application manually and see if there are any problems in the log.
