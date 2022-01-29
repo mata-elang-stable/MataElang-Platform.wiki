@@ -164,7 +164,8 @@ spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class me.mam
 ```
 
 - If the above checks can not solve the problem,
-- [x] 2.5 refer to [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors#case-1--error-for-the-submit-of-spark-application)
+- [x] 2.5 refer to [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors#case-1--error-for-the-submit-of-spark-application).
+
 
 ## Check 4: Cassandra & MongoDB 
 
@@ -217,7 +218,6 @@ Press <enter> to keep the current choice[*], or type selection number: 2
 ```
 systemctl status mongod
 ```
-
 
 
 ## Check 5 : Kaspa Dashboard
