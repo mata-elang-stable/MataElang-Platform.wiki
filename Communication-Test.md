@@ -160,10 +160,11 @@ http://<Spark Server>:8080/
 If Spark application is not running,
 - [x] 2.4 Submit Spark application manually and check if the log is normal.
 ```
-/usr/sbin/cassandra -R -f
+spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class me.mamotis.kaspacore.jobs.DataStream --total-executor-cores 2 --conf spark.submit.deployMode=client --conf spark.executor.cores=1 --conf spark.executor.memory=2g file:///usr/local/spark/jars/KaspaCore-assembly-0.1.jar
 ```
 
-If the above checks can not solve the problem, refer to [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors#case-1--error-for-the-submit-of-spark-application)
+If the above checks can not solve the problem,
+- [x] 2.5 refer to [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors#case-1--error-for-the-submit-of-spark-application)
 
 ## Check 4: Cassandra & MongoDB 
 
