@@ -6,7 +6,7 @@
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
 > [Test 2: Receiving Data from the Sensor to Kafka](#-communication-test-2--receiving-data-from-the-sensor-to-kafka) → *Error :&ensp;[Check 2](#-check-status-2--kafka)*<br> 
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Test 3: Checking the jobs on Spark and Hadoop](#-communication-test-3--checking-the-jobs-on-spark-and-hadoop) → *Error :&ensp;[Check 3](#check-3-spark--hadoop)*<br>
+> [Test 3: Checking the jobs on Spark and Hadoop](#-communication-test-3--checking-the-jobs-on-spark-and-hadoop) → *Error :&ensp;[Check 3](#check-3-hadoop--spark)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
 > [Test 4: Receiving Data from the Internet to Database](#-communication-test-4--receiving-data-from-the-internet-to-database) → *Error :&ensp;[Check 4](#check-4-cassandra--mongodb)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
@@ -63,7 +63,7 @@ http:// Public IP or DNS of the Hadoop server:9870
 
 - If Hadoop is running, you can view this page.
 
-> #### When you got an error: >> [Check 3](#check-3-spark--hadoop)
+> #### When you got an error: >> [Check 3](#check-3-hadoop--spark)
 <br>
 
 ## Test 4 : Receiving Data from the Internet to Database
@@ -133,9 +133,9 @@ http:// Public IP or DNS of the Kafka server:9021
 - Make sure that you can open Kafka on the browser
 <br>
 
-## Check 3: Spark & Hadoop
+## Check 3: Hadoop & Spark
 
-#### 1. Open Spark master
+- [x] **1. Open Spark master**
 ```
 http:// Public IP or DNS of the Spark server:8080
 ```
@@ -144,15 +144,16 @@ http:// Public IP or DNS of the Spark server:8080
 
 > - When you got the error to submit the spark application, see [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors#case-1--error-for-the-submit-of-spark-application)
 
-#### 2. Open Hadoop on the browser, then check the filesystem.
+- [x] **2. Open Hadoop on the browser, then check the filesystem.**
 ```
 http:// Public IP or DNS of the Hadoop server:9870
 ```
-#### 3. Select `Utilities` → `Browse the file system`.
-#### 4. Click the `User` → [your username] → `kaspa`.
+- [x] **3. Select `Utilities` → `Browse the file system`.**
+
+- [x] **4. Click the `User` → [your username] → `kaspa`.**
 - Make sure that there are files in [your username].
 - Make sure that there are data in `kaspa`
-<br>
+
 
 ## Check 4: Cassandra & MongoDB 
 
