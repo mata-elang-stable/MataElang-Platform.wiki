@@ -188,7 +188,7 @@ java -version
 openjdk version "1.8.0_312"
 ```
 
-- If not, change java version as below.
+If not, change java version as below.
 ```
 sudo update-alternatives --config java
 ```
