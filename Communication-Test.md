@@ -157,13 +157,6 @@ http:// Public IP or DNS of the Hadoop server:9870
 
 #### 1. Cassandra
 
-| A | B | C |
-| --- | --- | --- |
-| Check Cassandra status| --- | --- |
-| Check java version | --- | --- |
-| Check the start-up log of Cassandra | --- | --- |
-| Check MongoDB status| --- | --- |
-
 - [x] **1.1 Check Cassandra service is active.**
 ```
 systemctl status cassandra
@@ -200,7 +193,7 @@ Press <enter> to keep the current choice[*], or type selection number: 2
 * 2            /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java   1081      manual mode
 ```
 
-- [x] **1.3 Start Cassandra manually and check the start-up log.**
+- [x] **1.3 Start Cassandra manually and check if the boot log is normal.**
 ```
 /usr/sbin/cassandra -R -f
 ```
