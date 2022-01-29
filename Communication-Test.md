@@ -135,12 +135,30 @@ http:// Public IP or DNS of the Kafka server:9021
 
 ## Check 3: Hadoop & Spark
 
-- [x] **1. Open Spark master**
+#### 1. Hadoop
+
+- [x] **1.1. Check Hadoop dashboard is active.**
 ```
-http:// Public IP or DNS of the Spark server:8080
+http://<Hadoop Server>:9870/
 ```
-- If you could open Spark master, it means that Spark is working.
-- Make sure that the spark application is working
+
+- [x] **1.2. Check Hadoop datanodes are in-service.**
+
+- [x] **1.3. Check Hadoop datanodes are in-service.**
+
+- [x] 1.4. Check HDFS is accessible from Utilities menu.
+
+#### 2. Spark
+
+- [x] **2.1. Check Spark dashboard is active.**
+```
+http://<Spark Server>:8080/
+```
+
+- [x] **2.2. Check Spark workers are alive.**
+
+- [x] **2.3. Check Spark applications are running.**
+
 
 > - When you got the error to submit the spark application, see [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors#case-1--error-for-the-submit-of-spark-application)
 
