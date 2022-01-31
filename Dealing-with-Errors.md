@@ -1,4 +1,5 @@
 - [Case 1 : Error for the Submit of Spark Application](#case-1--error-for-the-submit-of-spark-application)
+- [Case 2 : Error to Log in to Kaspa Dashboard](#case-2--error-to-log-in-to-kaspa-dashboard)
 
 ## Case 1 : Error for the Submit of Spark Application 
 **The example of error :**  
@@ -57,4 +58,24 @@ nohup spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class 
 ```
 
 > ***NOTE** : Notice that the CPU core to be used is set to `--total-executor-cores 4`. For example, if you have 4 cores, set `--total-executor-cores 2` to pass 2 CPU cores to the other.* 
+
+<br>
+
+## Case 2 : Error to log in to Kaspa Dashboard
+**ERROR :** The case that you are unable to log in to Kaspa Dashbord using your ID and password, even if you have previously logged in. 
+#### Then, Execute the following commands to deal with the error:
+----
+### 1. Restart Kaspa Dashboard
+```
+cd ~/KaspaDashboard  
+sudo docker-compose restart
+```
+- You need to restart Kaspa Dashboard. 
+- Also, you will need this process while you got an error with the Cassandra, because Kaspa Dashboard will not recover automatically. 
+
+### 2. Try again to login to Kaspa Dashboard
+```
+http://<Kaspa Dashboard (e.g. 172.16.2.100)>:8800/login
+```
+- Check again if you can login to Kaspa Dashboard with your ID and password.
 
