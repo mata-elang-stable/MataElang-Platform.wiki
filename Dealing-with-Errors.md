@@ -59,6 +59,7 @@ nohup spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class 
 
 > ***NOTE** : Notice that the CPU core to be used is set to `--total-executor-cores 4`. For example, if you have 4 cores, set `--total-executor-cores 2` to pass 2 CPU cores to the other.* 
 
+<br>
 
 ## Case 2 : Error to log in to Kaspa Dashboard
 **ERROR :** The case that you are unable to log in to Kaspa Dashbord using your ID and password, even if you have previously logged in. 
