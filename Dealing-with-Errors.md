@@ -1,7 +1,12 @@
+# Dealing with Errors
 - [Case 1 : Error for the Submit of Spark Application](#case-1--error-for-the-submit-of-spark-application)
 - [Case 2 : Error to Log in to Kaspa Dashboard](#case-2--error-to-log-in-to-kaspa-dashboard)
 - [Case 3 : Installation Error of Apache Cassandra](#case-3-installation-error-of-apache-cassandra)
-- [Case 4 : ]
+- [Case 4 : Error for the Version Check of Apache Hadoop](#case-4-error-for-the-version-check-of-apache-hadoop)
+- [Case 5 : Error for using JAVA_HOME while Starting Hadoop dfs](#case-5-error-for-using-java_home-while-starting-hadoop-dfs)
+- [Case 6 : Notes on Changing the Port of Hadoop](#case-6-notes-on-changing-the-port-of-hadoop)
+- [Case 7 : Error for the Kafka Connector](#case-7-error-for-the-kafka-connector)
+- [Case 8 : Error for Cassandra](#case-8-error-for-cassandra)
 
 ## Case 1 : Error for the Submit of Spark Application 
 **The example of error :**  
@@ -61,6 +66,7 @@ nohup spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class 
 
 > ***NOTE** : Notice that the CPU core to be used is set to `--total-executor-cores 4`. For example, if you have 4 cores, set `--total-executor-cores 2` to pass 2 CPU cores to the other.* 
 
+[>> Top of *Dealing with Errors*](#dealing-with-errors)
 <br>
 
 ## Case 2 : Error to log in to Kaspa Dashboard
@@ -81,55 +87,72 @@ http://<Kaspa Dashboard (e.g. 172.16.2.100)>:8800/login
 ```
 - Check again if you can login to Kaspa Dashboard with your ID and password.
 
+[>> Top of *Dealing with Errors*](#dealing-with-errors)
 <br>
 
 ## Case 3: Installation Error of Apache Cassandra
-> The example of error :  
+**The example of error :**
 > **ERROR** GPG error: http://www.apache.org 36x InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY A278B781FE4B2BDA
+
 ----
-### Run the following command
+#### You will need to reset the public key. Run the following commands to deal with the error
 ```
 sudo apt-key adv --keyserver pool.sks-keyservers.net --recv-key A278B781FE4B2BDA && sudo apt update
 ```
 
-## Case 4: Installation Error of Apache Hadoop 
-#### NOTE. If you check the version of Hadoop, and there is an error $JAVA_HOME not found. Check whether java is installed or not. Make sure that the java in use is java version 8.
-**The example of error :**  
-> **ERROR** the Hadoop version didn’t found after executing hadoop version command
->----
-### Set the environmental variable "JAVA_HOME"
-```
- export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
- ```
+[>> Top of *Dealing with Errors*](#dealing-with-errors)
 
- When error happened while starting Hadoop dfs because JAVA_HOME not set or not found, edit the hadoop.env file in $HADOOP_HOME/etc/hadoop/ directory. And set the JAVA_HOME with the installed java directory. 
+<br>
+
+## Case 4: Error for the Version Check of Apache Hadoop
+
+**ERROR :** The Hadoop version didn’t find JAVA_HOME after executing the Hadoop version command
+#### Then, Check whether java is installed or not.
+----
+#### 1. Make sure that the java in use is java version 8.
+#### 2. Set the environmental variable "JAVA_HOME"
+```
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+```
+
+[>> Top of *Dealing with Errors*](#dealing-with-errors)
+
+<br>
+
+
+## Case 5: Error for using JAVA_HOME while Starting Hadoop dfs
+**ERROR** When an error happened while starting Hadoop dfs because JAVA_HOME not set or not found.
+#### Then, edit the hadoop.env file in $HADOOP_HOME/etc/hadoop/ directory. And set the JAVA_HOME with the installed java directory. 
 ```
 JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 ```
 
-#### NOTE. If you have a Portainer installed on port 9000 change the Hadoop port to other than 9000 or change the Portainer port. Don't forget to change the KaspaCoreSystem application.conf too
+## Case 6: Notes on Changing the Port of Hadoop
+**NOTE :** If you have a Portainer installed on port 9000 change the Hadoop port to other than 9000 or change the Portainer port. Don't forget to change the KaspaCoreSystem application.conf too
 
+<br>
 
-## Case 5: Defense Center Installation Error
-### 1. If Kafka connector doesn't connect, please restart the connect-add service using these command and then try checking again:
+[>> Top of *Dealing with Errors*](#dealing-with-errors)
+<br>
+
+## Case 7: Error for the Kafka connector
+**ERROR :** Kafka connector doesn't connect
+#### Then, please restart the connect-add service using these commands and then try checking again:
 ```
 docker-compose start connect-add
 ```
-## Case 6:
-> **Error :** Connection error: ('Unable to connect to any servers', {'127.0.0.1': TypeError ('ref () does not take keyword arguments',)})
+
+[>> Top of *Dealing with Errors*](#dealing-with-errors)
+<br>
+
+## Case 8: Error for Cassandra
+> **ERROR :** Connection error: ('Unable to connect to any servers', {'127.0.0.1': TypeError ('ref () does not take keyword arguments',)})
 ----
-### 1.
+### Execute the following commands to deal with the error:
 ```
 sudo apt install python-pip
-```
-
-### 2.
-```
 pip install cassandra-driver
-```
-
-### 3.
-```
 export CQLSH_NO_BUNDLED=true
 ```
 
+[>> Top of *Dealing with Errors*](#dealing-with-errors)
