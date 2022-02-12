@@ -49,6 +49,8 @@ iface eth2 inet static
   address [IP address/netmask of eht2 (e.g. 172.16.2.24/24)]
 ```
 
+*Reference : http://manpages.ubuntu.com/manpages/trusty/man5/interfaces.5.html*
+
 # 5. MongoDB
 ## /etc/mongod.conf
 |  Configuration | Sample Value |  Description  |
