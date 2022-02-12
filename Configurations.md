@@ -159,7 +159,7 @@ iface eth2 inet static
 | SPARK_MASTER_HOST | <u>localhost</u> | The address of Spark master |
 | SPARK_MASTER_PORT | 7077 | Default port number of Spark master |
 | SPARK_PUBLIC_DNS | <u>172.16.2.50</u> | The public address of the Spark master |
-| SPARK_WORKER_OPTS | -D<u>x=y</u> | Configuration properties that apply only to the worker in the form "-Dx=y".<br>See below for a list of possible options. |
+| SPARK_WORKER_OPTS | "-D<u>x=y</u> -D<u>x=y</u> ..." | Configuration properties that apply only to the worker in the form "-Dx=y".<br>See below for a list of possible options. |
 
 SPARK_WORKER_OPTS supports the following properties:
 
