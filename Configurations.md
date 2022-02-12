@@ -159,7 +159,14 @@ iface eth2 inet static
 | SPARK_MASTER_HOST | <u>localhost</u> | The address of Spark master |
 | SPARK_MASTER_PORT | 7077 | Default port number of Spark master |
 | SPARK_PUBLIC_DNS | <u>spark.mataelang.id</u> | The public address of the Spark master |
-| SPARK_WORKER_OPTS | -Dspark.worker.cleanup.enabled=true | Configuration properties that apply only to the worker in the form "-Dx=y".<br>-Dspark.worker.cleanup.enabled: Enables periodic cleanup of worker / application directories. |
+| SPARK_WORKER_OPTS |  | Configuration properties that apply only to the worker in the form "-Dx=y".<br>See below for a list of possible options. |
+
+SPARK_WORKER_OPTS supports the following system properties:
+
+| Configuration | Value | Description | 
+| :--- | :--- | :--- |
+| spark.worker.cleanup.enabled | true | Enables periodic cleanup of worker / application directories. |
+| spark.worker.cleanup.appDataTtl | 604800 | The number of seconds to retain application work directories on each worker.<br>604800 = 7 days, 7 * 24 * 3600) |
 
 *Reference : https://spark.apache.org/docs/latest/spark-standalone.html*
 
