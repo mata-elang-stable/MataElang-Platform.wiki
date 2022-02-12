@@ -130,7 +130,7 @@ iface eth2 inet static
 
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
-| KAFKA_ADVERTISED_LISTENERS | PLAINTEXT://broker:29092,<br>PLAINTEXT_HOST://<u>172.16.2.40</u>:9092 | Specifies the address to access the broker from outside the Docker container. |
+| KAFKA_ADVERTISED_LISTENERS | PLAINTEXT://broker:29092,<br>PLAINTEXT_HOST://<u>172.16.2.40</u>:9092 | Specifies the address to access Kafka broker from outside the Docker container. |
 
 *Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
 
@@ -138,7 +138,7 @@ iface eth2 inet static
 
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
-| connect.mqtt.hosts | tcp://172.16.2.30:1833 | IP address of MQTT broker |
+| connect.mqtt.hosts | tcp://<u>172.16.2.30</u>:1833 | Specifies the address of MQTT broker. |
 
 *Reference: https://docs.lenses.io/4.3/integrations/connectors/stream-reactor/sources/mqttsourceconnector/#options*
 
