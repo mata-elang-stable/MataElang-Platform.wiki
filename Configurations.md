@@ -199,7 +199,7 @@ SPARK_WORKER_OPTS supports the following properties:
 | CASSANDRA_USERNAME | "<u>user</u>" | The username of Cassandra account |
 | CASSANDRA_PASSWORD | "<u>password</u>" | The password of Cassandra account |
 | CASSANDRA_KEYSPACE | "kaspa" | Cassandra keyspace for Kaspa |
-| MONGODB_URI = "[connection URL of MongoDB]" | mongodb://user:password@172.16.2.80:27017/ <br> stevia?replicaSet=rs0&authSource=admin | The connection URL for reading and writing to mongoDB |
+| MONGODB_URI | "mongodb://<u>user:password@172.16.2.80</u>:27017/stevia?replicaSet=rs0&authSource=admin" | The connection URL for MongoDB |
 
 ### KaspaCoreSystem/src/main/scala/me/mamotis/kaspacore/jobs/DataStream.scala
 
