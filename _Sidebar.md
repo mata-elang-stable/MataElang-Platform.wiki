@@ -24,7 +24,7 @@
 10. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-stevia)
 
 ## Configurations
-1. [Configurations](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/configurations)
+- [Configurations](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/configurations)
 
 ## Others
 [・ Operation Guides of Mata Elang](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Operation-Guides-of-Mata-Elang)
