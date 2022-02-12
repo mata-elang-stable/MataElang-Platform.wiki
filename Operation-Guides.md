@@ -1,49 +1,49 @@
-- [1. Start Procedure](#1-start-procedure)
-- [2. Stop Procedure](#2-stop-procedure)
+- [Start Procedure](#start-procedure)
+- [Stop Procedure](#stop-procedure)
 
-# 1. Start Procedure
+## Start Procedure
+
 ### 1. Snort
+
 ```
 sudo systemctl start mataelang-snort
 ```
+> NOTE : The systemd starts the service automatically. 
 
-> ***NOTE** : You don't need to use the command above at reboot. The `systemd` starts the service automatically due to the 'enable' command.*  
-<br>    
   
 ### 2. Mosquitto
+
 ```
 sudo systemctl start mosquitto
 ```
-
-> ***NOTE** : You don't need to use the command above at reboot. The `systemd` starts the service automatically due to the 'enable' command.*  
-<br>  
+> NOTE : The systemd starts the service automatically. 
 
 ### 3. Cassadra
+
 ```
 sudo systemctl start cassandra
-```
-
-> ***NOTE** : You don't need to use the command above at reboot. The `systemd` starts the service automatically due to the 'enable' command.*  
-<br>  
+> NOTE : The systemd starts the service automatically. ```
 
 ### 4. MongoDB
+
 ```
 systemctl start mongod
 ```
-
-> ***NOTE** : You don't need to use the command above at reboot. The `systemd` starts the service automatically due to the 'enable' command.*  
-<br>  
+> NOTE : The systemd starts the service automatically. 
 
 ### 5. Hadoop
+
 ```
 start-dfs.sh
 ```
 
 ### 6. Kafka
+
 ```
 cd ~/MataElang-Confluent
 sudo docker-compose up -d
-
+```
+```
 sudo docker-compose start connect-add
 ```
 
