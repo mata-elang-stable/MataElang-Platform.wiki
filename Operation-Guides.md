@@ -8,7 +8,7 @@
 ```
 sudo systemctl start mataelang-snort
 ```
-> NOTE : The systemd starts the service automatically. 
+- NOTE : The systemd starts the service automatically. 
 
   
 ### 2. Mosquitto
@@ -16,21 +16,21 @@ sudo systemctl start mataelang-snort
 ```
 sudo systemctl start mosquitto
 ```
-> NOTE : The systemd starts the service automatically. 
+- NOTE : The systemd starts the service automatically. 
 
 ### 3. Cassadra
 
 ```
 sudo systemctl start cassandra
 ```
-> NOTE : The systemd starts the service automatically.
+- NOTE : The systemd starts the service automatically.
 
 ### 4. MongoDB
 
 ```
 systemctl start mongod
 ```
-> NOTE : The systemd starts the service automatically. 
+- NOTE : The systemd starts the service automatically. 
 
 ### 5. Hadoop
 
@@ -42,8 +42,14 @@ start-dfs.sh
 
 ```
 cd ~/MataElang-Confluent
+```
+```
 sudo docker-compose up -d
 ```
+```
+sudo docker-compose ps
+```
+If the connect-add service exits with code 7, run the following command until the exit code is 0.
 ```
 sudo docker-compose start connect-add
 ```
