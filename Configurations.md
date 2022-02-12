@@ -126,7 +126,7 @@ iface eth2 inet static
 
 ## Kafka
 
-## docker-compose.yml
+### docker-compose.yml
 
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
@@ -134,7 +134,7 @@ iface eth2 inet static
 
 *Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
 
-## connector.json
+### connector.json
 
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
@@ -142,10 +142,19 @@ iface eth2 inet static
 
 *Reference: https://docs.lenses.io/4.3/integrations/connectors/stream-reactor/sources/mqttsourceconnector/#options*
 
-# 8. Spark & KaspaCore
-## /usr/local/spark/conf/spark-env.sh
-|  Configuration | Sample Value | Description |
-| ---- | ---- | ---- |
+## Spark & KaspaCore
+
+### ~/.bashrc
+
+| Configuration | Value | Description | 
+| :--- | :--- | :--- | 
+| SPARK_HOME | /usr/local/spark | Defines the path where Spark was installed. |
+| PATH | $PATH:$SPARK_HOME/sbin:$SPARK_HOME/bin | Sets the paths to look in when commands are executed. |
+
+### /usr/local/spark/conf/spark-env.sh
+
+| Configuration | Value | Description | 
+| :--- | :--- | :--- | 
 | SPARK_MASTER_HOST=[IP address] | localhost | Allow only access to the Spark master from yourself and prohibit access from outside |
 | SPARK_MASTER_PORT=[port number] | 7077 | Default port number of the Spark master |
 | SPARK_PUBLIC_DNS=[public address of Spark server] | 172.16.2.50 | The public DNS name or IP address of the Spark master and workers.|
@@ -153,9 +162,10 @@ iface eth2 inet static
 
 *Reference : https://spark.apache.org/docs/latest/spark-standalone.html*
 
-## KaspaCoreSystem/src/main/resources/application.conf 
-|  Configuration | Sample Value |  Description  |
-| ---- | ---- | ---- |
+### KaspaCoreSystem/src/main/resources/application.conf 
+
+| Configuration | Value | Description | 
+| :--- | :--- | :--- | 
 | KAFKA_BROKER_URL = "[connection URL of Kafka broker]" | 172.16.2.40:9092 | The connection URL for reading to Kafka broker |
 | SCHEMA_REGISTRY_URL = "[connection URL of Kafka schema registry]"| http://172.16.2.40:8081 | The connection URL for reading to Kafka schema registry |
 | KAFKA_INPUT_TOPIC = "[name]"| snoqttv5 | The name of the input topic |
@@ -177,9 +187,10 @@ iface eth2 inet static
 | CASSANDRA_KEYSPACE = "[keyspace]" | kaspa | Keyspace of Cassandra |
 | MONGODB_URI = "[connection URL of MongoDB]" | mongodb://user:password@172.16.2.80:27017/ <br> stevia?replicaSet=rs0&authSource=admin | The connection URL for reading and writing to mongoDB |
 
-## KaspaCoreSystem/src/main/scala/me/mamotis/kaspacore/jobs/DataStream.scala
-|  Configuration | Sample Value |  Description  |
-| ---- | ---- | ---- |
+### KaspaCoreSystem/src/main/scala/me/mamotis/kaspacore/jobs/DataStream.scala
+
+| Configuration | Value | Description | 
+| :--- | :--- | :--- | 
 |val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "[Connection URL of MongoDB]"))| mongodb://user:password@172.16.2.80:27017/stevia.event?replicaSet=rs0&authSource=admin | The connection URL for writing to MongoDB |
 | .foreach(writerMongoSig("[connection URL of MongoDB]"))| mongodb://user:password@172.16.2.80:27017/stevia.event1s?replicaSet=rs0&authSource=admin | The connection URL for writing to mongoDB |
 
