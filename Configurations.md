@@ -22,7 +22,7 @@
 
 | Configuration | Sample | Description |
 | :--- | :--- | :--- | 
-| NTP | NTP=0.id.pool.ntp.org (for Internet available network) <br>or<br>NTP=172.20.1.188 (for closed network) | Specifies the NTP server. |
+| NTP | 0.id.pool.ntp.org (for Internet available network) <br>or<br>172.20.1.188 (for closed network) | Specifies the NTP server. |
 
 *Reference : http://manpages.ubuntu.com/manpages/bionic/man5/timesyncd.conf.5.html*
 
@@ -65,9 +65,9 @@ iface eth2 inet static
 
 | Configuration | Sample | Description |
 | :--- | :--- | :--- | 
-| authenticator | authenticator: PasswordAuthenticator | Authenticates users with names and hashed passwords. |
-| rpc_address | rpc_address: 0.0.0.0 | Listens on all interfaces.<br>You must set the broadcast_rpc_address to a value other than 0.0.0.0. |
-| broadcast_rpc_address | broadcast_rpc_address: localhost | The RPC address for broadcast to drivers and other Cassandra nodes. |
+| authenticator | PasswordAuthenticator | Authenticates users with names and hashed passwords. |
+| rpc_address | 0.0.0.0 | Listens on all interfaces.<br>You must set the broadcast_rpc_address to a value other than 0.0.0.0. |
+| broadcast_rpc_address | localhost | The RPC address for broadcast to drivers and other Cassandra nodes. |
 
 *Reference : https://docs.datastax.com/en/cassandra-oss/3.0/cassandra/configuration/configCassandra_yaml.html*
 
@@ -77,10 +77,10 @@ iface eth2 inet static
 
 | Configuration | Sample | Description | 
 | :--- | :--- | :--- | 
-| net.port | net:<br>&nbsp;&nbsp;port: 27017 | Default port number of the MongoDB server|
-| net.bindIp | net:<br>&nbsp;&nbsp;bindIp: 0.0.0.0 | Allow access on all interfaces |
-| replication.replSetName | replication:<br>&nbsp;&nbsp;replSetName: rs0 | The name of the replica set |
-| security.authorization | security:<br>&nbsp;&nbsp;authorization: enabled | Enable user authentication |
+| net.port | 27017 | Default port number of the MongoDB server|
+| net.bindIp | 0.0.0.0 | Allow access on all interfaces |
+| replication.replSetName | rs0 | The name of the replica set |
+| security.authorization | enabled | Enable user authentication |
 
 *Reference : https://docs.mongodb.com/manual/reference/configuration-options/#configuration-file*
 
@@ -90,15 +90,15 @@ iface eth2 inet static
 
 | Configuration | Sample | Description | 
 | :--- | :--- | :--- | 
-| JAVA_HOME | export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64 | Defines the path where Java was installed. |
-| HADOOP_HOME | export HADOOP_HOME=/usr/local/hadoop | Defines the path where Hadoop was installed. |
-| PATH | export PATH=$PATH:$HADOOP_HOME/sbin:$HADOOP_HOME/bin | Sets the paths to look in when commands are executed. |
+| JAVA_HOME | /usr/lib/jvm/java-8-openjdk-amd64 | Defines the path where Java was installed. |
+| HADOOP_HOME | /usr/local/hadoop | Defines the path where Hadoop was installed. |
+| PATH | $PATH:$HADOOP_HOME/sbin:$HADOOP_HOME/bin | Sets the paths to look in when commands are executed. |
 
 ### /usr/local/hadoop/etc/hadoop/hadoop-env.sh
 
 | Configuration | Sample | Description | 
 | :--- | :--- | :--- | 
-| JAVA_HOME | export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64 | Notifies Hadoop service of the path where Java was installed. |
+| JAVA_HOME | /usr/lib/jvm/java-8-openjdk-amd64 | Notifies Hadoop service of the path where Java was installed. |
 
 ### /usr/local/hadoop/etc/hadoop/core-site.xml
 
