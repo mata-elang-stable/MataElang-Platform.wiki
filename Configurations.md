@@ -1,3 +1,8 @@
+[Back to HOME](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki)
+
+- [Time Zone and NTP](#time-zone-and-ntp)
+- [Snort](#snort)
+
 ## Time Zone and NTP
 
 ### /etc/ntp.conf
