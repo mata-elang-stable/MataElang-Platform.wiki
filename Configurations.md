@@ -13,7 +13,7 @@
 
 | Configuration | Value| Description |
 | :--- | :--- | :--- | 
-| restrict [network address] mask [netmask] [options]| restrict _172.20.1.0_ mask _255.255.255.0_ notrap nomodify | Allows the specified network to access NTP server.<br>- notrap: denies control message trap service.<br>- nomodify: responds to time queries, but ignores requests to change the time. |
+| restrict [network address] mask [netmask] [options]| restrict <u>172.20.1.0</u> mask <u>255.255.255.0</u> notrap nomodify | Allows the specified network to access NTP server.<br>- notrap: denies control message trap service.<br>- nomodify: responds to time queries, but ignores requests to change the time. |
 | server [NTP server] prefer | server 127.127.1.0 prefer | Specifies the preferred NTP server.<br>127.127.1.0 is a pseudo IP address to refer myself used in NTP. |
 | fudge [clock server] stratum 10 | fudge 127.127.1.0 stratum 10 | Reads the hardware clock of the specified host (usually itself), with stratum set to the 10th lowest priority.<br>If you want to refer to an external NTP server, you can comment it out. |
 
@@ -33,16 +33,16 @@
 
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
-| Protected Subnet | _172.16.1.0/24_ | Protected network address.<br>This is same as "$HOME_NET" of Snort. |
+| Protected Subnet | <u>172.16.1.0/24</u> | Protected network address.<br>This is same as "$HOME_NET" of Snort. |
 | External Subnet | any | External network address | 
 | MQTT Topic | snoqttv5 |     | 
-| Mosquitto (MQTT Broker) IP | _172.16.2.24_ | IPv4 address of MQTT in Defense Center |
+| Mosquitto (MQTT Broker) IP | <u>172.16.2.24</u> | IPv4 address of MQTT in Defense Center |
 | Mosquitto (MQTT Broker) Port | 1883 |      | 
-| Device ID | _sensor_001_ | Sensor ID | 
+| Device ID | <u>sensor_001</u> | Sensor ID | 
 | Network Interface | eth1 | NIC connected to the network tap | 
-| Company | _PT.ABC_ | Your company or organization | 
+| Company | <u>PT.ABC</u> | Your company or organization | 
 | What kind rules do you want to use? | 2. Registered | Snort rule you prefer to use. Community or Registered. | 
-| Oinkcode | xxxxxxxxxx | Download key associated with your snort account | 
+| Oinkcode | <u>xxxxxxxxxx</u> | Download key associated with your snort account | 
 
 ### /etc/network/interfaces
 
@@ -55,7 +55,7 @@ iface eth1 inet static
 
 auto eth2
 iface eth2 inet static
-  address [IP address/netmask of eht2 (e.g. 172.16.2.24/24)]
+  address 172.16.2.24/24
 ```
 
 *Reference : http://manpages.ubuntu.com/manpages/trusty/man5/interfaces.5.html*
@@ -130,7 +130,7 @@ iface eth2 inet static
 
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
-| KAFKA_ADVERTISED_LISTENERS | PLAINTEXT://broker:29092,<br>PLAINTEXT_HOST://_172.16.2.40_:9092 | Specifies the address to access the broker from outside the Docker container. |
+| KAFKA_ADVERTISED_LISTENERS | PLAINTEXT://broker:29092,<br>PLAINTEXT_HOST://<u>172.16.2.40</u>:9092 | Specifies the address to access the broker from outside the Docker container. |
 
 *Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
 
