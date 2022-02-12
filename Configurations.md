@@ -13,7 +13,7 @@
 
 | Configuration | Value| Description |
 | :--- | :--- | :--- | 
-| restrict [network address] mask [netmask] [options]| restrict 172.20.1.0 mask 255.255.255.0 notrap nomodify | Allows the specified network to access NTP server.<br>- notrap: denies control message trap service.<br>- nomodify: responds to time queries, but ignores requests to change the time. |
+| restrict [network address] mask [netmask] [options]| restrict _172.20.1.0_ mask _255.255.255.0_ notrap nomodify | Allows the specified network to access NTP server.<br>- notrap: denies control message trap service.<br>- nomodify: responds to time queries, but ignores requests to change the time. |
 | server [NTP server] prefer | server 127.127.1.0 prefer | Specifies the preferred NTP server.<br>127.127.1.0 is a pseudo IP address to refer myself used in NTP. |
 | fudge [clock server] stratum 10 | fudge 127.127.1.0 stratum 10 | Reads the hardware clock of the specified host (usually itself), with stratum set to the 10th lowest priority.<br>If you want to refer to an external NTP server, you can comment it out. |
 
@@ -23,7 +23,7 @@
 
 | Configuration | Value | Description |
 | :--- | :--- | :--- | 
-| NTP | 0.id.pool.ntp.org (for Internet available network) <br>or<br>172.20.1.188 (for closed network) | Specifies the NTP server. |
+| NTP | 0.id.pool.ntp.org (for Internet available network) <br>or<br>_172.20.1.188_ (for closed network) | Specifies the NTP server. |
 
 *Reference : http://manpages.ubuntu.com/manpages/bionic/man5/timesyncd.conf.5.html*
 
@@ -33,14 +33,14 @@
 
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
-| Protected Subnet | 172.16.1.0/24 | Protected network address.<br>This is same as "$HOME_NET" of Snort. |
+| Protected Subnet | _172.16.1.0/24_ | Protected network address.<br>This is same as "$HOME_NET" of Snort. |
 | External Subnet | any | External network address | 
 | MQTT Topic | snoqttv5 |     | 
-| Mosquitto (MQTT Broker) IP | 172.16.2.24 | IPv4 address of MQTT in Defense Center |
+| Mosquitto (MQTT Broker) IP | _172.16.2.24_ | IPv4 address of MQTT in Defense Center |
 | Mosquitto (MQTT Broker) Port | 1883 |      | 
-| Device ID | sensor_001 | Sensor ID | 
+| Device ID | _sensor_001_ | Sensor ID | 
 | Network Interface | eth1 | NIC connected to the network tap | 
-| Company | PT.ABC | Your company or organization | 
+| Company | _PT.ABC_ | Your company or organization | 
 | What kind rules do you want to use? | 2. Registered | Snort rule you prefer to use. Community or Registered. | 
 | Oinkcode | xxxxxxxxxx | Download key associated with your snort account | 
 
@@ -130,7 +130,7 @@ iface eth2 inet static
 
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
-| KAFKA_ADVERTISED_LISTENERS | PLAINTEXT://broker:29092,<br>PLAINTEXT_HOST://172.16.2.40:9092 | Specifies the address to access the broker from outside the Docker container. |
+| KAFKA_ADVERTISED_LISTENERS | PLAINTEXT://broker:29092,<br>PLAINTEXT_HOST://_172.16.2.40_:9092 | Specifies the address to access the broker from outside the Docker container. |
 
 *Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
 
