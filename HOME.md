@@ -29,16 +29,14 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 10. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-stevia)
 
 ## Configurations
+
 - [Configurations](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/configurations)
 
 ## Others
 
-[・ Operation Guides of Mata Elang](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Operation-Guides-of-Mata-Elang)
-
-[・ Communication Test](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Communication-Test)
-
-[・ Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors)
-
+- [Operation Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Operation-Guides-of-Mata-Elang)
+- [Communication Test](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Communication-Test)
+- [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors)
 
 ## Assumed IP Address Assignment
 
