@@ -184,8 +184,8 @@ SPARK_WORKER_OPTS supports the following properties:
 | SCHEMA_REGISTRY_URL | "http://<u>172.16.2.40</u>:8081" | The connection URL for schema registry |
 | KAFKA_INPUT_TOPIC | "snoqttv5" | The name of MQTT topic |
 | KAFKA_STARTING_OFFSET | "latest" | Kafka consumption starts at the latest offset |
-| KAFKA_BROKER_URL_OUTPUT | "<u>172.16.2.40</u>:9092" | The connection URL for Kafka broker |
-| KAFKA_OUTPUT_TOPIC | hitcountsec | The name of the output topic |
+| KAFKA_BROKER_URL_OUTPUT |    | Unused |
+| KAFKA_OUTPUT_TOPIC |    | Unused |
 | SPARK_MASTER = "[connection URL of spark master]" | spark://localhost:7077 | The connection URL of spark master |
 | SPARK_APP_NAME = "[name]" | Kaspa Core System Ultimate | The name of the spark application |
 | SPARK_APP_ID = "[ID]" | KaspaCoreUltimate | The ID of the spark application |
