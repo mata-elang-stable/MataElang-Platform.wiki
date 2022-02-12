@@ -11,32 +11,32 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 
 #### All Servers
 
-1. [Time Zone and NTP](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-time-zone-and-ntp) 
+1. [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/1.-time-zone-and-ntp) 
 
 #### Sensor
 
-2. [Snort](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-snort)
+2. [Snort](https://github.com/mata-elang-stable/mataelang-platform/wiki/2.-snort)
 
 #### Defense Center
 
-3. [Mosquitto](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/3.-mosquitto)
-4. [Cassandra](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-cassandra)
-5. [MongoDB](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/5.-mongodb)
-6. [Hadoop](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-hadoop)
-7. [Kafka](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-kafka)
-8. [Spark & KaspaCore](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-spark-&-kaspacore)
-9. [Kaspa Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-kaspa-dashboard)
-10. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-stevia)
+3. [Mosquitto](https://github.com/mata-elang-stable/mataelang-platform/wiki/3.-mosquitto)
+4. [Cassandra](https://github.com/mata-elang-stable/mataelang-platform/wiki/4.-cassandra)
+5. [MongoDB](https://github.com/mata-elang-stable/mataelang-platform/wiki/5.-mongodb)
+6. [Hadoop](https://github.com/mata-elang-stable/mataelang-platform/wiki/6.-hadoop)
+7. [Kafka](https://github.com/mata-elang-stable/mataelang-platform/wiki/7.-kafka)
+8. [Spark & KaspaCore](https://github.com/mata-elang-stable/mataelang-platform/wiki/8.-spark-&-kaspacore)
+9. [Kaspa Dashboard](https://github.com/mata-elang-stable/mataelang-platform/wiki/9.-kaspa-dashboard)
+10. [Stevia](https://github.com/mata-elang-stable/mataelang-platform/wiki/10.-stevia)
 
 ## Configurations
 
-- [Configurations](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/configurations)
+- [Configurations](https://github.com/mata-elang-stable/mataelang-platform/wiki/configurations)
 
 ## Others
 
-- [Operation Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/operation-guides)
-- [Communication Test](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Communication-Test)
-- [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors)
+- [Operation Guides](https://github.com/mata-elang-stable/mataelang-platform/wiki/operation-guides)
+- [Communication Test](https://github.com/mata-elang-stable/mataelang-platform/wiki/Communication-Test)
+- [Dealing with Errors](https://github.com/mata-elang-stable/mataelang-platform/wiki/Dealing-with-Errors)
 
 ## Assumed IP Address Assignment
 
