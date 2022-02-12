@@ -190,8 +190,8 @@ SPARK_WORKER_OPTS supports the following properties:
 | SPARK_APP_NAME | "Kaspa Core System Ultimate" | The name of Spark application |
 | SPARK_APP_ID | "KaspaCoreUltimate" | The ID of Spark application |
 | SPARK_CASSANDRA_CONNECTION_HOST | "<u>172.16.2.70</u>" | The address of Cassandra server |
-| GEOIP_PATH = "[connection path of GeoLite2-City]" | hdfs://localhost:9000/user/username/ <br> file/maxmind/GeoLite2-City.mmdb | The connection path of GeoLite2-City |
-| GEOIP_FILENAME = "[file name]" | GeoLite2-City.mmdb | The file name of GeoLite2-City for reading |
+| GEOIP_PATH | "hdfs://localhost:9000/user/ubuntu/file/maxmind/GeoLite2-City.mmdb" | The connection URL of GeoIP |
+| GEOIP_FILENAME | "GeoLite2-City.mmdb" | The file name of GeoIP |
 | HADOOP_EVENT_FILE_PATH = "[path of kaspa file]" | hdfs://localhost:9000/user/username/ <br> kaspa/ | The folder path of Hadoop-HDFS |
 | HADOOP_SCHEMA_FILE_PATH = "[path of raw_kaspa file]" | hdfs://localhost:9000/user/username/ <br> schema/raw_kaspa/schema.json | The folder path of Hadoop-HDFS |
 | CHECKPOINT_LOCATION = "[path of kaspa-checkpoint file]" | hdfs://localhost:9000/user/username/ <br> kaspa-checkpoint/ | The folder path of Hadoop-HDFS |
