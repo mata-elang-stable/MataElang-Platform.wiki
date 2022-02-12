@@ -22,7 +22,7 @@
 
 | Configuration | Sample | Description |
 | :--- | :--- | :--- | 
-| NTP=[NTP server] | NTP=0.id.pool.ntp.org (for Internet available network) <br>or<br>NTP=172.20.1.188 (for closed network) | Specifies the NTP server. |
+| NTP | NTP=0.id.pool.ntp.org (for Internet available network) <br>or<br>NTP=172.20.1.188 (for closed network) | Specifies the NTP server. |
 
 *Reference : http://manpages.ubuntu.com/manpages/bionic/man5/timesyncd.conf.5.html*
 
