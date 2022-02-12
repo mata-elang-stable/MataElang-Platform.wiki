@@ -22,7 +22,8 @@ sudo systemctl start mosquitto
 
 ```
 sudo systemctl start cassandra
-> NOTE : The systemd starts the service automatically. ```
+```
+> NOTE : The systemd starts the service automatically.
 
 ### 4. MongoDB
 
