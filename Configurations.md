@@ -117,7 +117,7 @@ iface eth2 inet static
 | dfs.namenode.name.dir | /home/ubuntu/hadoop/dfs/name | Defines the path where the DFS name node should stores the data. |
 | dfs.datanode.data.dir | /home/ubuntu/hadoop/dfs/data | Defines the path where the DFS data node should stores the data. |
 | dfs.replication | 1 | Defines the default number of block replication. If set to 1, it means no replication. |
-| dfs.namenode.rpc-bind-host | 0.0.0.0 | Defines the default file system. |
+| dfs.namenode.rpc-bind-host | 0.0.0.0 | Allows access to the name node on all interfaces. |
 
 *Reference: https://hadoop.apache.org/docs/r3.1.4/hadoop-project-dist/hadoop-common/ClusterSetup.html*
 
