@@ -156,10 +156,10 @@ iface eth2 inet static
 
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
-| SPARK_MASTER_HOST=[IP address] | localhost | Allow only access to the Spark master from yourself and prohibit access from outside |
-| SPARK_MASTER_PORT=[port number] | 7077 | Default port number of the Spark master |
-| SPARK_PUBLIC_DNS=[public address of Spark server] | 172.16.2.50 | The public DNS name or IP address of the Spark master and workers.|
-| SPARK_WORKER_OPTS=[option] | -Dspark.worker.cleanup.enabled=true | Configuration properties that apply only to the worker in the form "-Dx=y". <br>----<br>Option:<br>&nbsp; &nbsp; -Dspark.worker.cleanup.enabled: &nbsp; &nbsp; Enable periodic cleanup of worker / application directories <br>|
+| SPARK_MASTER_HOST | <u>localhost</u> | The address of Spark master |
+| SPARK_MASTER_PORT | 7077 | Default port number of Spark master |
+| SPARK_PUBLIC_DNS | <u>spark.mataelang.id</u> | The public address of the Spark master |
+| SPARK_WORKER_OPTS | -Dspark.worker.cleanup.enabled=true | Configuration properties that apply only to the worker in the form "-Dx=y". <br>----<br>Option:<br>&nbsp; &nbsp; -Dspark.worker.cleanup.enabled: &nbsp; &nbsp; Enable periodic cleanup of worker / application directories <br>|
 
 *Reference : https://spark.apache.org/docs/latest/spark-standalone.html*
 
