@@ -170,11 +170,11 @@ SPARK_WORKER_OPTS supports the following properties:
 
 *Reference : https://spark.apache.org/docs/latest/spark-standalone.html*
 
-### /usr/local/spark/conf/log4j.properties ***
+### /usr/local/spark/conf/log4j.properties
 
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
-| log4j.rootCategory | ERROR, console | Sets default logger level to ERROR and output to console. |
+| log4j.rootCategory | ERROR, console | Sets default logger level of Spark to ERROR and output to console. |
 
 *Reference : https://spark.apache.org/docs/latest/spark-standalone.html*
 
