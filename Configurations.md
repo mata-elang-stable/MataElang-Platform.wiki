@@ -186,10 +186,10 @@ SPARK_WORKER_OPTS supports the following properties:
 | KAFKA_STARTING_OFFSET | "latest" | Kafka consumption starts at the latest offset |
 | KAFKA_BROKER_URL_OUTPUT |    | Unused |
 | KAFKA_OUTPUT_TOPIC |    | Unused |
-| SPARK_MASTER = "[connection URL of spark master]" | spark://localhost:7077 | The connection URL of spark master |
-| SPARK_APP_NAME = "[name]" | Kaspa Core System Ultimate | The name of the spark application |
-| SPARK_APP_ID = "[ID]" | KaspaCoreUltimate | The ID of the spark application |
-| SPARK_CASSANDRA_CONNECTION_HOST = "[Cassandra server]"| 172.16.2.70 | IP address of Cassandra server |
+| SPARK_MASTER | "spark://<u>localhost</u>:7077" | The connection URL of Spark master |
+| SPARK_APP_NAME | "Kaspa Core System Ultimate" | The name of Spark application |
+| SPARK_APP_ID | "KaspaCoreUltimate" | The ID of Spark application |
+| SPARK_CASSANDRA_CONNECTION_HOST | "<u>172.16.2.70</u>" | The address of Cassandra server |
 | GEOIP_PATH = "[connection path of GeoLite2-City]" | hdfs://localhost:9000/user/username/ <br> file/maxmind/GeoLite2-City.mmdb | The connection path of GeoLite2-City |
 | GEOIP_FILENAME = "[file name]" | GeoLite2-City.mmdb | The file name of GeoLite2-City for reading |
 | HADOOP_EVENT_FILE_PATH = "[path of kaspa file]" | hdfs://localhost:9000/user/username/ <br> kaspa/ | The folder path of Hadoop-HDFS |
