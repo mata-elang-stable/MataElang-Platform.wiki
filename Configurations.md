@@ -78,7 +78,7 @@ iface eth2 inet static
 | Configuration | Sample | Description | 
 | :--- | :--- | :--- | 
 | net.port | net:<br>&nbsp;&nbsp;port: 27017 | Default port number of the MongoDB server|
-| net.bindIp | net:<br>&nbsp;&nbsp;bindIp: 0.0.0.0 | Allow access from all clients |
+| net.bindIp | net:<br>&nbsp;&nbsp;bindIp: 0.0.0.0 | Allow access on all interfaces |
 | replication.replSetName | replication:<br>&nbsp;&nbsp;replSetName: rs0 | The name of the replica set |
 | security.authorization | security:<br>&nbsp;&nbsp;authorization: enabled | Enable user authentication |
 
@@ -102,7 +102,22 @@ iface eth2 inet static
 
 ### /usr/local/hadoop/etc/hadoop/core-site.xml
 
+| Configuration | Sample | Description | 
+| :--- | :--- | :--- | 
+| fs.defaultFS | hdfs://localhost:9000 | Defines the default file system. |
+
+*Reference: https://hadoop.apache.org/docs/r3.1.4/hadoop-project-dist/hadoop-common/ClusterSetup.html*
+
 ### /usr/local/hadoop/etc/hadoop/hdfs-site.xml
+
+| Configuration | Sample | Description | 
+| :--- | :--- | :--- | 
+| dfs.namenode.name.dir | /home/ubuntu/hadoop/dfs/name | Defines the default file system. |
+| dfs.datanode.data.dir | /home/ubuntu/hadoop/dfs/data | Defines the default file system. |
+| dfs.replication | 1 | Defines the default file system. |
+| dfs.namenode.rpc-bind-host | 0.0.0.0 | Defines the default file system. |
+
+*Reference: https://hadoop.apache.org/docs/r3.1.4/hadoop-project-dist/hadoop-common/ClusterSetup.html*
 
 # 7.Kafka
 ## docker-compose.yml
