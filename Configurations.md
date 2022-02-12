@@ -6,6 +6,7 @@
 - [MongoDB](#mongodb)
 - [Hadoop](#hadoop)
 - [Kafka](#kafka)
+- [Spark & KaspaCore](#spark--kaspacore)
 
 ## Time Zone and NTP
 
