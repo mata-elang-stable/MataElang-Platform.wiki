@@ -56,6 +56,16 @@ iface eth2 inet static
 
 *Reference : http://manpages.ubuntu.com/manpages/trusty/man5/interfaces.5.html*
 
+## Cassandra
+
+### /etc/cassandra/cassandra.yaml
+
+| Configuration | Sample | Description |
+| ---- | ---- | ---- |
+| authenticator: []| authenticator: PasswordAuthenticator |   |
+| rpc_address: 0.0.0.0 | rpc_address: 0.0.0.0 |   |
+| authenticator: PasswordAuthenticator | authenticator: PasswordAuthenticator |  |
+
 # 5. MongoDB
 ## /etc/mongod.conf
 |  Configuration | Sample Value |  Description  |
