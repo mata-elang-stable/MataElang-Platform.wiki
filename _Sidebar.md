@@ -3,7 +3,7 @@
 ## Overview
 [・ HOME](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki)
 
-## Installation process
+## Installation
 
 ### All Servers
 1. [Time Zone and NTP](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-time-zone-and-ntp) 
@@ -23,8 +23,10 @@
 9. [Kaspa Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-kaspa-dashboard)
 10. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-stevia)
 
+## Configurations
+[Configurations](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/configurations)
+
 ## Others
-[・ Description of the Application Configuration Files](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Detailed-Description-of-the-Application-Configuration-Files)
 [・ Operation Guides of Mata Elang](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Operation-Guides-of-Mata-Elang)
 [・ Communication Test](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Communication-Test)
 [・ Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors)
