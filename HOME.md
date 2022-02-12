@@ -5,7 +5,7 @@ Mata Elang is the evolution of the Mata Garuda Internet Monitoring Project for I
 
 ![R D](https://user-images.githubusercontent.com/89955708/151763682-5fbcc189-f2ff-4e2a-b1dc-127e90d30e18.png)
 
-## Installation Process
+## Installation
 
 Here, as an example, we will show you how to set up the Mata Elang Platform.
 
