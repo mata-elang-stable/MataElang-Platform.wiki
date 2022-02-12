@@ -13,10 +13,29 @@
 ### /etc/systemd/timesyncd.conf
 
 | Configuration | Sample | Description |
-| ---- | ---- | ---- |
+| :--- | :--- | :--- | 
 | NTP=[NTP server] | NTP=0.id.pool.ntp.org (for Internet available network) <br>or<br>NTP=172.20.1.188 (for closed network) | Specifies the NTP server. |
 
 *Reference : http://manpages.ubuntu.com/manpages/bionic/man5/timesyncd.conf.5.html*
+
+## Snort
+
+### Setup
+
+| Configuration | Sample | Description | 
+| :--- | :--- | :--- | 
+| Protected Subnet | 172.16.1.0/24 | Protected network address. This is same as "$HOME_NET" of Snort. |
+| External Subnet | any | External network address | 
+| MQTT Topic | snoqttv5 |     | 
+| Mosquitto (MQTT Broker) IP | 172.16.2.24 | IPv4 address of MQTT in Defense Center |
+| Mosquitto (MQTT Broker) Port | 1883 |      | 
+| Device ID | sensor_001 |     | 
+| Network Interface | eth1 | NIC connected to the network tap | 
+| Company | PT.ABC | Your company or organization | 
+| What kind rules do you want to use? | 2. Registered | Snort rule you prefer to use. Community or Registered. | 
+| Oinkcode | xxxxxxxxxx | Download key associated with your snort account | 
+
+### /etc/network/interfaces
 
 # 5. MongoDB
 ## /etc/mongod.conf
