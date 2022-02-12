@@ -37,6 +37,18 @@
 
 ### /etc/network/interfaces
 
+```
+auto eth1
+iface eth1 inet static
+  address [IP address/netmask of eht1 (e.g. 172.16.1.8/24)]
+  up ip link set eth1 promisc on
+  down ip link set eth1 promisc off
+
+auto eth2
+iface eth2 inet static
+  address [IP address/netmask of eht2 (e.g. 172.16.2.24/24)]
+```
+
 # 5. MongoDB
 ## /etc/mongod.conf
 |  Configuration | Sample Value |  Description  |
