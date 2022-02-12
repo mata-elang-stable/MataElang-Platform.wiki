@@ -163,7 +163,7 @@ iface eth2 inet static
 
 SPARK_WORKER_OPTS supports the following system properties:
 
-| Configuration (x) | Value (y) | Description | 
+| Property(x) | Value(y) | Description | 
 | :--- | :--- | :--- |
 | spark.worker.cleanup.enabled | true | Enables periodic cleanup of worker / application directories. |
 | spark.worker.cleanup.appDataTtl | 604800 | The number of seconds to retain application work directories on each worker.<br>604800 = 7 days (7 * 24 * 3600) |
