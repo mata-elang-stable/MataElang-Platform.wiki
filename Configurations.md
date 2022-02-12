@@ -76,10 +76,10 @@ iface eth2 inet static
 
 | Configuration | Sample | Description |
 | :--- | :--- | :--- | 
-| net:<br>&nbsp;&nbsp;port: | net:<br>&nbsp;&nbsp;port: 27017 | Default port number of the MongoDB server|
-| net:<br>&nbsp;&nbsp;bindIp: [IP address] | 0.0.0.0 | Allow access from all clients |
-| replication:<br>&nbsp;&nbsp;replSetName: [name] | rs0 | The name of the replica set |
-| security:<br>&nbsp;&nbsp;authorization: [status] | enabled | Enable user authentication |
+| net.port | net:<br>&nbsp;&nbsp;port: 27017 | Default port number of the MongoDB server|
+| net.bindIp | net:<br>&nbsp;&nbsp;bindIp: 0.0.0.0 | Allow access from all clients |
+| replication.replSetName | replication:<br>&nbsp;&nbsp;replSetName: rs0 | The name of the replica set |
+| security.authorization | security:<br>&nbsp;&nbsp;authorization: enabled | Enable user authentication |
 
 *Reference : https://docs.mongodb.com/manual/reference/configuration-options/#configuration-file*
 
