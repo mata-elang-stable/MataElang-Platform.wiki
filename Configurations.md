@@ -8,11 +8,15 @@
 | server [NTP server] prefer | server 127.127.1.0 prefer | Specifies the preferred NTP server.<br>127.127.1.0 is a pseudo IP address to refer myself used in NTP. |
 | fudge [clock server] stratum 10 | fudge 127.127.1.0 stratum 10 | Reads the hardware clock of the specified host (usually itself), with stratum set to the 10th lowest priority.<br>If you want to refer to an external NTP server, you can comment it out. |
 
+*Reference : hhttp://manpages.ubuntu.com/manpages/bionic/man5/ntp.conf.5.html*
+
 ### /etc/systemd/timesyncd.conf
 
 | Configuration | Sample | Description |
 | ---- | ---- | ---- |
 | NTP=[NTP server] | NTP=0.id.pool.ntp.org (for Internet available network) <br>or<br>NTP=172.20.1.188 (for closed network) | Specifies the NTP server. |
+
+*Reference : http://manpages.ubuntu.com/manpages/bionic/man5/timesyncd.conf.5.html*
 
 # 5. MongoDB
 ## /etc/mongod.conf
