@@ -130,7 +130,7 @@ iface eth2 inet static
 
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
-| KAFKA_ADVERTISED_LISTENERS: PLAINTEXT:// <br> broker:29092,PLAINTEXT_HOST://[Kafka broker]:9092 | 172.16.2.40 | Specify the address to access the Kafka broker from outside the Docker container |
+| KAFKA_ADVERTISED_LISTENERS | PLAINTEXT://broker:29092,PLAINTEXT_HOST://172.16.2.40:9092 | Specifies the address to access the Kafka broker from outside the Docker container. |
 
 *Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
 
