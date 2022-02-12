@@ -43,7 +43,7 @@
 | Network Interface | eth1 | NIC connected to the network tap | 
 | Company | <u>PT.ABC</u> | Your company or organization | 
 | What kind rules do you want to use? | 2. Registered | Snort rule you prefer to use. Community or Registered. | 
-| Oinkcode | <u>xxxxxxxxxx</u> | Download key associated with your snort account | 
+| Oinkcode | <u>9b58xxxxxxxxxxb4a8</u> | Download key associated with your snort account | 
 
 ### /etc/network/interfaces
 
