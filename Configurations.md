@@ -10,7 +10,7 @@
 
 ### /etc/ntp.conf
 
-| Configuration | Sample | Description |
+| Configuration | Value| Description |
 | :--- | :--- | :--- | 
 | restrict [network address] mask [netmask] [options]| restrict 172.20.1.0 mask 255.255.255.0 notrap nomodify | Allows the specified network to access NTP server.<br>- notrap: denies control message trap service.<br>- nomodify: responds to time queries, but ignores requests to change the time. |
 | server [NTP server] prefer | server 127.127.1.0 prefer | Specifies the preferred NTP server.<br>127.127.1.0 is a pseudo IP address to refer myself used in NTP. |
@@ -20,7 +20,7 @@
 
 ### /etc/systemd/timesyncd.conf
 
-| Configuration | Sample | Description |
+| Configuration | Value | Description |
 | :--- | :--- | :--- | 
 | NTP | 0.id.pool.ntp.org (for Internet available network) <br>or<br>172.20.1.188 (for closed network) | Specifies the NTP server. |
 
@@ -30,7 +30,7 @@
 
 ### Setup
 
-| Configuration | Sample | Description | 
+| Configuration | Value | Description | 
 | :--- | :--- | :--- | 
 | Protected Subnet | 172.16.1.0/24 | Protected network address.<br>This is same as "$HOME_NET" of Snort. |
 | External Subnet | any | External network address | 
@@ -63,7 +63,7 @@ iface eth2 inet static
 
 ### /etc/cassandra/cassandra.yaml
 
-| Configuration | Sample | Description |
+| Configuration | Value | Description |
 | :--- | :--- | :--- | 
 | authenticator | PasswordAuthenticator | Authenticates users with names and hashed passwords. |
 | rpc_address | 0.0.0.0 | Listens on all interfaces.<br>You must set the broadcast_rpc_address to a value other than 0.0.0.0. |
@@ -75,7 +75,7 @@ iface eth2 inet static
 
 ### /etc/mongod.conf
 
-| Configuration | Sample | Description | 
+| Configuration | Value | Description | 
 | :--- | :--- | :--- | 
 | net.port | 27017 | Default port number of the MongoDB server|
 | net.bindIp | 0.0.0.0 | Allow access on all interfaces |
@@ -88,7 +88,7 @@ iface eth2 inet static
 
 ### ~/.bashrc
 
-| Configuration | Sample | Description | 
+| Configuration | Value | Description | 
 | :--- | :--- | :--- | 
 | JAVA_HOME | /usr/lib/jvm/java-8-openjdk-amd64 | Defines the path where Java was installed. |
 | HADOOP_HOME | /usr/local/hadoop | Defines the path where Hadoop was installed. |
@@ -96,13 +96,13 @@ iface eth2 inet static
 
 ### /usr/local/hadoop/etc/hadoop/hadoop-env.sh
 
-| Configuration | Sample | Description | 
+| Configuration | Value | Description | 
 | :--- | :--- | :--- | 
 | JAVA_HOME | /usr/lib/jvm/java-8-openjdk-amd64 | Notifies Hadoop service of the path where Java was installed. |
 
 ### /usr/local/hadoop/etc/hadoop/core-site.xml
 
-| Configuration | Sample | Description | 
+| Configuration | Value | Description | 
 | :--- | :--- | :--- | 
 | fs.defaultFS | hdfs://localhost:9000 | Defines the default file system. |
 
@@ -112,7 +112,7 @@ iface eth2 inet static
 
 ### /usr/local/hadoop/etc/hadoop/hdfs-site.xml
 
-| Configuration | Sample | Description | 
+| Configuration | Value | Description | 
 | :--- | :--- | :--- | 
 | dfs.namenode.name.dir | /home/ubuntu/hadoop/dfs/name | Defines the path where the DFS name node should stores the data. |
 | dfs.datanode.data.dir | /home/ubuntu/hadoop/dfs/data | Defines the path where the DFS data node should stores the data. |
