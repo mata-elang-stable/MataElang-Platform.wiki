@@ -64,8 +64,8 @@ iface eth2 inet static
 | Configuration | Sample | Description |
 | ---- | ---- | ---- |
 | authenticator | authenticator: PasswordAuthenticator | Authenticates users with names and hashed passwords. |
-| rpc_address | rpc_address: 0.0.0.0 | Listens on all interfaces. |
-| broadcast_rpc_address | broadcast_rpc_address: localhost |  |
+| rpc_address | rpc_address: 0.0.0.0 | Listens on all interfaces.<br>You must set the broadcast_rpc_address to a value other than 0.0.0.0. |
+| broadcast_rpc_address | broadcast_rpc_address: localhost | The RPC address for broadcast to drivers and other Cassandra nodes. |
 
 *Reference : https://docs.datastax.com/en/cassandra-oss/3.0/cassandra/configuration/configCassandra_yaml.html*
 
