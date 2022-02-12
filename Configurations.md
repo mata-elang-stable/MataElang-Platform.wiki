@@ -75,12 +75,12 @@ iface eth2 inet static
 
 ### /etc/mongod.conf
 
-| Configuration | Description |
-| :--- | :--- | 
-| net:<br>&nbsp;&nbsp;port: 27017 | Default port number of the MongoDB server|
-| net:<br>&nbsp;&nbsp;bindIp: 0.0.0.0 | Allow access from all clients |
-| replication:<br>&nbsp;&nbsp;replSetName: rs0 | The name of the replica set |
-| security:<br>&nbsp;&nbsp;authorization: enabled | Enable user authentication |
+| Configuration | Sample | Description | 
+| :--- | :--- | :--- | 
+| net.port | net:<br>&nbsp;&nbsp;port: 27017 | Default port number of the MongoDB server|
+| net.bindIp | net:<br>&nbsp;&nbsp;bindIp: 0.0.0.0 | Allow access from all clients |
+| replication.replSetName | replication:<br>&nbsp;&nbsp;replSetName: rs0 | The name of the replica set |
+| security.authorization | security:<br>&nbsp;&nbsp;authorization: enabled | Enable user authentication |
 
 *Reference : https://docs.mongodb.com/manual/reference/configuration-options/#configuration-file*
 
@@ -88,11 +88,21 @@ iface eth2 inet static
 
 ### ~/.bashrc
 
-| Configuration | Description |
-| :--- | :--- | 
-| export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64 | Defines the path where Java was installed. |
-| export HADOOP_HOME=/usr/local/hadoop | Defines the path where Hadoop was installed. |
-| export PATH=$PATH:$HADOOP_HOME/sbin:$HADOOP_HOME/bin | Sets the paths to look in when commands are executed. |
+| Configuration | Sample | Description | 
+| :--- | :--- | :--- | 
+| JAVA_HOME | export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64 | Defines the path where Java was installed. |
+| HADOOP_HOME | export HADOOP_HOME=/usr/local/hadoop | Defines the path where Hadoop was installed. |
+| PATH | export PATH=$PATH:$HADOOP_HOME/sbin:$HADOOP_HOME/bin | Sets the paths to look in when commands are executed. |
+
+### /usr/local/hadoop/etc/hadoop/hadoop-env.sh
+
+| Configuration | Sample | Description | 
+| :--- | :--- | :--- | 
+| JAVA_HOME | export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64 | Notifies Hadoop service of the path where Java was installed. |
+
+### /usr/local/hadoop/etc/hadoop/core-site.xml
+
+### /usr/local/hadoop/etc/hadoop/hdfs-site.xml
 
 # 7.Kafka
 ## docker-compose.yml
