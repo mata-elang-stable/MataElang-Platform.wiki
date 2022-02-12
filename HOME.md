@@ -28,9 +28,10 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 9. [Kaspa Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-kaspa-dashboard)
 10. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-stevia)
 
-## Others
+## Configurations
+1. [Configurations](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/configurations)
 
-・ [Description of the Application Configuration Files](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Detailed-Description-of-the-Application-Configuration-Files)
+## Others
 
 [・ Operation Guides of Mata Elang](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Operation-Guides-of-Mata-Elang)
 
