@@ -75,12 +75,12 @@ iface eth2 inet static
 
 ### /etc/mongod.conf
 
-| Configuration | Sample | Description |
-| :--- | :--- | :--- | 
-| net.port | net:<br>&nbsp;&nbsp;port: 27017 | Default port number of the MongoDB server|
-| net.bindIp | net:<br>&nbsp;&nbsp;bindIp: 0.0.0.0 | Allow access from all clients |
-| replication.replSetName | replication:<br>&nbsp;&nbsp;replSetName: rs0 | The name of the replica set |
-| security.authorization | security:<br>&nbsp;&nbsp;authorization: enabled | Enable user authentication |
+| Configuration | Description |
+| :--- | :--- | 
+| net:<br>&nbsp;&nbsp;port: 27017 | Default port number of the MongoDB server|
+| net:<br>&nbsp;&nbsp;bindIp: 0.0.0.0 | Allow access from all clients |
+| replication:<br>&nbsp;&nbsp;replSetName: rs0 | The name of the replica set |
+| security:<br>&nbsp;&nbsp;authorization: enabled | Enable user authentication |
 
 *Reference : https://docs.mongodb.com/manual/reference/configuration-options/#configuration-file*
 
@@ -88,11 +88,11 @@ iface eth2 inet static
 
 ### ~/.bashrc
 
-| Configuration | Sample | Description |
-| :--- | :--- | :--- | 
-| JAVA_HOME| export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64 | Default port number of the MongoDB server|
-| HADOOP_HOME | export HADOOP_HOME=/usr/local/hadoop | Allow access from all clients |
-| PATH | export PATH=$PATH:$HADOOP_HOME/sbin:$HADOOP_HOME/bin | The name of the replica set |
+| Configuration | Description |
+| :--- | :--- | 
+| export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64 | Defines the path where Java was installed. |
+| export HADOOP_HOME=/usr/local/hadoop | Defines the path where Hadoop was installed. |
+| export PATH=$PATH:$HADOOP_HOME/sbin:$HADOOP_HOME/bin | Sets the paths to look in when commands are executed. |
 
 # 7.Kafka
 ## docker-compose.yml
