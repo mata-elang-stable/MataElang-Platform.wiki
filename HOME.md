@@ -29,7 +29,7 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 10. [Stevia](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/10.-stevia)
 
 ## Configurations
-1. [Configurations](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/configurations)
+- [Configurations](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/configurations)
 
 ## Others
 
