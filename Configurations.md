@@ -12,7 +12,7 @@
 
 | Configuration | Sample | Description |
 | ---- | ---- | ---- |
-| NTP=[NTP server] | NTP=0.id.pool.ntp.org (for Internet enabled network) <br>or<br>NTP=172.20.1.188 (for closed network) | Specifies the NTP server. |
+| NTP=[NTP server] | NTP=0.id.pool.ntp.org (for Internet available network) <br>or<br>NTP=172.20.1.188 (for closed network) | Specifies the NTP server. |
 
 # 5. MongoDB
 ## /etc/mongod.conf
