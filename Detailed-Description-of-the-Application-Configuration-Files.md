@@ -2,14 +2,15 @@
 
 ### /etc/ntp.conf
 
-| Configuration | Sample Value | Description |
+| Configuration | Sample | Description |
 | ---- | ---- | ---- |
-| restrict [network address] mask [netmask] [options]| restrict 172.20.1.0 mask 255.255.255.0 notrap nomodify | Allows the specified network to access NTP.<br>notrap: denies control message trap service.<br>nomodify: responds to time queries, but ignores requests to change the time. |
+| restrict [network address] mask [netmask] [options]| restrict 172.20.1.0 mask 255.255.255.0 notrap nomodify | Allows the specified network to access NTP.<br>- notrap: denies control message trap service.<br>- nomodify: responds to time queries, but ignores requests to change the time. |
 | server [IP of NTP server] prefer | server 127.127.1.0 prefer | Specifies the preferred NTP server.<br>127.127.1.0 is a pseudo IP address to refer myself used in NTP. |
-| fudge [IP of clock server] stratum 10 | fudge 127.127.1.0 stratum 10 | Reads the hardware clock of the specified host (usually itself), with stratum set to the tenth lowest priority.<br>If you want to refer to an external NTP server, you can comment it out. |
+| fudge [IP of clock server] stratum 10 | fudge 127.127.1.0 stratum 10 | Reads the hardware clock of the specified host (usually itself), with stratum set to the 10th lowest priority.<br>If you want to refer to an external NTP server, you can comment it out. |
 
-## /etc/systemd/timesyncd.conf
-|  Configuration | Sample Value |  Description  |
+### /etc/systemd/timesyncd.conf
+
+| Configuration | Sample | Description |
 | ---- | ---- | ---- |
 |  NTP=[NTP server] or [your own NTP Server]  | 0.id.pool.ntp.org / 172.20.1.188 | Specify the synchronization server |
 
