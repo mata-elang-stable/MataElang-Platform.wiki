@@ -5,6 +5,7 @@
 - [Cassandra](#cassandra)
 - [MongoDB](#mongodb)
 - [Hadoop](#hadoop)
+- [Kafka](#kafka)
 
 ## Time Zone and NTP
 
@@ -123,18 +124,21 @@ iface eth2 inet static
 
 *Reference: https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/hdfs-default.xml*
 
-# 7.Kafka
+## Kafka
+
 ## docker-compose.yml
-|  Configuration | Sample Value |  Description  |
-| ---- | ---- | ---- |
+
+| Configuration | Value | Description | 
+| :--- | :--- | :--- | 
 | KAFKA_ADVERTISED_LISTENERS: PLAINTEXT:// <br> broker:29092,PLAINTEXT_HOST://[Kafka broker]:9092 | 172.16.2.40 | Specify the address to access the Kafka broker from outside the Docker container |
 
 *Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
 
 ## connector.json
-|  Configuration | Sample Value |  Description  |
-| ---- | ---- | ---- |
-|"connect.mqtt.hosts" : "tcp://[MQTT broker]:1883"| 172.16.2.30 | IP address of MQTT broker |
+
+| Configuration | Value | Description | 
+| :--- | :--- | :--- | 
+| connect.mqtt.hosts | tcp://172.16.2.30:1833 | IP address of MQTT broker |
 
 *Reference: https://docs.lenses.io/4.3/integrations/connectors/stream-reactor/sources/mqttsourceconnector/#options*
 
