@@ -3,6 +3,7 @@
 - [Time Zone and NTP](#time-zone-and-ntp)
 - [Snort](#snort)
 - [Cassandra](#cassandra)
+- [MongoDB](#mongodb)
 
 ## Time Zone and NTP
 
@@ -62,17 +63,19 @@ iface eth2 inet static
 ### /etc/cassandra/cassandra.yaml
 
 | Configuration | Sample | Description |
-| ---- | ---- | ---- |
+| :--- | :--- | :--- | 
 | authenticator | authenticator: PasswordAuthenticator | Authenticates users with names and hashed passwords. |
 | rpc_address | rpc_address: 0.0.0.0 | Listens on all interfaces.<br>You must set the broadcast_rpc_address to a value other than 0.0.0.0. |
 | broadcast_rpc_address | broadcast_rpc_address: localhost | The RPC address for broadcast to drivers and other Cassandra nodes. |
 
 *Reference : https://docs.datastax.com/en/cassandra-oss/3.0/cassandra/configuration/configCassandra_yaml.html*
 
-# 5. MongoDB
-## /etc/mongod.conf
-|  Configuration | Sample Value |  Description  |
-| ---- | ---- | ---- |
+## MongoDB
+
+### /etc/mongod.conf
+
+| Configuration | Sample | Description |
+| :--- | :--- | :--- | 
 | net: <br> &nbsp; &nbsp; port: [port number] | 27017 | Default port number of the MongoDB server|
 | net: <br> &nbsp; &nbsp; bindIp: [IP address] | 0.0.0.0 | Allow access from all clients |
 | replication: <br> &nbsp; &nbsp; replSetName: [name] | rs0 | The name of the replica set |
