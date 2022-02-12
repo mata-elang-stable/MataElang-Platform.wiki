@@ -4,6 +4,7 @@
 - [Snort](#snort)
 - [Cassandra](#cassandra)
 - [MongoDB](#mongodb)
+- [Hadoop](#hadoop)
 
 ## Time Zone and NTP
 
@@ -82,6 +83,16 @@ iface eth2 inet static
 | security.authorization | security:<br>&nbsp;&nbsp;authorization: enabled | Enable user authentication |
 
 *Reference : https://docs.mongodb.com/manual/reference/configuration-options/#configuration-file*
+
+## Hadoop
+
+### ~/.bashrc
+
+| Configuration | Sample | Description |
+| :--- | :--- | :--- | 
+| JAVA_HOME| export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64 | Default port number of the MongoDB server|
+| HADOOP_HOME | export HADOOP_HOME=/usr/local/hadoop | Allow access from all clients |
+| PATH | export PATH=$PATH:$HADOOP_HOME/sbin:$HADOOP_HOME/bin | The name of the replica set |
 
 # 7.Kafka
 ## docker-compose.yml
