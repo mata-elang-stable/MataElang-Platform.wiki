@@ -176,9 +176,6 @@ SPARK_WORKER_OPTS supports the following properties:
 | :--- | :--- | :--- | 
 | log4j.rootCategory | ERROR, console | Sets default logger level of Spark to ERROR and output to console. |
 
-*Reference : https://spark.apache.org/docs/latest/spark-standalone.html*
-
-
 ### KaspaCoreSystem/src/main/resources/application.conf 
 
 | Configuration | Value | Description | 
