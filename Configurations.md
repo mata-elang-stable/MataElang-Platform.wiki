@@ -192,13 +192,13 @@ SPARK_WORKER_OPTS supports the following properties:
 | SPARK_CASSANDRA_CONNECTION_HOST | "<u>172.16.2.70</u>" | The address of Cassandra server |
 | GEOIP_PATH | "hdfs://localhost:9000/user/ubuntu/file/maxmind/GeoLite2-City.mmdb" | The connection URL of GeoIP |
 | GEOIP_FILENAME | "GeoLite2-City.mmdb" | The file name of GeoIP |
-| HADOOP_EVENT_FILE_PATH | hdfs://localhost:9000/user/ubuntu/kaspa/ | The folder path of HDFS event |
+| HADOOP_EVENT_FILE_PATH | "hdfs://localhost:9000/user/ubuntu/kaspa/" | The folder path of HDFS event |
 | HADOOP_SCHEMA_FILE_PATH |    | Unused |
-| CHECKPOINT_LOCATION | hdfs://localhost:9000/user/ubuntu/kaspa-checkpoint/ | The folder path of Kaspa checkpoint |
+| CHECKPOINT_LOCATION | "hdfs://localhost:9000/user/ubuntu/kaspa-checkpoint/" | The folder path of Kaspa checkpoint |
 | KAFKA_CHECKPOINT_LOCATION |    | Unused |
-| CASSANDRA_USERNAME = "[Cassandra User]" | user | Set the ID to login cassandra |
-| CASSANDRA_PASSWORD = "[Cassandra Password]"| password | Set the password to login cassandra |
-| CASSANDRA_KEYSPACE = "[keyspace]" | kaspa | Keyspace of Cassandra |
+| CASSANDRA_USERNAME | "<u>user</u>" | The username of Cassandra account |
+| CASSANDRA_PASSWORD | "<u>password</u>" | The password of Cassandra account |
+| CASSANDRA_KEYSPACE | "kaspa" | Cassandra keyspace for Kaspa |
 | MONGODB_URI = "[connection URL of MongoDB]" | mongodb://user:password@172.16.2.80:27017/ <br> stevia?replicaSet=rs0&authSource=admin | The connection URL for reading and writing to mongoDB |
 
 ### KaspaCoreSystem/src/main/scala/me/mamotis/kaspacore/jobs/DataStream.scala
