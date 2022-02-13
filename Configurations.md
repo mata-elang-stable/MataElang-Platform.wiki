@@ -178,7 +178,7 @@ SPARK_WORKER_OPTS supports the following properties:
 
 ### KaspaCoreSystem/src/main/resources/application.conf 
 
-| Configuration | Value | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 
+| Configuration | Value | Description | 
 | :--- | :--- | :--- | 
 | KAFKA_BROKER_URL | "<u>172.16.2.40</u>:9092" | The connection URL for Kafka broker |
 | SCHEMA_REGISTRY_URL | "http://<u>172.16.2.40</u>:8081" | The connection URL for schema registry |
