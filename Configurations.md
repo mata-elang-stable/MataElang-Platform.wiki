@@ -56,7 +56,7 @@ iface eth1 inet static
 
 auto eth2
 iface eth2 inet static
-  address 172.16.2.24/24
+  address 172.16.2.24/24    # IP of eht2
 ```
 
 *Reference : http://manpages.ubuntu.com/manpages/trusty/man5/interfaces.5.html*
@@ -203,10 +203,12 @@ SPARK_WORKER_OPTS supports the following properties:
 
 ### KaspaCoreSystem/src/main/scala/me/mamotis/kaspacore/jobs/DataStream.scala
 
-| Configuration | Value | Description | 
-| :--- | :--- | :--- | 
-|val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "[Connection URL of MongoDB]"))| mongodb://user:password@172.16.2.80:27017/stevia.event?replicaSet=rs0&authSource=admin | The connection URL for writing to MongoDB |
-| .foreach(writerMongoSig("[connection URL of MongoDB]"))| mongodb://user:password@172.16.2.80:27017/stevia.event1s?replicaSet=rs0&authSource=admin | The connection URL for writing to mongoDB |
+```
+### Line 487
+val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "mongodb://user:password@172.16.2.80:27017/stevia.event?replicaSet=rs0&authSource=admin"))    # Connection URL for MongoDB
+### Line 717
+.foreach(writerMongoSig("mongodb://user:password@172.16.2.80:27017/stevia.event1s?replicaSet=rs0&authSource=admin"))    # Connection URL for MongoDB
+```
 
 # 9. Kaspa Dashboard
 ## ~/dashboard/KaspaServices/kaspaservices.env
