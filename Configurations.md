@@ -50,8 +50,8 @@
 
 ```
 auto eth1
-iface eth1 inet static
-  address [IP address/netmask of eht1 (e.g. 172.16.1.8/24)]
+iface eth1 inet manual
+  address 0.0.0.0/0
   up ip link set eth1 promisc on
   down ip link set eth1 promisc off
 
