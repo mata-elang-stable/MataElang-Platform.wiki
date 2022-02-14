@@ -263,6 +263,7 @@ val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "mongodb://user:password
 ## Stevia
 
 ### ~/stevia/resources/values.js
-|  Configuration | Sample Value |  Description  |
-| ---- | ---- | ---- |
-| mongoUrl: [connection URL of MongoDB] | mongodb://user:password@172.16.2.80:27017/ | The connection URL for reading to MongoDB|
+
+| Configuration | Value | Description | 
+| :--- | :--- | :--- | 
+| mongoUrl | mongodb://<u>user:password@172.16.2.80</u>:27017/ | The connection URL for MongoDB |
