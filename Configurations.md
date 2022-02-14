@@ -222,7 +222,7 @@ spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class me.mam
 | --master | spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT | Spark master URL | 
 | --class | me.mamotis.kaspacore.jobs.DataStream | The entry point for the application | 
 | --total-executor-cores | 4 | Total cores for all executors | 
-| --conf | <key>=<value> | Configurations | 
+| --conf | \<key\>=\<value\> | Configurations | 
 
 | Key | Value | Description | 
 | :--- | :--- | :--- | 
