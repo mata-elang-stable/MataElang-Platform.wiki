@@ -226,8 +226,8 @@ spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class me.mam
 
 | Key | Value | Description | 
 | :--- | :--- | :--- | 
-| spark.submit.deployMode | clinet | Description | 
-| spark.executor.cores | 1 | Description | 
+| spark.submit.deployMode | clinet | The deploy mode, "client" means to launch the driver program locally | 
+| spark.executor.cores | 1 | The number of cores to use on each executor | 
 
 *Reference : https://spark.apache.org/docs/latest/submitting-applications.html*
 
