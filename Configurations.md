@@ -7,6 +7,7 @@
 - [Hadoop](#hadoop)
 - [Kafka](#kafka)
 - [Spark & KaspaCore](#spark--kaspacore)
+- [Kaspa Dashboard](#kaspa-dashboard)
 
 ## Time Zone and NTP
 
@@ -210,16 +211,36 @@ val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "mongodb://user:password
 .foreach(writerMongoSig("mongodb://user:password@172.16.2.80:27017/stevia.event1s?replicaSet=rs0&authSource=admin"))    # Connection URL for MongoDB
 ```
 
-# 9. Kaspa Dashboard
-## ~/dashboard/KaspaServices/kaspaservices.env
+### spark-submit
+
+spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class me.mamotis.kaspacore.jobs.DataStream --total-executor-cores 4 --conf spark.submit.deployMode=client --conf spark.executor.cores=1 --conf spark.executor.memory=2g file:///usr/local/spark/jars/KaspaCore-assembly-0.1.jar
+
+| Option | Value | Description | 
+| :--- | :--- | :--- | 
+| --master | spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT | Description | 
+| --class | me.mamotis.kaspacore.jobs.DataStream | Description | 
+| --total-executor-cores | 4 | Description | 
+| --conf | configuratoins | Description | 
+
+| Configuration | Value | Description | 
+| :--- | :--- | :--- | 
+| spark.submit.deployMode | clinet | Description | 
+| spark.executor.cores | 1 | Description | 
+
+*Reference : https://spark.apache.org/docs/latest/submitting-applications.html*
+
+## Kaspa Dashboard
+
+### ~/dashboard/KaspaServices/kaspaservices.env
 |  Configuration | Sample Value |  Description  |
 | ---- | ---- | ---- |
 | CASSANDRA_USERNAME=[Cassandra user]| user | Set the ID to login Cassandra |
 | CASSANDRA_PASSWORD=[Cassandra password]| password | Set the password to login Cassandra | 
 | CASSANDRA_CLUSTER_HOST=[Cassandra server]| 172.16.2.70 | IP address of the Cassandra server |
 
-# 10. Stevia
-## ~/stevia/resources/values.js
+## Stevia
+
+### ~/stevia/resources/values.js
 |  Configuration | Sample Value |  Description  |
 | ---- | ---- | ---- |
 | mongoUrl: [connection URL of MongoDB] | mongodb://user:password@172.16.2.80:27017/ | The connection URL for reading to MongoDB|
