@@ -215,7 +215,7 @@ val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "mongodb://user:password
 
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
-| --master | spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT | Spark master URL | 
+| --master | spark://localhost:7077 | Spark master URL | 
 | --class | me.mamotis.kaspacore.jobs.DataStream | The entry point for the application | 
 | --total-executor-cores | 4 | Total cores for all executors | 
 | --conf | \<key\>=\<value\> | Configurations. See below for a list of possible keys. | 
@@ -226,6 +226,7 @@ val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "mongodb://user:password
 | :--- | :--- | :--- | 
 | spark.submit.deployMode | clinet | The deploy mode, "client" means to launch the driver program locally | 
 | spark.executor.cores | 1 | The number of cores to use on each executor | 
+| spark.executor.memory | 2g | The amount of memory to use per executor process |
 
 *Reference : https://spark.apache.org/docs/latest/submitting-applications.html*
 
