@@ -231,6 +231,8 @@ spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class me.mam
 
 *Reference : https://spark.apache.org/docs/latest/submitting-applications.html*
 
+*Reference : https://spark.apache.org/docs/latest/configuration.html*
+
 ## Kaspa Dashboard
 
 ### ~/dashboard/KaspaServices/kaspaservices.env
