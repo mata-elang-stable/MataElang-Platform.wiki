@@ -9,6 +9,8 @@
 - [Spark & KaspaCore](#spark--kaspacore)
 - [Kaspa Dashboard](#kaspa-dashboard)
 
+---
+
 ## Time Zone and NTP
 
 ### /etc/ntp.conf
@@ -28,6 +30,8 @@
 | NTP | 0.id.pool.ntp.org (for Internet available network) <br>or<br><u>172.20.1.188</u> (for closed network) | Specifies the NTP server. |
 
 *Reference : http://manpages.ubuntu.com/manpages/bionic/man5/timesyncd.conf.5.html*
+
+---
 
 ## Snort
 
@@ -62,6 +66,8 @@ iface eth2 inet static
 
 *Reference : http://manpages.ubuntu.com/manpages/trusty/man5/interfaces.5.html*
 
+---
+
 ## Cassandra
 
 ### /etc/cassandra/cassandra.yaml
@@ -73,6 +79,8 @@ iface eth2 inet static
 | broadcast_rpc_address | localhost | The RPC address for broadcast to drivers and other Cassandra nodes. |
 
 *Reference : https://docs.datastax.com/en/cassandra-oss/3.0/cassandra/configuration/configCassandra_yaml.html*
+
+---
 
 ## MongoDB
 
@@ -86,6 +94,8 @@ iface eth2 inet static
 | security.authorization | enabled | Enable user authentication |
 
 *Reference : https://docs.mongodb.com/manual/reference/configuration-options/#configuration-file*
+
+---
 
 ## Hadoop
 
@@ -126,6 +136,8 @@ iface eth2 inet static
 
 *Reference: https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/hdfs-default.xml*
 
+---
+
 ## Kafka
 
 ### docker-compose.yml
@@ -143,6 +155,8 @@ iface eth2 inet static
 | connect.mqtt.hosts | tcp://<u>172.16.2.30</u>:1833 | Specifies the address of MQTT broker. |
 
 *Reference: https://docs.lenses.io/4.3/integrations/connectors/stream-reactor/sources/mqttsourceconnector/#options*
+
+---
 
 ## Spark & KaspaCore
 
@@ -232,14 +246,19 @@ val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "mongodb://user:password
 
 *Reference : https://spark.apache.org/docs/latest/configuration.html*
 
+---
+
 ## Kaspa Dashboard
 
 ### ~/dashboard/KaspaServices/kaspaservices.env
-|  Configuration | Sample Value |  Description  |
-| ---- | ---- | ---- |
-| CASSANDRA_USERNAME=[Cassandra user]| user | Set the ID to login Cassandra |
-| CASSANDRA_PASSWORD=[Cassandra password]| password | Set the password to login Cassandra | 
-| CASSANDRA_CLUSTER_HOST=[Cassandra server]| 172.16.2.70 | IP address of the Cassandra server |
+
+| Configuration | Value | Description | 
+| :--- | :--- | :--- | 
+| CASSANDRA_USERNAME | <u>user</u> | Cassandra user |
+| CASSANDRA_PASSWORD | <u>password</u> | Password of Cassandra user | 
+| CASSANDRA_CLUSTER_HOST | <u>172.16.2.70</u> | Address of Cassandra server |
+
+---
 
 ## Stevia
 
