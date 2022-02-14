@@ -213,16 +213,14 @@ val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "mongodb://user:password
 
 ### spark-submit
 
-```
-spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class me.mamotis.kaspacore.jobs.DataStream --total-executor-cores 4 --conf spark.submit.deployMode=client --conf spark.executor.cores=1 --conf spark.executor.memory=2g file:///usr/local/spark/jars/KaspaCore-assembly-0.1.jar
-```
-
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
 | --master | spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT | Spark master URL | 
 | --class | me.mamotis.kaspacore.jobs.DataStream | The entry point for the application | 
 | --total-executor-cores | 4 | Total cores for all executors | 
-| --conf | \<key\>=\<value\> | Configurations | 
+| --conf | \<key\>=\<value\> | Configurations. See below for a list of possible keys. | 
+
+--conf  supports the following keys:
 
 | Key | Value | Description | 
 | :--- | :--- | :--- | 
