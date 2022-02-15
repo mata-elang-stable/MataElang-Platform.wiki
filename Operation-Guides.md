@@ -3,7 +3,7 @@
 
 ## Start Procedure
 
-When starting the Mata Elang system, start each component as below.
+When starting the Mata Elang system, start each component in the following order.
 
 ### 1. Snort
 
