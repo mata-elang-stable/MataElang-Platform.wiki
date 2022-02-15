@@ -82,7 +82,7 @@ cd ~/stevia
 nohup npm start &
 ```
 
-# 2. Stop Procedure
+## Stop Procedure
 
 ### 1. Snort
 ```
