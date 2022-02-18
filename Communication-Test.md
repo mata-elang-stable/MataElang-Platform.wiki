@@ -2,17 +2,17 @@
 #### To confirm the data streaming is fine, please test the following.
 > &emsp;&emsp;&emsp;&emsp;Start  
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Test 1: Receiving Data from the Sensor to MQTT](#-communication-test-1--receiving-data-from-the-sensor-to-mqtt) → *If failed, go to [Check 1](#-check-status-1--snort-mqtt)*<br> 
+> [Test 1: Receiving Data from the Sensor to MQTT](#-communication-test-1--receiving-data-from-the-sensor-to-mqtt) → *If you failed, go to [Check 1](#-check-status-1--snort-mqtt)*<br> 
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Test 2: Receiving Data from the Sensor to Kafka](#-communication-test-2--receiving-data-from-the-sensor-to-kafka) → *If failed, go to [Check 2](#-check-status-2--kafka)*<br> 
+> [Test 2: Receiving Data from the Sensor to Kafka](#-communication-test-2--receiving-data-from-the-sensor-to-kafka) → *If you failed, go to [Check 2](#-check-status-2--kafka)*<br> 
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Test 3: Checking the jobs on Spark and Hadoop](#-communication-test-3--checking-the-jobs-on-spark-and-hadoop) → *If failed, go to [Check 3](#check-3-hadoop--spark)*<br>
+> [Test 3: Checking the jobs on Spark and Hadoop](#-communication-test-3--checking-the-jobs-on-spark-and-hadoop) → *If you failed, go to [Check 3](#check-3-hadoop--spark)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Test 4: Receiving Data from the Internet to Database](#-communication-test-4--receiving-data-from-the-internet-to-database) → *If failed, go to [Check 4](#check-4-cassandra--mongodb)*<br>
+> [Test 4: Receiving Data from the Internet to Database](#-communication-test-4--receiving-data-from-the-internet-to-database) → *If you failed, go to [Check 4](#check-4-cassandra--mongodb)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Test 5: Receiving Data from the Internet to Kaspa Dashboard](#-communication-test-5--receiving-data-from-the-internet-to-kaspa-dashboard) → *If failed, go to [Check 5](#-check-status-5--kaspa-dashboard)*<br>
+> [Test 5: Receiving Data from the Internet to Kaspa Dashboard](#-communication-test-5--receiving-data-from-the-internet-to-kaspa-dashboard) → *If you failed, go to [Check 5](#-check-status-5--kaspa-dashboard)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
-> [Test 6: Receiving Data from the Internet to Stevia](#-communication-test-6--receiving-data-from-the-internet-to-stevia) → *If failed, go to [Check 6](#-check-status-6--stevia)*<br>
+> [Test 6: Receiving Data from the Internet to Stevia](#-communication-test-6--receiving-data-from-the-internet-to-stevia) → *If you failed, go to [Check 6](#-check-status-6--stevia)*<br>
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
 > &emsp;&emsp;&emsp;&emsp;Finish  
 
