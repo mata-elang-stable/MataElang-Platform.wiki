@@ -16,7 +16,7 @@
 > &emsp;&emsp;&emsp;&emsp;&emsp;**↓**  <br>
 > &emsp;&emsp;&emsp;&emsp;Finish  
 
-> #### List of Check 1 ~ 6 including Startup confirmation Commands 
+> #### List of Check 1 ~ 6 including Startup Confirmation Commands 
 > [Check 1 : Snort & Mosuitto](#-check-status-1--snort-mqtt) <br>
 > [Check 2 : Kafka](#-check-status-2--kafka) <br>
 > [Check 3 : Hadoop & Spark](#check-3-hadoop--spark) <br>
