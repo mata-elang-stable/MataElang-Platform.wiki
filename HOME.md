@@ -36,7 +36,7 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 
 - [Operation Guides](https://github.com/mata-elang-stable/mataelang-platform/wiki/operation-guides)
 - [Communication Test](https://github.com/mata-elang-stable/mataelang-platform/wiki/Communication-Test)
-- [Errors and Solutions)](https://github.com/mata-elang-stable/mataelang-platform/wiki/errors-and-solutions)
+- [Errors and Solutions](https://github.com/mata-elang-stable/mataelang-platform/wiki/errors-and-solutions)
 
 ## Assumed IP Address Assignment in this wiki
 
@@ -51,4 +51,4 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 | Kaspa   | 172.16.2.100/24 |
 | Stevia  | 172.16.2.105/24 |
 | ELK  | 172.16.2.110/24 |
-| Snort | 172.16.1.8/24 <br> 172.16.2.24/24 |
+| Snort | 172.16.2.24/24 <br> 0.0.0.0/0 as promiscuous mode |
