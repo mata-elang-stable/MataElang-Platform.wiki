@@ -1,4 +1,3 @@
-# Errors and Solutions
 
 ## Case 1 : Error for the Submit of Spark Application 
 **The example of error :**  
@@ -61,6 +60,8 @@ nohup spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class 
 [>> Top of *Dealing with Errors*](#dealing-with-errors)
 <br>
 
+
+---
 ## Cassandra
 
 ### Installation Error: "the public key is not available"
@@ -92,6 +93,7 @@ The execution user of the command is wrong.
 
 According to the above error message, the execution user must be "ubuntu", not "root". You need to run the command as user "ubuntu".
 
+---
 ## Kaspa Dashboard
 
 ### I can not log in to Kaspa Dashboard
