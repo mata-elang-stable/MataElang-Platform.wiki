@@ -34,7 +34,7 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 
 ## Others
 
-- [Operation Guides](https://github.com/mata-elang-stable/mataelang-platform/wiki/operation-guides)
+- [Operation Procedures](https://github.com/mata-elang-stable/mataelang-platform/wiki/operation-procedures)
 - [Communication Test](https://github.com/mata-elang-stable/mataelang-platform/wiki/Communication-Test)
 - [Errors and Solutions](https://github.com/mata-elang-stable/mataelang-platform/wiki/errors-and-solutions)
 
