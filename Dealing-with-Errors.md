@@ -92,26 +92,32 @@ http://<Kaspa Dashboard (e.g. 172.16.2.100)>:8800/login
 
 ## Cassandra
 
-#### Installation
+#### Installation Error
 
-> **ERROR** GPG error: http://www.apache.org 36x InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY A278B781FE4B2BDA
+> ERROR GPG error: http://www.apache.org 36x InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY A278B781FE4B2BDA
 
-----
-#### You will need to reset the public key. Run the following commands to deal with the error
+**Cause:**
+
+You specified the wrong public key. However, this error is caused by Inadequate document.
+
+**Solution:**
+
+You need to run the command with the correct public key like the following.
+
 ```
 sudo apt-key adv --keyserver pool.sks-keyservers.net --recv-key A278B781FE4B2BDA && sudo apt update
 ```
 
-#### spark-submit
+#### Spark-submit Error
 
 > FileFormatWriter: Aborting job 02fc1ecd-9b98-4e1f-bf76-74986997d126.
 org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 4 times, most recent failure: Lost task 0.3 in stage 0.0 (TID 9, 153.127.38.167, executor 2): org.apache.hadoop.security.AccessControlException: Permission denied: user=root, access=WRITE, inode="/user/ubuntu/kaspa":ubuntu:supergroup:drwxr-xr-x
 
-** Cause: **
+**Cause:**
 
 The execution user of the command is wrong.
 
-** Solution: **
+**Solution:**
 
 According to the above error message, the execution user must be "ubuntu", not "root". You need to run the command as user "ubuntu".
 
