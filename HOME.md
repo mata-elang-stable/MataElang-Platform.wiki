@@ -36,9 +36,9 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 
 - [Operation Guides](https://github.com/mata-elang-stable/mataelang-platform/wiki/operation-guides)
 - [Communication Test](https://github.com/mata-elang-stable/mataelang-platform/wiki/Communication-Test)
-- [Dealing with Errors](https://github.com/mata-elang-stable/mataelang-platform/wiki/Dealing-with-Errors)
+- [Errors and Solutions)](https://github.com/mata-elang-stable/mataelang-platform/wiki/errors-and-solutions)
 
-## Assumed IP Address Assignment
+## Assumed IP Address Assignment in this wiki
 
 | Service | IP Address     |
 | ------- | -------------- |
