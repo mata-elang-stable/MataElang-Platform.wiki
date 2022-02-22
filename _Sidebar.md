@@ -29,6 +29,6 @@
 
 ## Others
 
-- [Operation Guides](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/operation-guides)
-- [Communication Test](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Communication-Test)
-- [Dealing with Errors](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/Dealing-with-Errors)
+- [Operation Procedures](https://github.com/mata-elang-stable/mataelang-platform/wiki/operation-procedures)
+- [Communication Test](https://github.com/mata-elang-stable/mataelang-platform/wiki/Communication-Test)
+- [Errors and Solutions](https://github.com/mata-elang-stable/mataelang-platform/wiki/errors-and-solutions)
