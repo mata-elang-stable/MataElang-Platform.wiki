@@ -90,8 +90,10 @@ http://<Kaspa Dashboard (e.g. 172.16.2.100)>:8800/login
 [>> Top of *Dealing with Errors*](#dealing-with-errors)
 <br>
 
-## Case 3: Installation Error of Apache Cassandra
-**The example of error :**
+## Cassandra
+
+#### Installation
+
 > **ERROR** GPG error: http://www.apache.org 36x InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY A278B781FE4B2BDA
 
 ----
@@ -100,9 +102,18 @@ http://<Kaspa Dashboard (e.g. 172.16.2.100)>:8800/login
 sudo apt-key adv --keyserver pool.sks-keyservers.net --recv-key A278B781FE4B2BDA && sudo apt update
 ```
 
-[>> Top of *Dealing with Errors*](#dealing-with-errors)
+#### spark-submit
 
-<br>
+> FileFormatWriter: Aborting job 02fc1ecd-9b98-4e1f-bf76-74986997d126.
+org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 4 times, most recent failure: Lost task 0.3 in stage 0.0 (TID 9, 153.127.38.167, executor 2): org.apache.hadoop.security.AccessControlException: Permission denied: user=root, access=WRITE, inode="/user/ubuntu/kaspa":ubuntu:supergroup:drwxr-xr-x
+
+** Cause: **
+
+The execution user of the command is wrong.
+
+** Solution: **
+
+According to the above error message, the execution user must be "ubuntu", not "root". You need to run the command as user "ubuntu".
 
 ## Case 4: Error for the Version Check of Apache Hadoop
 
