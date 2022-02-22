@@ -80,6 +80,23 @@ You need to run the command with the correct public key like the following.
 sudo apt-key adv --keyserver pool.sks-keyservers.net --recv-key A278B781FE4B2BDA && sudo apt update
 ```
 
+### Installation Error: "Unable to connect to any servers"
+
+> ERROR: Connection error: ('Unable to connect to any servers', {'127.0.0.1': TypeError ('ref () does not take keyword arguments',)})
+
+**- Cause**
+
+The required tools are not installed.
+
+**- Solution**
+
+Install the required tools and set the environment variable as follows:
+```
+sudo apt install python-pip
+pip install cassandra-driver
+export CQLSH_NO_BUNDLED=true
+```
+
 ### Spark-submit Error: "AccessControlException"
 
 > FileFormatWriter: Aborting job 02fc1ecd-9b98-4e1f-bf76-74986997d126.
@@ -150,15 +167,3 @@ docker-compose start connect-add
 
 [>> Top of *Dealing with Errors*](#dealing-with-errors)
 <br>
-
-## Case 8: Error for Cassandra
-> **ERROR :** Connection error: ('Unable to connect to any servers', {'127.0.0.1': TypeError ('ref () does not take keyword arguments',)})
-----
-### Execute the following commands to deal with the error:
-```
-sudo apt install python-pip
-pip install cassandra-driver
-export CQLSH_NO_BUNDLED=true
-```
-
-[>> Top of *Dealing with Errors*](#dealing-with-errors)
