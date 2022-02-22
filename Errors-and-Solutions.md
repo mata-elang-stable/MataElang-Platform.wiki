@@ -113,7 +113,7 @@ According to the above error message, the execution user must be "ubuntu", not "
 ---
 ## Kaspa Dashboard
 
-### I can not log in to Kaspa Dashboard even though the password is correct.
+### I can not login to Kaspa Dashboard even though the password is correct.
 
 **- Cause**
 
