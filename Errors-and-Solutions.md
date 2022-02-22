@@ -1,12 +1,4 @@
-# Dealing with Errors
-- [Case 1 : Error for the Submit of Spark Application](#case-1--error-for-the-submit-of-spark-application)
-- [Case 2 : Error to Log in to Kaspa Dashboard](#case-2--error-to-log-in-to-kaspa-dashboard)
-- [Case 3 : Installation Error of Apache Cassandra](#case-3-installation-error-of-apache-cassandra)
-- [Case 4 : Error for the Version Check of Apache Hadoop](#case-4-error-for-the-version-check-of-apache-hadoop)
-- [Case 5 : Error for using JAVA_HOME while Starting Hadoop dfs](#case-5-error-for-using-java_home-while-starting-hadoop-dfs)
-- [Case 6 : Notes on Changing the Port of Hadoop](#case-6-notes-on-changing-the-port-of-hadoop)
-- [Case 7 : Error for the Kafka Connector](#case-7-error-for-the-kafka-connector)
-- [Case 8 : Error for Cassandra](#case-8-error-for-cassandra)
+# Errors and Solutions
 
 ## Case 1 : Error for the Submit of Spark Application 
 **The example of error :**  
@@ -69,27 +61,6 @@ nohup spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class 
 [>> Top of *Dealing with Errors*](#dealing-with-errors)
 <br>
 
-## Case 2 : Error to log in to Kaspa Dashboard
-**ERROR :** The case that you are unable to log in to Kaspa Dashbord using your ID and password, even if you have previously logged in. 
-#### Then, Execute the following commands to deal with the error:
-----
-### 1. Restart Kaspa Dashboard
-```
-cd ~/KaspaDashboard  
-sudo docker-compose restart
-```
-- You need to restart Kaspa Dashboard. 
-- Also, you will need this process while you got an error with the Cassandra, because Kaspa Dashboard will not recover automatically. 
-
-### 2. Try again to login to Kaspa Dashboard
-```
-http://<Kaspa Dashboard (e.g. 172.16.2.100)>:8800/login
-```
-- Check again if you can login to Kaspa Dashboard with your ID and password.
-
-[>> Top of *Dealing with Errors*](#dealing-with-errors)
-<br>
-
 ## Cassandra
 
 #### Installation Error: "the public key is not available"
@@ -120,6 +91,22 @@ The execution user of the command is wrong.
 **- Solution**
 
 According to the above error message, the execution user must be "ubuntu", not "root". You need to run the command as user "ubuntu".
+
+## Kaspa Dashboard
+
+#### Can not log in to Kaspa Dashboard
+
+**- Cause**
+
+It is caused by the lost connection between Kaspa dashboard service and Cassandra.
+
+**- Solution**
+
+Restart Kaspa dashboard service and then login to the dashboard.
+```
+cd ~/KaspaDashboard  
+sudo docker-compose restart
+```
 
 ## Case 4: Error for the Version Check of Apache Hadoop
 
