@@ -50,6 +50,19 @@
 | What kind rules do you want to use? | 2. Registered | Snort rule you prefer to use. Community or Registered. | 
 | Oinkcode | <u>9b58xxxxxxxxxxb4a8</u> | Download key associated with your snort account | 
 
+### /etc/mataelang-sensor/sensor.env
+
+```
+PROTECTED_SUBNET=172.16.1.0/24
+EXTERNAL_SUBNET=any
+ALERT_MQTT_TOPIC=snoqttv5
+ALERT_MQTT_SERVER=172.16.2.24
+ALERT_MQTT_PORT=1883
+DEVICE_ID=sensor_001
+NETINT=eth1
+COMPANY=PT.ABC
+```
+
 ### /etc/network/interfaces
 
 ```
