@@ -49,4 +49,5 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 | Cassandra | 172.16.2.70/24 |
 | Kaspa   | 172.16.2.100/24 |
 | ELK  | 172.16.2.110/24 |
+| Zabbix | 172.16.2.110/24 |
 | Snort | 172.16.2.24/24 <br> 0.0.0.0/0 as promiscuous mode |
