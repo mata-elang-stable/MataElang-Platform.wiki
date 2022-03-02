@@ -27,8 +27,7 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 5. [Hadoop](https://github.com/mata-elang-stable/mataelang-platform/wiki/6.-hadoop)
 6. [Kafka](https://github.com/mata-elang-stable/mataelang-platform/wiki/7.-kafka)
 7. [Spark & KaspaCore](https://github.com/mata-elang-stable/mataelang-platform/wiki/8.-spark-&-kaspacore)
-8. [Kaspa Dashboard](https://github.com/mata-elang-stable/mataelang-platform/wiki/9.-kaspa-dashboard)
-9. [Stevia](https://github.com/mata-elang-stable/mataelang-platform/wiki/10.-stevia)
+
 
 ## Configurations
 
