@@ -3,7 +3,6 @@
 - [Time Zone and NTP](#time-zone-and-ntp)
 - [Snort](#snort)
 - [Cassandra](#cassandra)
-- [MongoDB](#mongodb)
 - [Hadoop](#hadoop)
 - [Kafka](#kafka)
 - [Spark & KaspaCore](#spark--kaspacore)
@@ -92,21 +91,6 @@ iface eth2 inet static
 | broadcast_rpc_address | localhost | The RPC address for broadcast to drivers and other Cassandra nodes. |
 
 *Reference : https://docs.datastax.com/en/cassandra-oss/3.0/cassandra/configuration/configCassandra_yaml.html*
-
----
-
-## MongoDB
-
-### /etc/mongod.conf
-
-| Configuration | Value | Description | 
-| :--- | :--- | :--- | 
-| net.port | 27017 | Default port number of the MongoDB server|
-| net.bindIp | 0.0.0.0 | Allow access on all interfaces |
-| replication.replSetName | rs0 | The name of the replica set |
-| security.authorization | enabled | Enable user authentication |
-
-*Reference : https://docs.mongodb.com/manual/reference/configuration-options/#configuration-file*
 
 ---
 
@@ -208,12 +192,12 @@ SPARK_WORKER_OPTS supports the following properties:
 
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
-| KAFKA_BROKER_URL | "<u>172.16.2.40</u>:9092" | The connection URL for Kafka broker |
+| KAFKA_BROKER_URL | "<u>172.16.2.40</u>:9092" | The connection URL for Kafka broker (Consumer) |
 | SCHEMA_REGISTRY_URL | "http://<u>172.16.2.40</u>:8081" | The connection URL for schema registry |
-| KAFKA_INPUT_TOPIC | "snoqttv5" | The name of MQTT topic |
+| KAFKA_INPUT_TOPIC | "snoqttv5" | The name of Kafka topic to consume |
 | KAFKA_STARTING_OFFSET | "latest" | Kafka consumption starts at the latest offset |
-| KAFKA_BROKER_URL_OUTPUT |    | Unused |
-| KAFKA_OUTPUT_TOPIC |    | Unused |
+| KAFKA_BROKER_URL_OUTPUT | "<u>172.16.2.40</u>:9092" | The connection URL for Kafka broker (Producer) |
+| KAFKA_EVENT1S_OUTPUT_TOPIC | "event_1s" | The name of Kafka topic to write the 1s interval data |
 | SPARK_MASTER | "spark://<u>localhost</u>:7077" | The connection URL of Spark master |
 | SPARK_APP_NAME | "Kaspa Core System Ultimate" | The name of Spark application |
 | SPARK_APP_ID | "KaspaCoreUltimate" | The ID of Spark application |
@@ -229,15 +213,6 @@ SPARK_WORKER_OPTS supports the following properties:
 | CASSANDRA_KEYSPACE | "kaspa" | Cassandra keyspace for Kaspa |
 | MONGODB_URI | "mongodb://<u>user:password@172.16.2.80</u>:27017/stevia?replicaSet=rs0&authSource=admin" | The connection URL for MongoDB |
 
-### KaspaCoreSystem/src/main/scala/me/mamotis/kaspacore/jobs/DataStream.scala
-
-```
-### Line 487
-val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "mongodb://user:password@172.16.2.80:27017/stevia.event?replicaSet=rs0&authSource=admin"))    # Connection URL for MongoDB
-### Line 717
-.foreach(writerMongoSig("mongodb://user:password@172.16.2.80:27017/stevia.event1s?replicaSet=rs0&authSource=admin"))    # Connection URL for MongoDB
-```
-
 ### spark-submit
 
 | Configuration | Value | Description | 
@@ -251,7 +226,7 @@ val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "mongodb://user:password
 
 | Key | Value | Description | 
 | :--- | :--- | :--- | 
-| spark.submit.deployMode | clinet | The deploy mode, "client" means to launch the driver program locally | 
+| spark.submit.deployMode | cluster | The deploy mode, "client" means to launch the driver program locally, "cluster" means to launch the driver program as cluster | 
 | spark.executor.cores | 1 | The number of cores to use on each executor | 
 | spark.executor.memory | 2g | The amount of memory to use per executor process |
 
@@ -270,13 +245,3 @@ val writeConfig: WriteConfig = WriteConfig(Map("uri" -> "mongodb://user:password
 | CASSANDRA_USERNAME | <u>user</u> | Cassandra user |
 | CASSANDRA_PASSWORD | <u>password</u> | Password of Cassandra user | 
 | CASSANDRA_CLUSTER_HOST | <u>172.16.2.70</u> | Address of Cassandra server |
-
----
-
-## Stevia
-
-### ~/stevia/resources/values.js
-
-| Configuration | Value | Description | 
-| :--- | :--- | :--- | 
-| mongoUrl | mongodb://<u>user:password@172.16.2.80</u>:27017/ | The connection URL for MongoDB |
