@@ -16,13 +16,16 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 
 1. [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/1.-time-zone-and-ntp) 
 
+#### Defense Center
+
+2. [Mosquitto](https://github.com/mata-elang-stable/mataelang-platform/wiki/2.-mosquitto)
+
 #### Sensor
 
-2. [Snort](https://github.com/mata-elang-stable/mataelang-platform/wiki/2.-snort)
+3. [Snort](https://github.com/mata-elang-stable/mataelang-platform/wiki/3.-snort)
 
 #### Defense Center
 
-3. [Mosquitto](https://github.com/mata-elang-stable/mataelang-platform/wiki/3.-mosquitto)
 4. [Cassandra](https://github.com/mata-elang-stable/mataelang-platform/wiki/4.-cassandra)
 5. [Hadoop](https://github.com/mata-elang-stable/mataelang-platform/wiki/6.-hadoop)
 6. [Kafka](https://github.com/mata-elang-stable/mataelang-platform/wiki/7.-kafka)
