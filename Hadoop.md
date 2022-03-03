@@ -261,4 +261,4 @@ hdfs dfs -ls /user/<username>/file/maxmind
 
 ##
 
-[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/7.-kafka)
+[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/kafka)
