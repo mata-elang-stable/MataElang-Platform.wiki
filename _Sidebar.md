@@ -7,20 +7,20 @@
 
 ### All Servers
 
-1. [Time Zone and NTP](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-time-zone-and-ntp) 
+1. [Time Zone and NTP](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/time-zone-and-ntp) 
 
 ### Defense Center
 
-2. [Mosquitto](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-mosquitto)
+2. [Mosquitto](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/mosquitto)
 
 ### Sensor
 
-3. [Snort](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/3.-snort)
+3. [Snort](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/snort)
 
 ### Defense Center
 
-4. [Cassandra](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-cassandra)
-5. [Hadoop](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-hadoop)
+4. [Cassandra](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/cassandra)
+5. [Hadoop](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/hadoop)
 6. [Kafka](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-kafka)
 7. [Spark & KaspaCore](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-spark-&-kaspacore)
 8. [ELK Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Dashboard)
