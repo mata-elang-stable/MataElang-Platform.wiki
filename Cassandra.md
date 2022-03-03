@@ -185,4 +185,4 @@ cqlsh> exit
 
 ##
 
-[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/5.-mongodb)
+[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/hadoop)
