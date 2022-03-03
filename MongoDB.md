@@ -158,5 +158,3 @@ MongoDB server version: 4.2.17
 - Show version: `mongo -version`
 
 ## 
-
-[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/6.-hadoop)
