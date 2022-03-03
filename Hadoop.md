@@ -165,6 +165,7 @@ nano /usr/local/hadoop/etc/hadoop/core-site.xml
 nano /usr/local/hadoop/etc/hadoop/hdfs-site.xml
 ```
 - Configuration
+  - **DO NOT** forget to change \<username\>.
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
@@ -204,6 +205,7 @@ start-dfs.sh
 
 **15. Create Hadoop-HDFS directories.**
 
+- **DO NOT** forget to change \<username\>.
 ```
 hdfs dfs -mkdir -p hdfs://localhost:9000/user/<username>/job
 hdfs dfs -mkdir -p hdfs://localhost:9000/user/<username>/kaspa
