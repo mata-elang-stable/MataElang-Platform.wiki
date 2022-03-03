@@ -63,8 +63,8 @@ sbt -V
 ```
 - Result
 ```
-sbt version in this project: 1.6.1
-sbt script version: 1.6.1
+sbt version in this project: 1.6.2
+sbt script version: 1.6.2
 ```
 
 **4. Install Scala and check the version.**
