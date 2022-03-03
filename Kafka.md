@@ -139,4 +139,4 @@ curl http://localhost:8083/connectors
 
 ##
 
-[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/8.-spark-&-kaspacore)
+[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/park-&-kaspacore)
