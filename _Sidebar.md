@@ -21,8 +21,8 @@
 
 4. [Cassandra](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/cassandra)
 5. [Hadoop](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/hadoop)
-6. [Kafka](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-kafka)
-7. [Spark & KaspaCore](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-spark-&-kaspacore)
+6. [Kafka](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/kafka)
+7. [Spark & KaspaCore](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/spark-&-kaspacore)
 8. [ELK Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Dashboard)
 9. [Zabbix Service Monitoring System](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-Zabbix-:-Service-Monitoring-System)
 
