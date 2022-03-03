@@ -6,15 +6,19 @@
 ## Installation
 
 ### All Servers
+
 1. [Time Zone and NTP](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/1.-time-zone-and-ntp) 
-
-### Sensor
-
-2. [Snort](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/2.-snort)
 
 ### Defense Center
 
-3. [Mosquitto](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/3.-mosquitto)
+2. [Mosquitto](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-mosquitto)
+
+### Sensor
+
+3. [Snort](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/3.-snort)
+
+### Defense Center
+
 4. [Cassandra](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/4.-cassandra)
 5. [Hadoop](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/6.-hadoop)
 6. [Kafka](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/7.-kafka)
