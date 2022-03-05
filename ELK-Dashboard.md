@@ -79,16 +79,18 @@ input {
 }
 ```
 
-7. restart logstash and kibana to reconnect  to elasticsearch with new passwords
+**8. restart logstash and kibana to reconnect to elasticsearch with new passwords.**
+
 ```
 sudo docker-compose up -d logstash kibana
 ```
 
-8. Check User password (elastic, kibana_system)
+**9. Check User password (elastic, kibana_system).**
+
 ```
 curl http://localhost:9200 -u user:passsword
 ```
-Reuslt
+- Reuslt
 ```
 {
   "name" : "32becb30ead1",
@@ -108,7 +110,6 @@ Reuslt
   "tagline" : "You Know, for Search"
 }
 ```
-
 
 9. Access Kibana on `http://localhost:5601` and use elastic user
 
