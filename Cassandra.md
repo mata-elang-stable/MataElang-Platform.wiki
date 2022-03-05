@@ -162,14 +162,9 @@ wget https://raw.githubusercontent.com/Mata-Elang-Stable/MataElang-Cassandra/mai
 ```
 cqlsh -u <user> -p <password>
 ```
-
-- Kaspa admin user will be set in kaspaclient.env of [Kaspa Dashboard](https://github.com/mata-elang-stable/mataelang-platform/wiki/9.-kaspa-dashboard). 
-- Do not change the value of 'password_hash'
-
+- Commands
 ```
 cqlsh> source 'cassandraQueryScript.cql'
-cqlsh> use kaspa;
-cqlsh> INSERT INTO user (username, company, email, first_name, group, last_name, password_hash, time_joined) VALUES ('admin', 'kaspa', 'admin@kaspa.com', 'firstname', 'group', 'lastname', '$6$rounds=656000$aS2RFKm/fkVcHWi1$QaltqzL92qlShWP9hG2vWIHZ1qCzRnIXApavcCBvaewGQGZArBNvQRazfMabJonZaXzmwMwuodGFYAV3h5Pzw0', toTimeStamp(now()));
 cqlsh> exit
 ```
 
