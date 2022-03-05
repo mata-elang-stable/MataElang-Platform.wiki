@@ -39,7 +39,7 @@ openjdk version "1.8.0_312"
 **2. Prepare the package database for installation.**
 
 ```
-curl https://downloads.apache.org/dist/cassandra/KEYS | sudo apt-key add -
+curl https://downloads.apache.org/cassandra/KEYS | sudo apt-key add -
 ```
 ```
 echo "deb http://www.apache.org/dist/cassandra/debian 311x main" | sudo tee -a /etc/apt/sources.list.d/cassandra.sources.list
