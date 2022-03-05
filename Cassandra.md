@@ -39,6 +39,11 @@ openjdk version "1.8.0_312"
 **2. Prepare the package database for installation.**
 
 ```
+cd ~
+git clone https://github.com/Mata-Elang-Stable/MataElang-Cassandra.git
+```
+
+```
 curl https://www.apache.org/dist/cassandra/KEYS | sudo apt-key add -
 ```
 ```
