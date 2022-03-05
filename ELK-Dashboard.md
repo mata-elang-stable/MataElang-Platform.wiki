@@ -20,17 +20,21 @@ docker-compose --version
 docker-compose version 1.29.2, build 5becea4c
 ```
 
-**2. Make clone of [Mata-Elang-Stable/Dashboard](https://github.com/Mata-Elang-Stable/Dashboard) from github.**
+**2. Make clone of [Mata-Elang-Stable/Dashboard](https://github.com/mata-elang-stable/dashboard) from GitHub.**
 
 ```
 cd ~
+```
+```
 git clone https://github.com/Mata-Elang-Stable/Dashboard.git
 ```
 
-2. Run the docker-compose first for setting user password
+**3. Run the docker-compose first for setting user password.**
+
 ```
 cd Dashboard
-
+```
+```
 sudo docker-compose up -d elasticsearch
 ```
 
