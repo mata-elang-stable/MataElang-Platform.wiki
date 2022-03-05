@@ -38,32 +38,34 @@ cd Dashboard
 sudo docker-compose up -d elasticsearch
 ```
 
-3. Reset the password of the all user (elastic, kibana_system), and enter the new password
+**4. Reset the password of the all user (elastic, kibana_system), and enter the new password.**
+
 ```
 sudo docker-compose exec elasticsearch bin/elasticsearch-reset-password --batch --user elastic -i
 sudo docker-compose exec elasticsearch bin/elasticsearch-reset-password --batch --user kibana_system -i
 ```
 
-4. Change password on kibana.yml and logstash.conf, replace `<NEW PASSWORD HERE>`
+**5. Change password on kibana.yml and logstash.conf, replace `<NEW PASSWORD HERE>`.**
 
-use elastic user just created
+- Use elastic user just created.
 ```
 nano logstash/pipeline/logstash.conf
 
 ```
 
-use kibana_system password just created
+- Use kibana_system password just created
 ```
 nano kibana/config/kibana.yml
 ````
 
+**6. change the new password inside the .env (replace changeme for each user password just created).**
 
-5. change the new password inside the .env (replace changeme for each user password just created)
 ```
 nano .env
 ```
 
-6. Add logstash pipeline configuration to consuming kafka topic from kafka on the input section, and change `<kafka server url>`
+**7. Add logstash pipeline configuration to consuming kafka topic from kafka on the input section, and change `<kafka server url>`.**
+
 ```
 nano logstash/pipeline/logstash.conf
 ```
