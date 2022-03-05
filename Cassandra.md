@@ -41,6 +41,7 @@ openjdk version "1.8.0_312"
 ```
 cd ~
 git clone https://github.com/Mata-Elang-Stable/MataElang-Cassandra.git
+cd MataElang-Cassandra
 ```
 
 ```
