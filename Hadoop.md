@@ -9,7 +9,7 @@
 - [Install GeoLite2](#install-geolite2)
 - [Useful Commands](#useful-commands)
 
-![Hadoop](https://user-images.githubusercontent.com/11935643/147687107-b1ae2859-4873-4279-a95f-818c7ccd33e7.png)
+![Hadoop](https://user-images.githubusercontent.com/11935643/156879563-4be55d6c-bf3b-47c4-84e8-c7edf81826bc.png)
 
 ## Prerequisite
 
