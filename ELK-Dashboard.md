@@ -4,10 +4,15 @@
 - [x] [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) already set.
 - [x] [Docker 20.10.11 or later](https://docs.docker.com/engine/install/ubuntu/) installed and ready.
 
-0. Install docker-compose.
+**1. Install docker-compose and check its version.**
+
 ```
 sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+```
+```
 sudo chmod +x /usr/local/bin/docker-compose
+```
+```
 docker-compose --version
 ```
 - Result
@@ -15,11 +20,10 @@ docker-compose --version
 docker-compose version 1.29.2, build 5becea4c
 ```
 
+**2. Make clone of [Mata-Elang-Stable/Dashboard](https://github.com/Mata-Elang-Stable/Dashboard) from github.**
 
-1. Make clone of [Mata-Elang-Stable/Dashboard](https://github.com/Mata-Elang-Stable/Dashboard) from gitub 
 ```
 cd ~
-
 git clone https://github.com/Mata-Elang-Stable/Dashboard.git
 ```
 
