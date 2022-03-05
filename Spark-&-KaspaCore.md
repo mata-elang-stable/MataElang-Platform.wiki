@@ -282,7 +282,7 @@ cp -p ./target/scala-2.11/KaspaCore-assembly-0.1.jar /usr/local/spark/jars
 cd ~/KaspaCoreSystem
 ```
 ```
-spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class me.mamotis.kaspacore.jobs.DataStream --total-executor-cores 4 --conf spark.submit.deployMode=cluster --conf spark.executor.cores=1 --conf spark.executor.memory=2g file:///usr/local/spark/jars/KaspaCore-assembly-0.1.jar
+spark-submit --master spark://localhost:7077 --class me.mamotis.kaspacore.jobs.DataStream --total-executor-cores 4 --conf spark.submit.deployMode=cluster --conf spark.executor.cores=1 --conf spark.executor.memory=2g file:///usr/local/spark/jars/KaspaCore-assembly-0.1.jar
 ```
 
 **18. Check Spark application from the following URL on your PC's browser.**
