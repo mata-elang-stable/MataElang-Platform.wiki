@@ -116,10 +116,7 @@ source ~/.bashrc
 **8. Configure environment variables of Spark.**
 
 ```
-cd /usr/local/spark/conf
-```
-```
-cp -p spark-env.sh.template spark-env.sh
+cp -p /usr/local/spark/conf/spark-env.sh.template /usr/local/spark/conf/spark-env.sh
 ``` 
 
 ```
@@ -221,6 +218,10 @@ git clone https://github.com/Mata-Elang-Stable/KaspaCoreSystem.git
 ## Configure KaspaCore
 
 **15. Edit "application.conf".**
+
+```
+cp -p ~/KaspaCoreSystem/src/main/resources/application.conf.example ~/KaspaCoreSystem/src/main/resources/application.conf
+``` 
 
 ```
 nano ~/KaspaCoreSystem/src/main/resources/application.conf
