@@ -165,6 +165,9 @@ cqlsh -u <user> -p <password>
 - Commands
 ```
 cqlsh> source 'cassandraQueryScript.cql'
+cqlsh> use kaspa;
+cqlsh> describe tables;
+ (table list)
 cqlsh> exit
 ```
 
