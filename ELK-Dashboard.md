@@ -112,7 +112,8 @@ curl http://localhost:9200 -u kibana_system:<passsword>
 }
 ```
 
-**10. Access Kibana on `http://<ELK Server (e.g. 172.16.2.110)>:5601` and use elastic user.**
+**10. Access Kibana and login as elastic user.**
 
+- URL: `http://<ELK Server (e.g. 172.16.2.110)>:5601`
 
 10. Import Mataelang-Dashboard Template to kibana, on the side panel, Stack Management->Saved Object->import MataElang-ELK-Dasboard.ndjson
