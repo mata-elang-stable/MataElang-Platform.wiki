@@ -85,10 +85,10 @@ input {
 sudo docker-compose up -d logstash kibana
 ```
 
-**9. Check User password (elastic, kibana_system).**
+**9. Check each user password (elastic, kibana_system).**
 
 ```
-curl http://localhost:9200 -u user:passsword
+curl http://localhost:9200 -u <user>:<passsword>
 ```
 - Reuslt
 ```
