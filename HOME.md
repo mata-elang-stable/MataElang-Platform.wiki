@@ -14,7 +14,7 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 
 #### All Servers
 
-1. [Time Zone and NTP](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/time-zone-and-ntp) 
+1. [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp)
 
 #### Defense Center
 
@@ -30,8 +30,8 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 5. [Hadoop](https://github.com/mata-elang-stable/mataelang-platform/wiki/hadoop)
 6. [Kafka](https://github.com/mata-elang-stable/mataelang-platform/wiki/kafka)
 7. [Spark & KaspaCore](https://github.com/mata-elang-stable/mataelang-platform/wiki/spark-&-kaspacore)
-8. [ELK Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Dashboard)
-9. [Zabbix Service Monitoring System](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-Zabbix-:-Service-Monitoring-System)
+8. [ELK Dashboard](https://github.com/mata-elang-stable/mataelang-platform/wiki/elk-dashboard)
+9. [Zabbix Service Monitoring System](https://github.com/mata-elang-stable/mataelang-platform/wiki/9.-zabbix-:-service-monitoring-system)
 
 ## Configurations
 
