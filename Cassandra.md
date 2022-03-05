@@ -15,6 +15,7 @@
 
 - [x] Ubuntu 18.04.6 LTS installed and updated by `sudo apt update && sudo apt -y upgrade` command.
 - [x] [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/1.-time-zone-and-ntp) already set.
+- [x] Gnupg is installed by `sudo apt install gnupg`
 
 ## Install Java
 
@@ -41,7 +42,7 @@ openjdk version "1.8.0_312"
 curl https://www.apache.org/dist/cassandra/KEYS | sudo apt-key add -
 ```
 ```
-echo "deb http://www.apache.org/dist/cassandra/debian 311x main" | sudo tee -a /etc/apt/sources.list.d/cassandra.sources.list
+echo "deb http://downloads.apache.org/dist/cassandra/debian 311x main" | sudo tee -a /etc/apt/sources.list.d/cassandra.sources.list
 ```
 ```
 sudo apt update
