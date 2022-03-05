@@ -157,7 +157,7 @@ cd ~/cassandra
 wget https://raw.githubusercontent.com/Mata-Elang-Stable/MataElang-Cassandra/main/cassandraQueryScript.cql
 ```
 
-**12. Create tables.**
+**12. Create tables & check them.**
 
 ```
 cqlsh -u <user> -p <password>
