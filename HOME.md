@@ -14,7 +14,7 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 
 #### All Servers
 
-1. [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) 
+1. [Time Zone and NTP](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/time-zone-and-ntp) 
 
 #### Defense Center
 
