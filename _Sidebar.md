@@ -1,31 +1,30 @@
 ### Mata Elang Platform
 -----
 ## Overview
-[・ HOME](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki)
+- [HOME](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki)
 
 ## Installation
 
 ### All Servers
 
-1. [Time Zone and NTP](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/time-zone-and-ntp) 
+1. [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) 
 
 ### Defense Center
 
-2. [Mosquitto](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/mosquitto)
+2. [Mosquitto](https://github.com/mata-elang-stable/mataelang-platform/wiki/mosquitto)
 
 ### Sensor
 
-3. [Snort](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/snort)
+3. [Snort](https://github.com/mata-elang-stable/mataelang-platform/wiki/snort)
 
 ### Defense Center
 
-4. [Cassandra](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/cassandra)
-5. [Hadoop](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/hadoop)
-6. [Kafka](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/kafka)
-7. [Spark & KaspaCore](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/spark-&-kaspacore)
-8. [ELK Dashboard](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/8.-Dashboard)
-9. [Zabbix Service Monitoring System](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/9.-Zabbix-:-Service-Monitoring-System)
-
+4. [Cassandra](https://github.com/mata-elang-stable/mataelang-platform/wiki/cassandra)
+5. [Hadoop](https://github.com/mata-elang-stable/mataelang-platform/wiki/hadoop)
+6. [Kafka](https://github.com/mata-elang-stable/mataelang-platform/wiki/kafka)
+7. [Spark & KaspaCore](https://github.com/mata-elang-stable/mataelang-platform/wiki/spark-&-kaspacore)
+8. [ELK Dashboard](https://github.com/mata-elang-stable/mataelang-platform/wiki/elk-dashboard)
+9. [Zabbix Service Monitoring System](https://github.com/mata-elang-stable/mataelang-platform/wiki/9.-zabbix-:-service-monitoring-system)
 
 ## Configurations
 
