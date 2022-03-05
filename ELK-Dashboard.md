@@ -118,10 +118,8 @@ curl http://localhost:9200 -u kibana_system:<passsword>
 
 ![login](https://user-images.githubusercontent.com/11935643/156885855-803a8456-f77c-48d7-aa83-43c95bc606a9.png)
 
-**11. Download Mata Elang Dashboard Template from GitHub.**
+**11. Download MataElang Dashboard Template from GitHub and save it on your PC.**
 
 - URL: `https://raw.githubusercontent.com/Mata-Elang-Stable/Dashboard/master/MataElang-ELK-Dasboard.ndjson`
 
-
-10. Import Mataelang-Dashboard Template to kibana, on the side panel, Stack Management->Saved Object->import MataElang-ELK-Dasboard.ndjson
-
+**12. Import MataElang Dashboard Template to kibana, on the side panel, [Stack Management]->[Saved Object]->[import] MataElang-ELK-Dasboard.ndjson.**
