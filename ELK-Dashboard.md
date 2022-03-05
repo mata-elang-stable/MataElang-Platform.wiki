@@ -1,8 +1,19 @@
+[Back to HOME](https://github.com/mata-elang-stable/mataelang-platform/wiki)
+
+- [Prerequisite](#prerequisite)
+- [Install docker-compose](#install-docker-compose)
+- [Install ELK](#install-elk)
+- [Configure ELK](#configure-elk)
+- [Start ELK](#start-elk)
+- [Import Dashboard](#import-dashboard)
+
 ## Prerequisite
 
 - [x] Ubuntu 18.04.6 LTS installed and updated by `sudo apt update && sudo apt -y upgrade` command.
 - [x] [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) already set.
 - [x] [Docker 20.10.11 or later](https://docs.docker.com/engine/install/ubuntu/) installed and ready.
+
+## Install docker-compose
 
 **1. Install docker-compose and check its version.**
 
@@ -20,6 +31,8 @@ docker-compose --version
 docker-compose version 1.29.2, build 5becea4c
 ```
 
+## Install ELK
+
 **2. Make clone of [Mata-Elang-Stable/Dashboard](https://github.com/mata-elang-stable/dashboard) from GitHub.**
 
 ```
@@ -28,6 +41,8 @@ cd ~
 ```
 git clone https://github.com/Mata-Elang-Stable/Dashboard.git
 ```
+
+## Configure ELK
 
 **3. Run the docker-compose first for setting user password.**
 
@@ -79,6 +94,8 @@ input {
 }
 ```
 
+## Start ELK
+
 **8. restart logstash and kibana to reconnect to elasticsearch with new passwords.**
 
 ```
@@ -111,6 +128,8 @@ curl http://localhost:9200 -u kibana_system:<passsword>
   "tagline" : "You Know, for Search"
 }
 ```
+
+## Import Dashboard
 
 **10. Access the Kibana with the following URL on your PC's browser and log in as elastic user.**
 
