@@ -299,4 +299,4 @@ spark-submit --master spark://localhost:7077 --class me.mamotis.kaspacore.jobs.D
 
 ##
   
-[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/9.-kaspa-dashboard)
+[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/elk-dashboard)
