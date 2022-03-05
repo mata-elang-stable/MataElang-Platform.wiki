@@ -9,7 +9,7 @@
 - [Prepare New Tables](#prepare-new-tables)
 - [Useful Commands](#useful-commands)
 
-![Cassandra](https://user-images.githubusercontent.com/11935643/147622311-74b7384b-c78c-44f7-8ca5-be65c6ce7cac.png)
+![Cassandra](https://user-images.githubusercontent.com/11935643/156877828-014c12f2-fca0-446b-8f58-a490f54383a0.png)
 
 ## Prerequisite
 
