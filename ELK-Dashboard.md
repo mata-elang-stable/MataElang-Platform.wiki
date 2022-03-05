@@ -58,24 +58,24 @@ nano logstash/pipeline/logstash.conf
 nano kibana/config/kibana.yml
 ````
 
-**6. change the new password inside the .env (replace changeme for each user password just created).**
+**6. change the new password inside the .env (replace changeme for each user password just changed).**
 
 ```
 nano .env
 ```
 
-**7. Add logstash pipeline configuration to consuming kafka topic from kafka on the input section, and change `<kafka server url>`.**
+**7. Add logstash pipeline configuration to consuming kafka topic from Kafka, and change `<kafka server url>`.**
 
 ```
 nano logstash/pipeline/logstash.conf
 ```
-
+- Configuration
 ```
 input {
-	kafka {
-		bootstrap_servers => "<kafka server url>:9092"
-		topics => "event_1s"
-	}
+  kafka {
+    bootstrap_servers => "<kafka server url>:9092"
+    topics => "event_1s"
+  }
 }
 ```
 
