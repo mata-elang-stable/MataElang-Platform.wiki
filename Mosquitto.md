@@ -24,13 +24,13 @@ sudo apt -y install mosquitto mosquitto-clients
 
 ## Start Mosquitto
 
-**2. Enable auto-startup of Mosquitto service.**
+**2. Enable auto-startup of Mosquitto.**
 
 ```
 sudo systemctl enable mosquitto
 ```
 
-**3. Start Mosquitto service and confirm the service is active.**
+**3. Start Mosquitto and confirm the service is active.**
 
 ```
 sudo systemctl start mosquitto
