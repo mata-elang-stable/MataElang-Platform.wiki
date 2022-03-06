@@ -1,11 +1,13 @@
 [Back to HOME](https://github.com/mata-elang-stable/mataelang-platform/wiki)
 
-- [Install MariaDB for Zabbix Server](#install-mariadb-for-zabbix-server)
-- [Setup MariaDB](#setup-mariadb)
-- [Install Zabbix Server](#install-zabbix-server)
-- [Setup Zabbix Server](#setup-zabbix-server)
-- [Install Zabbix Agent](#install-zabbix-agent)
-- [Configure Zabbix Agent](#configure-zabbix-agent)
+- Zabbix Server
+  - [Install MariaDB for Zabbix Server](#install-mariadb-for-zabbix-server)
+  - [Setup MariaDB](#setup-mariadb)
+  - [Install Zabbix Server](#install-zabbix-server)
+  - [Setup Zabbix Server](#setup-zabbix-server)
+- Zabbix Agent
+  - [Install Zabbix Agent](#install-zabbix-agent)
+  - [Configure Zabbix Agent](#configure-zabbix-agent)
 
 We use Zabbix as a monitoring system for Mata Elang. 
 
