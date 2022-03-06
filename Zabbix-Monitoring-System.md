@@ -7,7 +7,6 @@ We use Zabbix as a monitoring system for Mata Elang.
 - [x] Ubuntu 18.04.6 LTS installed and updated by `sudo apt update && sudo apt -y upgrade` command.
 - [x] [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) already set.
 
-
 ## Installing Zabbix's server
 
 We install Zabbix's server and Zabbix's agent installation based on Zabbix'documentation :
@@ -85,6 +84,14 @@ sudo nano /etc/zabbix/zabbix_server.conf
 DBPassword=<YOUR PASSWORD>
 ```
 
+```
+sudo nano /etc/zabbix/apache.conf
+```
+- Configurations: Set your timezone.
+```
+# php_value date.timezone Europe/Riga
+php_value date.timezone Asia/Jakarta
+```
 
 
 **2. Install the server**
