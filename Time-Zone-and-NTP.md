@@ -71,7 +71,7 @@ sudo nano /etc/ntp.conf
 #pool ntp.ubuntu.com
 
 ### Line 52: Add a restriction of time synchronization
-restrict <your_network_address (e.g. 172.20.1.0)> mask <your_netmask (e.g. 255.255.255.0)> notrap nomodify
+restrict <YOUR_NETWORK_ADDRESS (e.g. 172.20.1.0)> mask <YOUR_NETMASK (e.g. 255.255.255.0)> notrap nomodify
 
 ### Line 71-73: Add the local clock settings at the end of file
 server  127.127.1.0 prefer
