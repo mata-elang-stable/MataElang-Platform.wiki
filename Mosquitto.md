@@ -24,14 +24,11 @@ sudo apt -y install mosquitto mosquitto-clients
 
 ## Start Mosquitto
 
-**2. Enable auto-startup of Mosquitto.**
+**2. Start Mosquitto and confirm the service is active.**
 
 ```
 sudo systemctl enable mosquitto
 ```
-
-**3. Start Mosquitto and confirm the service is active.**
-
 ```
 sudo systemctl start mosquitto
 ```
@@ -39,7 +36,7 @@ sudo systemctl start mosquitto
 systemctl status mosquitto
 ```
 
-**4. (optional) You can check received messages by "mosquitto_sub" command if MQTT broker can get messages.**
+**3. (optional) You can check received messages by "mosquitto_sub" command if MQTT broker can get messages.**
 
 ```
 mosquitto_sub -h localhost -t snoqttv5 -v
