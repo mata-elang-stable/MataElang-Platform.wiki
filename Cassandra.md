@@ -127,14 +127,14 @@ cqlsh -u cassandra -p cassandra
 ```
 - Commands
 ```
-cqlsh> CREATE USER <user> WITH PASSWORD '<password>' SUPERUSER;
+cqlsh> CREATE USER <NEW_USER> WITH PASSWORD '<NEW_PASSWORD>' SUPERUSER;
 cqlsh> exit
 ```
 
 **10. Check user authentication.**
 
 ```
-cqlsh -u <user> -p <password>
+cqlsh -u <NEW_USER> -p <NEW_PASSWORD>
 ```
 - Result
 ```
@@ -160,7 +160,7 @@ wget https://raw.githubusercontent.com/Mata-Elang-Stable/MataElang-Cassandra/mai
 **12. Create tables and check them.**
 
 ```
-cqlsh -u <user> -p <password>
+cqlsh -u <NEW_USER> -p <NEW_PASSWORD>
 ```
 - Commands
 ```
