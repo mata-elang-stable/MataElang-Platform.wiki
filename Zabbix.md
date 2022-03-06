@@ -239,21 +239,23 @@ sudo systemctl restart zabbix-agent
 systemctl status zabbix-agent
 ```
 
-## Adding hosts to Zabbix
+## Add hosts to Zabbix
 
-**c-1. Creating hosts on Zabbix dashboard.**
+**c-1. Create hosts on Zabbix dashboard.**
 
 - [Configuration] -> [Host] -> [Create Host]
 
 Input the parameters:
+
 | Parameter | Value |
 | --- | --- |
-| Hostname   | Monitored hostname |
-| Template | **Hosts Group** --> Templates/Operating systems** --> Linux by Zabbix agent |
-| Groups  |  **Hosts Group**--> Linux servers|
-| Interface | **Add** --> Agent --> IP address of Monitored host |
+| Host name | Monitored hostname |
+| Templates | [Select] --> Templates/Operating systems --> Linux by Zabbix agent |
+| Groups |  [Select] --> Linux servers |
+| Interfaces | [Add] --> Agent --> IP address of Monitored host |
 
-And then save your configuration. Wait until Zabbix Server identifies your monitored host. If your configuration is correct, the availability sign will turn green.
+And then save your configuration. Wait until Zabbix Server identifies your monitored host.
+If your configuration is correct, the availability sign will turn green.
 
 ##
 
