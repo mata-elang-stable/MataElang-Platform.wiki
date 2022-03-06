@@ -155,6 +155,8 @@ systemctl status zabbix-server zabbix-agent apache2
 
 - URL: `http://<ZABBIX_SERVER_IP_OR_NAME>/zabbix/`
 
+![Zabbix](https://user-images.githubusercontent.com/11935643/156909904-fc13ea7c-7601-47b3-b90d-4573573ec178.png)
+
 **13. Setup Zabbix configuration and finish the installation.**
 
 - Setup Configure DB connection
