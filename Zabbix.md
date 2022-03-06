@@ -20,7 +20,7 @@ https://www.zabbix.com/download?zabbix=6.0&os_distribution=ubuntu&os_version=18.
 - [B. Zabbix Agent](#b-zabbix-agent)
   - [Install Zabbix Agent](#install-zabbix-agent)
   - [Configure Zabbix Agent](#configure-zabbix-agent)
-- [C. Add hosts & notifications to Zabbix](c-add-hosts--notifications-to-zabbix)
+- [C. Add hosts & notifications to Zabbix](#c-add-hosts--notifications-to-zabbix)
 
 ## A. Zabbix Server
 
