@@ -20,10 +20,11 @@ As for the time zone, this document assumes that you use **"Asia/Jakarta"** time
 
 **1. Configure your time zone.**
 
-```
-sudo timedatectl set-timezone <your time zone (e.g. Asia/Jakarta)>
-```
+- Change according to your time zone.
 - If you want to see the list of time zone, use `timedatectl list-timezones` command.
+```
+sudo timedatectl set-timezone Asia/Jakarta
+```
 
 **2. RTC (Real Time Clock) is set to UTC.**
 
@@ -102,10 +103,11 @@ ntpq -p
 
 **1. Configure your time zone.**
 
-```
-sudo timedatectl set-timezone <your time zone (e.g. Asia/Jakarta)>
-```
+- Change according to your time zone.
 - If you want to see the list of time zone, use `timedatectl list-timezones` command.
+```
+sudo timedatectl set-timezone Asia/Jakarta
+```
 
 **2. RTC (Real Time Clock) is set to UTC.**
 
