@@ -23,12 +23,12 @@ sudo apt-key adv --fetch-keys 'https://mariadb.org/mariadb_release_signing_key.a
 ```
 sudo add-apt-repository 'deb [arch=amd64,arm64,ppc64el] https://mirror.poliwangi.ac.id/mariadb/repo/10.6/ubuntu bionic main'
 ```
-```
-sudo apt update
-```
 
 **2. Install MariaDB.**
 
+```
+sudo apt update
+```
 ```
 sudo apt -y install mariadb-server
 ```
