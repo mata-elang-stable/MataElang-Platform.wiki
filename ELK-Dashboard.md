@@ -97,7 +97,7 @@ input {
 
 ## Start ELK
 
-**8. Restart logstash and kibana to reconnect to elasticsearch with new passwords.**
+**8. Restart Logstash and Kibana to reconnect to Elasticsearch with new passwords.**
 
 ```
 sudo docker-compose up -d logstash kibana
@@ -132,7 +132,7 @@ curl http://localhost:9200 -u kibana_system:<NEW_PASSWORD>
 
 ## Import Dashboard
 
-**10. Access the Kibana with the following URL on your PC's browser and log in as elastic user.**
+**10. Access Kibana with the following URL and log in as elastic user.**
 
 - URL: `http://<ELK_SERVER_IP_OR_NAME>:5601`
 
@@ -142,7 +142,7 @@ curl http://localhost:9200 -u kibana_system:<NEW_PASSWORD>
 
 - URL: `https://raw.githubusercontent.com/Mata-Elang-Stable/Dashboard/master/MataElang-ELK-Dasboard.ndjson`
 
-**12. Import MataElang Dashboard Template to kibana on the side panel.**
+**12. Import [MataElang Dashboard Template](https://raw.githubusercontent.com/Mata-Elang-Stable/Dashboard/master/MataElang-ELK-Dasboard.ndjson) to Kibana on the side panel.**
 
 - [Stack Management]->[Saved Object]->[import MataElang-ELK-Dasboard.ndjson]
 
