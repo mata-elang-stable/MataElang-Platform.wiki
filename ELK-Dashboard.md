@@ -80,7 +80,7 @@ nano kibana/config/kibana.yml
 nano .env
 ```
 
-**7. Add logstash pipeline configuration to consuming kafka topic from Kafka, and change `<kafka server url>`.**
+**7. Add logstash pipeline configuration to consuming kafka topic from Kafka, and change `<KAFKA_SERVER_IP_OR_NAME>`.**
 
 ```
 nano logstash/pipeline/logstash.conf
@@ -89,7 +89,7 @@ nano logstash/pipeline/logstash.conf
 ```
 input {
   kafka {
-    bootstrap_servers => "<kafka server url>:9092"
+    bootstrap_servers => "<KAFKA_SERVER_IP_OR_NAME>:9092"
     topics => "event_1s"
   }
 }
