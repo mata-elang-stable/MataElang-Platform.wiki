@@ -5,7 +5,8 @@
 - [Cassandra](#cassandra)
 - [Hadoop](#hadoop)
 - [Kafka](#kafka)
-- [Spark & KaspaCore](#spark--kaspacore)
+- [Spark](#spark)
+- [KaspaCore](#kaspacore)
 - [Kaspa Dashboard](#kaspa-dashboard)
 
 ---
