@@ -106,8 +106,8 @@ sudo docker-compose up -d logstash kibana
 **9. Check each user password (elastic, kibana_system).**
 
 ```
-curl http://localhost:9200 -u elastic:<NEW_PASSWORD>
-curl http://localhost:9200 -u kibana_system:<NEW_PASSWORD>
+curl http://localhost:9200 -u elastic:<YOUR_PASSWORD>
+curl http://localhost:9200 -u kibana_system:<YOUR_PASSWORD>
 ```
 - Reuslt
 ```
