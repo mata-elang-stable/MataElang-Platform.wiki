@@ -51,7 +51,7 @@ sudo systemctl restart networking
 systemctl status networking
 ```
 
-## Install and Setup Snort
+## Install Snort
 
 **4. Make clone of [Mata-Elang-Stable/sensor-installer](https://github.com/mata-elang-stable/sensor-installer) from GitHub.**
 
@@ -62,7 +62,7 @@ cd ~
 git clone https://github.com/Mata-Elang-Stable/sensor-installer
 ```
 
-**5. Install Snort.**
+**5. Install and setup Snort.**
 
 ```
 cd sensor-installer
