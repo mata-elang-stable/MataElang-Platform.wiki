@@ -106,8 +106,8 @@ sudo docker-compose up -d logstash kibana
 **9. Check each user password (elastic, kibana_system).**
 
 ```
-curl http://localhost:9200 -u elastic:<passsword>
-curl http://localhost:9200 -u kibana_system:<passsword>
+curl http://localhost:9200 -u elastic:<NEW_PASSWORD>
+curl http://localhost:9200 -u kibana_system:<NEW_PASSWORD>
 ```
 - Reuslt
 ```
@@ -134,7 +134,7 @@ curl http://localhost:9200 -u kibana_system:<passsword>
 
 **10. Access the Kibana with the following URL on your PC's browser and log in as elastic user.**
 
-- URL: `http://<ELK Server (e.g. 172.16.2.110)>:5601`
+- URL: `http://<ELK_SERVER_IP_OR_NAME>:5601`
 
 ![login](https://user-images.githubusercontent.com/11935643/156885855-803a8456-f77c-48d7-aa83-43c95bc606a9.png)
 
