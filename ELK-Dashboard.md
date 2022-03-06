@@ -144,7 +144,7 @@ curl http://localhost:9200 -u kibana_system:<NEW_PASSWORD>
 
 **12. Import [MataElang Dashboard Template](https://raw.githubusercontent.com/Mata-Elang-Stable/Dashboard/master/MataElang-ELK-Dasboard.ndjson) to Kibana on the side panel.**
 
-- [Stack Management]->[Saved Object]->[import MataElang-ELK-Dasboard.ndjson]
+- [Stack Management]->[Saved Object]->[import]
 
 ![Dashboard](https://user-images.githubusercontent.com/11935643/156886606-505f5ca9-c5ed-4111-8258-fa237690af56.png)
 
