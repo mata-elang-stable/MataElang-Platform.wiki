@@ -95,7 +95,11 @@ php_value date.timezone Asia/Jakarta
 
 ```
 sudo systemctl enable zabbix-server zabbix-agent apache2
+```
+```
 sudo systemctl restart zabbix-server
+```
+```
 systemctl status zabbix-server
 ```
 
