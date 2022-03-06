@@ -1,5 +1,10 @@
 [Back to HOME](https://github.com/mata-elang-stable/mataelang-platform/wiki)
 
+- [Install MariaDB for Zabbix Server](#install-mariadb-for-zabbix-zerver)
+- [Setup MariaDB](#setup-mariadb)
+- [Install Zabbix Server](#install-zabbix-server)
+- [Setup Zabbix Server](#setup-zabbix-server)
+
 We use Zabbix as a monitoring system for Mata Elang. 
 
 We install Zabbix's server and agent based on Zabbix's documentation:
@@ -165,7 +170,7 @@ systemctl status zabbix-server zabbix-agent apache2
 **14. Login to Zabbix dashboard.**
 
 - Default login account is "Admin" and its password is "zabbix".
-- **DO NOT** forget to change Admin password after first login.
+- **DO NOT** forget to change Admin password after the first login.
 
 ![Zabbix](https://user-images.githubusercontent.com/11935643/156909904-fc13ea7c-7601-47b3-b90d-4573573ec178.png)
 
