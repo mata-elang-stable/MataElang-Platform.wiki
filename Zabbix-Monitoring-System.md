@@ -51,22 +51,44 @@ MariaDB > FLUSH PRIVILEGES;
 MariaDB > exit;
 ```
 
-
 **1. Install the repository**
 
 ```
-cd ~
-mkdir zabbix
+mkdir ~/zabbix
 ```
-
 ```
 cd ~/zabbix
+```
+```
 wget https://repo.zabbix.com/zabbix/6.0/ubuntu/pool/main/z/zabbix-release/zabbix-release_6.0-1+ubuntu18.04_all.deb
+```
+```
 sudo dpkg -i zabbix-release_6.0-1+ubuntu18.04_all.deb
+```
+```
 sudo apt update
 ```
 
+```
+sudo apt -y install zabbix-agent zabbix-server-mysql php-mysql zabbix-frontend-php zabbix-sql-scripts zabbix-apache-conf
+```
+```
+sudo zcat /usr/share/doc/zabbix-sql-scripts/mysql/server.sql.gz | mysql -u zabbix -p'<YOUR PASSWORD>' zabbix
+```
+
+```
+sudo nano /etc/zabbix/zabbix_server.conf
+```
+- Configurations
+```
+# DBPassword=
+DBPassword=<YOUR PASSWORD>
+```
+
+
+
 **2. Install the server**
+
 ```
 **TRY:** sudo apt install -y mariadb-server
 sudo apt -y install zabbix-server-mysql zabbix-frontend-php zabbix-apache-conf zabbix-sql-scripts zabbix-agent
