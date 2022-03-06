@@ -155,7 +155,7 @@ iface eth2 inet static
 
 ---
 
-## Spark & KaspaCore
+## Spark
 
 ### ~/.bashrc
 
@@ -187,6 +187,10 @@ SPARK_WORKER_OPTS supports the following properties:
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
 | log4j.rootCategory | ERROR, console | Sets default logger level of Spark to ERROR and output to console. |
+
+---
+
+## KaspaCore
 
 ### KaspaCoreSystem/src/main/resources/application.conf 
 
