@@ -4,6 +4,8 @@
 - [Setup MariaDB](#setup-mariadb)
 - [Install Zabbix Server](#install-zabbix-server)
 - [Setup Zabbix Server](#setup-zabbix-server)
+- [Install Zabbix Agent](#install-zabbix-agent)
+- [Configure Zabbix Agent](#configure-zabbix-agent)
 
 We use Zabbix as a monitoring system for Mata Elang. 
 
