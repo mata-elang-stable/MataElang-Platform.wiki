@@ -150,4 +150,4 @@ curl http://localhost:9200 -u kibana_system:<YOUR_PASSWORD>
 
 ## 
 
-[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/zabbix-monitoring-system)
+[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/zabbix)
