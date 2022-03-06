@@ -5,7 +5,7 @@
 - [Configure Confluent](#configure-confluent)
 - [Start Kafka](#start-kafka)
 
-![Kafka](https://user-images.githubusercontent.com/11935643/156886929-c15c5e2b-b866-4dbd-9ce6-be2c4f4d4fac.png)
+![Kafka](https://user-images.githubusercontent.com/11935643/156905771-76e698bf-92e2-42fa-bda1-527df338a315.png)
 
 ## Prerequisite
 
