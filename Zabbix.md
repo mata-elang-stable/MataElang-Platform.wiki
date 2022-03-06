@@ -12,16 +12,18 @@ https://www.zabbix.com/download?zabbix=6.0&os_distribution=ubuntu&os_version=18.
 
 ## Installation Procedure of Each Components
 
-- Zabbix Server
+- [A. Zabbix Server](#a-zabbix-server)
   - [Install MariaDB for Zabbix Server](#install-mariadb-for-zabbix-server)
   - [Setup MariaDB](#setup-mariadb)
   - [Install Zabbix Server](#install-zabbix-server)
   - [Setup Zabbix Server](#setup-zabbix-server)
-- Zabbix Agent
+- [b. Zabbix Agent](#b-zabbix-agent)
   - [Install Zabbix Agent](#install-zabbix-agent)
   - [Configure Zabbix Agent](#configure-zabbix-agent)
 
-## A. Install MariaDB for Zabbix Server
+## A. Zabbix Server
+
+## Install MariaDB for Zabbix Server
 
 **A-1. Prepare the package database for MariaDB 10.6 Installation.**
 
@@ -180,6 +182,8 @@ systemctl status zabbix-server zabbix-agent apache2
 
 ![Zabbix](https://user-images.githubusercontent.com/11935643/156909904-fc13ea7c-7601-47b3-b90d-4573573ec178.png)
 
+
+## B. Zabbix Agent
 
 ## Install Zabbix Agent
 
