@@ -12,6 +12,25 @@ We use Zabbix as a monitoring system for Mata Elang.
 We install Zabbix's server and Zabbix's agent installation based on Zabbix'documentation :
 https://www.zabbix.com/download?zabbix=6.0&os_distribution=ubuntu&os_version=18.04_bionic
 
+**1. Install MariaDB 10.6.**
+
+```
+sudo apt -y install software-properties-common dirmngr apt-transport-https
+```
+```
+sudo apt-key adv --fetch-keys 'https://mariadb.org/mariadb_release_signing_key.asc'
+```
+```
+sudo add-apt-repository 'deb [arch=amd64,arm64,ppc64el] https://mirror.poliwangi.ac.id/mariadb/repo/10.6/ubuntu bionic main'
+```
+
+```
+sudo apt update
+```
+```
+sudo apt -y install mariadb-server
+```
+
 **1. Install the repository**
 
 ```
