@@ -97,32 +97,17 @@ php_value date.timezone Asia/Jakarta
 sudo systemctl enable zabbix-server zabbix-agent apache2
 ```
 ```
-sudo systemctl restart zabbix-server
+sudo systemctl restart zabbix-server zabbix-agent apache2
 ```
 ```
-systemctl status zabbix-server
-```
-
-
-**2. Install the server**
-
-```
-**TRY:** sudo apt install -y mariadb-server
-sudo apt -y install zabbix-server-mysql zabbix-frontend-php zabbix-apache-conf zabbix-sql-scripts zabbix-agent
-```
-or
-```
-**TRY:**sudo apt -y install zabbix-server-mysql zabbix-frontend-php zabbix-apache-conf zabbix-sql-scripts zabbix-agent mysql-server
+systemctl status zabbix-server zabbix-agent apache2
 ```
 
-```
-systemctl status mysql
-```
+- URL: `http://<server_ip_or_name>/zabbix/`
 
-**2. Set your new password**
-```
-sudo mysql_secure_installation
-```
+- Setup Configure DB connection and Settings
+
+Admin / zabbix
 
 ```
 Securing the MySQL server deployment.
@@ -148,25 +133,8 @@ All done!
 ```
 
 **4. Login with your password**
-```
-sudo mysql -uroot -p
-mysql> create database zabbix character set utf8mb4 collate utf8mb4_bin;
-mysql> create user zabbix@localhost identified by 'password';
-mysql> grant all privileges on zabbix.* to zabbix@localhost;
-mysql> quit;
-```
 
 **5. Set user 'zabbix' with your new password**
-```
- zcat /usr/share/doc/zabbix-sql-scripts/mysql/server.sql.gz | mysql -uzabbix -p zabbix
-```
-
-```
-mysql -uzabbix -p
-mysql> use zabbix
-mysql> show tables;
-mysql> quit
-```
 **6. Edit file /etc/zabbix/zabbix_server.conf**
 ```
 DBPassword=[password of user 'zabbix']
