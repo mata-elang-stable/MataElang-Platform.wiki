@@ -59,7 +59,7 @@ sudo apt -y install ntp
 ```
 sudo nano /etc/ntp.conf
 ```
-- Configuration
+- Configuration: set **your network configuration**.
 ```
 ### Line 21-24: Comment out the default NTP servers.
 #pool 0.ubuntu.pool.ntp.org iburst
@@ -71,7 +71,7 @@ sudo nano /etc/ntp.conf
 #pool ntp.ubuntu.com
 
 ### Line 52: Add a restriction of time synchronization
-restrict <your network address (e.g. 172.20.1.0)> mask <your netmask (e.g. 255.255.255.0)> notrap nomodify
+restrict <your_network_address (e.g. 172.20.1.0)> mask <your_netmask (e.g. 255.255.255.0)> notrap nomodify
 
 ### Line 71-73: Add the local clock settings at the end of file
 server  127.127.1.0 prefer
@@ -126,9 +126,9 @@ sudo timedatectl set-ntp true
 ```
 sudo nano /etc/systemd/timesyncd.conf
 ```
-- Configuration
+- Configuration: set **your NTP server** according to your environment.
 ```
-NTP=<NTP server (e.g. 0.id.pool.ntp.org) or your own NTP Server (e.g. 172.20.1.188)>
+NTP=0.id.pool.ntp.org
 ```
 
 **5. Restart the time synchronization service and confirm the service is active.**
