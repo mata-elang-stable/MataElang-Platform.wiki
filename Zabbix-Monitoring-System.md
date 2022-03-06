@@ -33,6 +33,8 @@ sudo apt update
 sudo apt -y install mariadb-server
 ```
 
+## Setup MariaDB
+
 **3. Setup MariaDB.**
 
 ```
