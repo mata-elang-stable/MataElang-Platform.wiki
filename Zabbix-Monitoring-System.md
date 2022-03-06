@@ -10,7 +10,7 @@ https://www.zabbix.com/download?zabbix=6.0&os_distribution=ubuntu&os_version=18.
 - [x] Ubuntu 18.04.6 LTS installed and updated by `sudo apt update && sudo apt -y upgrade` command.
 - [x] [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) already set.
 
-## Install MariaDB on Zabbix Server
+## Install MariaDB for Zabbix Server
 
 **1. Prepare the package database for MariaDB 10.6 Installation.**
 
@@ -81,7 +81,9 @@ MariaDB > FLUSH PRIVILEGES;
 MariaDB > exit;
 ```
 
-**1. Install the repository**
+## Install Zabbix Server
+
+**6. Prepare the package database for Zabbix 6.0 Installation.**
 
 ```
 mkdir ~/zabbix
@@ -99,30 +101,41 @@ sudo dpkg -i zabbix-release_6.0-1+ubuntu18.04_all.deb
 sudo apt update
 ```
 
+**7. Install Zabbix Server.**
+
 ```
 sudo apt -y install zabbix-agent zabbix-server-mysql php-mysql zabbix-frontend-php zabbix-sql-scripts zabbix-apache-conf
 ```
+
+**8. Create tables.**
+
 ```
-sudo zcat /usr/share/doc/zabbix-sql-scripts/mysql/server.sql.gz | mysql -u zabbix -p'<YOUR PASSWORD>' zabbix
+sudo zcat /usr/share/doc/zabbix-sql-scripts/mysql/server.sql.gz | mysql -u zabbix -p'<YOUR_PASSWORD>' zabbix
 ```
+
+**9. Configure "zabbix_server.conf" to set "DB Password".**
 
 ```
 sudo nano /etc/zabbix/zabbix_server.conf
 ```
-- Configurations: Set **"your password"**.
+- Configuration
 ```
 # DBPassword=
-DBPassword=<YOUR PASSWORD>
+DBPassword=<YOUR_PASSWORD>
 ```
+
+**10. Configure "apache.conf" to set "timezone".**
 
 ```
 sudo nano /etc/zabbix/apache.conf
 ```
-- Configurations: Set **"your timezone"**.
+- Configuration: Set **"your timezone"**.
 ```
 # php_value date.timezone Europe/Riga
 php_value date.timezone Asia/Jakarta
 ```
+
+**11. Start Zabbix Server and check the services are active.**
 
 ```
 sudo systemctl enable zabbix-server zabbix-agent apache2
