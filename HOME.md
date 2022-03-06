@@ -31,7 +31,7 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 6. [Kafka](https://github.com/mata-elang-stable/mataelang-platform/wiki/kafka)
 7. [Spark & KaspaCore](https://github.com/mata-elang-stable/mataelang-platform/wiki/spark-&-kaspacore)
 8. [ELK Dashboard](https://github.com/mata-elang-stable/mataelang-platform/wiki/elk-dashboard)
-9. [Zabbix Monitoring System](https://github.com/mata-elang-stable/mataelang-platform/wiki/zabbix-monitoring-system)
+9. [Zabbix](https://github.com/mata-elang-stable/mataelang-platform/wiki/zabbix)
 
 ## Configurations
 
