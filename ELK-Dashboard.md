@@ -74,7 +74,7 @@ nano logstash/pipeline/logstash.conf
 nano kibana/config/kibana.yml
 ````
 
-**6. change the new password inside the ".env" (replace changeme for each user password just changed).**
+**6. Change the new password inside the ".env" (replace changeme for each user password just changed).**
 
 ```
 nano .env
@@ -97,7 +97,7 @@ input {
 
 ## Start ELK
 
-**8. restart logstash and kibana to reconnect to elasticsearch with new passwords.**
+**8. Restart logstash and kibana to reconnect to elasticsearch with new passwords.**
 
 ```
 sudo docker-compose up -d logstash kibana
