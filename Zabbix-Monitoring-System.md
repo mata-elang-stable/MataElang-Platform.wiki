@@ -1,6 +1,11 @@
 [Back to HOME](https://github.com/mata-elang-stable/mataelang-platform/wiki)
 
-We use Zabbix as a services monitoring system for Mata Elang. 
+We use Zabbix as a monitoring system for Mata Elang. 
+
+## Prerequisite
+
+- [x] Ubuntu 18.04.6 LTS installed and updated by `sudo apt update && sudo apt -y upgrade` command.
+- [x] [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) already set.
 
 
 ## Installing Zabbix's server
