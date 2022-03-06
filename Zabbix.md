@@ -267,6 +267,11 @@ If your configuration is correct, the availability sign will turn green.
 
 Please refer [Zabbix Notifications & Automatic actions](https://www.zabbix.com/notification).
 
+- Confiture [Media Type] what you want to use.
+- Attach [Media] to [User].
+- Enable [Actions] what you want to notify.
+- Add [Conditions] to [Action] like "Host group equals Linux servers".
+
 ##
 
 [Back to HOME](https://github.com/mata-elang-stable/mataelang-platform/wiki)
