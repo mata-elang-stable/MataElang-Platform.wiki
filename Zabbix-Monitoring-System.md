@@ -147,56 +147,17 @@ sudo systemctl restart zabbix-server zabbix-agent apache2
 systemctl status zabbix-server zabbix-agent apache2
 ```
 
-- URL: `http://<server_ip_or_name>/zabbix/`
+**12. Open the following URL in your browser to see Zabbix dashboard.**
 
-- Setup Configure DB connection and Settings
+- URL: `http://<ZABBIX_SERVER_IP_OR_NAME>/zabbix/`
 
-Admin / zabbix
+**13. Setup Zabbix configuration and finish the installation.**
 
-```
-Securing the MySQL server deployment.
-Connecting to MySQL using a blank password.
-The 'validate_password' plugin is installed on the server.
-The subsequent steps will run with the existing configuration
-of the plugin.
-```
+- Setup Configure DB connection
+- Settings
+- Default user account is "Admin" and its password is "zabbix".
+- **CHANGE Admin password at first**.
 
-| Question | value |
-|:--:|:--:|
-|Please set the password for root here.| [New password] |
-|Re-enter new password:| [New password] |
-|Estimated strength of the password: 25 <br> Do you wish to continue with the password provided?<br> (Press y/Y for Yes, any other key for No)|  y |
-|By default, a MySQL installation has an anonymous user, allowing anyone to log into MySQL without having to have a user account created for them. This is intended only for testing, and to make the installation go a bit smoother. You should remove them before moving into a production environment. Remove anonymous users? (Press y/Y for Yes, any other key for No) | y |
-| Success. Normally, root should only be allowed to connect from 'localhost'. This ensures that someone cannot guess at the root password from the network. Disallow root login remotely? (Press y/Y for Yes, any other key for No) | y |
-| Success. By default, MySQL comes with a database named 'test' that anyone can access. This is also intended only for testing, and should be removed before moving into a production environment. Remove test database and access to it? (Press y/Y for Yes, any other key for No) | y |
-| Dropping test database... Success. Removing privileges on test database... Success. Reloading the privilege tables will ensure that all changes made so far will take effect immediately. Reload privilege tables now? (Press y/Y for Yes, any other key for No)| y |
-
-```
-Success.
-All done!
-```
-
-**4. Login with your password**
-
-**5. Set user 'zabbix' with your new password**
-**6. Edit file /etc/zabbix/zabbix_server.conf**
-```
-DBPassword=[password of user 'zabbix']
-```
-
-**7.Start Zabbix server and agent processes and make it start at system boot.**
-```
-sudo systemctl restart zabbix-server zabbix-agent apache2
-sudo systemctl enable zabbix-server zabbix-agent apache2
-```
-
-**8.Configure Zabbix frontend**
-Connect to your newly installed Zabbix frontend
-```
- http://server_ip_or_name/zabbix 
-```
-
-After installing Zabbix's Server, you may check your installation by logging in to your Zabbix at https://IP_Address_of_ Zabbix_Server.
 
 ## Installing Zabbix's agent
 **1. Install the repository**
