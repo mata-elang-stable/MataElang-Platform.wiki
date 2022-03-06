@@ -203,7 +203,7 @@ sudo apt update
 sudo apt -y install zabbix-agent
 ```
 
-## Setup Zabbix Agent
+## Configure Zabbix Agent
 
 **B-3. Configure "zabbix_agentd.conf" to specify Zabbix server and agent.**
 
