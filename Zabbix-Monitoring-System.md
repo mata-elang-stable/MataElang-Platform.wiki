@@ -78,7 +78,7 @@ sudo zcat /usr/share/doc/zabbix-sql-scripts/mysql/server.sql.gz | mysql -u zabbi
 ```
 sudo nano /etc/zabbix/zabbix_server.conf
 ```
-- Configurations
+- Configurations: Set **your password**.
 ```
 # DBPassword=
 DBPassword=<YOUR PASSWORD>
@@ -87,7 +87,7 @@ DBPassword=<YOUR PASSWORD>
 ```
 sudo nano /etc/zabbix/apache.conf
 ```
-- Configurations: Set your timezone.
+- Configurations: Set **your timezone**.
 ```
 # php_value date.timezone Europe/Riga
 php_value date.timezone Asia/Jakarta
