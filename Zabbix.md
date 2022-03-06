@@ -10,7 +10,7 @@ https://www.zabbix.com/download?zabbix=6.0&os_distribution=ubuntu&os_version=18.
 - [x] Ubuntu 18.04.6 LTS installed and updated by `sudo apt update && sudo apt -y upgrade` command.
 - [x] [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) already set.
 
-## Installation procedure of each components
+## Installation Procedure of Each Components
 
 - Zabbix Server
   - [Install MariaDB for Zabbix Server](#install-mariadb-for-zabbix-server)
