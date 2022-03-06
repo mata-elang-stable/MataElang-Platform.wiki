@@ -157,19 +157,18 @@ systemctl status zabbix-server zabbix-agent apache2
 
 ![Zabbix](https://user-images.githubusercontent.com/11935643/156909972-5ec27eed-4ba9-4b0d-8cc0-4c2e5b029947.png)
 
-## Configure Zabbix Server
-
-**13. Setup Zabbix configuration and finish the installation.**
+**13. Continue setup of the following parameters and finish the configuration.**
 
 - Setup Configure DB connection
 - Settings
 
 **14. Login to Zabbix dashboard.**
 
+- Default login account is "Admin" and its password is "zabbix".
+- **DO NOT** forget to change Admin password after first login.
+
 ![Zabbix](https://user-images.githubusercontent.com/11935643/156909904-fc13ea7c-7601-47b3-b90d-4573573ec178.png)
 
-- Default user account is "Admin" and its password is "zabbix".
-- **CHANGE Admin password at first**.
 
 ## Installing Zabbix's agent
 **1. Install the repository**
