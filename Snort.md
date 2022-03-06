@@ -42,7 +42,7 @@ iface eth2 inet static
   address [IP address/netmask of eht2 (e.g. 172.16.2.24/24)]
 ```
 
-**3. Restart networking service and confirm that the service is active.**
+**3. Restart networking service and confirm the service is active.**
 
 ```
 sudo systemctl restart networking
@@ -75,7 +75,7 @@ chmod +x update-rule.sh
 sudo ./setup.sh
 ```
 
-| Configuration | Value | Description | 
+| Configuration | Sample | Description | 
 | :--- | :--- | :--- | 
 | Protected Subnet | 172.16.1.0/24 | Protected network address.<br>This is same as "$HOME_NET" of Snort. |
 | External Subnet | any | External network address | 
@@ -86,7 +86,7 @@ sudo ./setup.sh
 | Network Interface | eth1 | NIC connected to the network tap | 
 | Company | PT.ABC | Your company or organization | 
 | What kind rules do you want to use? | 2. Registered | Snort rule you prefer to use. Community or Registered. | 
-| Oinkcode | xxxxxxxxxx | Download key associated with your snort account | 
+| Oinkcode | 9b58xxxxxb4a8| Download key associated with your snort account | 
 
 ## Start Snort
 
