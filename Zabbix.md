@@ -239,36 +239,22 @@ sudo systemctl restart zabbix-agent
 systemctl status zabbix-agent
 ```
 
+## Adding hosts to Zabbix
 
+**c-1. Creating hosts on Zabbix dashboard.**
 
+- [Configuration] -> [Host] -> [Create Host]
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-````
-## Adding a host to Zabbix
-**1. Creating host**
-
-In the left menu, select **Monitoring** --> **Hosts**. Then, in the top right click **Create Host**.
-
-Input the parameters :
-| Parameters | Value     |
-| ------- | -------------- |
+Input the parameters:
+| Parameter | Value |
+| --- | --- |
 | Hostname   | Monitored hostname |
 | Template | **Hosts Group** --> Templates/Operating systems** --> Linux by Zabbix agent |
 | Groups  |  **Hosts Group**--> Linux servers|
-| Interface | **Add** --> IP address of Monitored host |
+| Interface | **Add** --> Agent --> IP address of Monitored host |
 
 And then save your configuration. Wait until Zabbix Server identifies your monitored host. If your configuration is correct, the availability sign will turn green.
+
+##
+
+[Back to HOME](https://github.com/mata-elang-stable/mataelang-platform/wiki)
