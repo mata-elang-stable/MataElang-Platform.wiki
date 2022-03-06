@@ -128,6 +128,7 @@ sudo nano /etc/systemd/timesyncd.conf
 ```
 - Configuration: set **your NTP server** according to your environment.
 ```
+#NTP=
 NTP=0.id.pool.ntp.org
 ```
 
