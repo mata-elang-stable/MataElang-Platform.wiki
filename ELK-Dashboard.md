@@ -7,6 +7,8 @@
 - [Start ELK](#start-elk)
 - [Import Dashboard](#import-dashboard)
 
+![ELK](https://user-images.githubusercontent.com/11935643/156905734-ea1331da-a963-4413-bdbf-01e64784f455.png)
+
 ## Prerequisite
 
 - [x] Ubuntu 18.04.6 LTS installed and updated by `sudo apt update && sudo apt -y upgrade` command.
