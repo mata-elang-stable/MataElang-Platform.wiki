@@ -77,7 +77,7 @@ server  127.127.1.0 prefer
 fudge   127.127.1.0 stratum 10
 ```
 
-**6. Start the NTP service and confirm that the service is active.**
+**6. Start the NTP service and confirm the service is active.**
 
 ```
 sudo systemctl restart ntp
@@ -129,7 +129,7 @@ sudo nano /etc/systemd/timesyncd.conf
 NTP=<NTP server (e.g. 0.id.pool.ntp.org) or your own NTP Server (e.g. 172.20.1.188)>
 ```
 
-**5. Restart the time synchronization service and confirm that the service is active.**
+**5. Restart the time synchronization service and confirm the service is active.**
 
 ```
 sudo systemctl restart systemd-timesyncd
