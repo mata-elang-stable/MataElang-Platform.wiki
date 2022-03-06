@@ -15,9 +15,9 @@ https://www.zabbix.com/download?zabbix=6.0&os_distribution=ubuntu&os_version=18.
 - [x] Ubuntu 18.04.6 LTS installed and updated by `sudo apt update && sudo apt -y upgrade` command.
 - [x] [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) already set.
 
-## Install MariaDB for Zabbix Server
+## A. Install MariaDB for Zabbix Server
 
-**1. Prepare the package database for MariaDB 10.6 Installation.**
+**A-1. Prepare the package database for MariaDB 10.6 Installation.**
 
 ```
 sudo apt -y install software-properties-common dirmngr apt-transport-https
@@ -32,7 +32,7 @@ sudo add-apt-repository 'deb [arch=amd64,arm64,ppc64el] https://mirror.poliwangi
 sudo apt update
 ```
 
-**2. Install MariaDB.**
+**A-2. Install MariaDB.**
 
 ```
 sudo apt -y install mariadb-server
@@ -40,7 +40,7 @@ sudo apt -y install mariadb-server
 
 ## Setup MariaDB
 
-**3. Setup MariaDB.**
+**A-3. Setup MariaDB.**
 
 ```
 sudo mysql_secure_installation
@@ -68,13 +68,13 @@ Reload privilege tables now? [Y/n] Y
 All done!
 ```
 
-**4. Confirm MariaDB is active.**
+**A-4. Confirm MariaDB is active.**
 
 ```
 systemctl status mariadb
 ```
 
-**5. Create a database and an account for Zabbix.**
+**A-5. Create a database and an account for Zabbix.**
 
 ```
 mysql -u root -p
@@ -90,7 +90,7 @@ MariaDB > exit;
 
 ## Install Zabbix Server
 
-**6. Prepare the package database for Zabbix 6.0 Installation.**
+**A-6. Prepare the package database for Zabbix 6.0 Installation.**
 
 ```
 mkdir ~/zabbix
@@ -108,7 +108,7 @@ sudo dpkg -i zabbix-release_6.0-1+ubuntu18.04_all.deb
 sudo apt update
 ```
 
-**7. Install Zabbix Server.**
+**A-7. Install Zabbix Server.**
 
 ```
 sudo apt -y install zabbix-agent zabbix-server-mysql php-mysql zabbix-frontend-php zabbix-sql-scripts zabbix-apache-conf
@@ -116,13 +116,13 @@ sudo apt -y install zabbix-agent zabbix-server-mysql php-mysql zabbix-frontend-p
 
 ## Setup Zabbix Server
 
-**8. Create tables.**
+**A-8. Create tables.**
 
 ```
 sudo zcat /usr/share/doc/zabbix-sql-scripts/mysql/server.sql.gz | mysql -u zabbix -p'<YOUR_PASSWORD>' zabbix
 ```
 
-**9. Configure "zabbix_server.conf" to set "DB Password".**
+**A-9. Configure "zabbix_server.conf" to set "DB Password".**
 
 ```
 sudo nano /etc/zabbix/zabbix_server.conf
@@ -133,7 +133,7 @@ sudo nano /etc/zabbix/zabbix_server.conf
 DBPassword=<YOUR_PASSWORD>
 ```
 
-**10. Configure "apache.conf" to set "timezone".**
+**A-10. Configure "apache.conf" to set "timezone".**
 
 ```
 sudo nano /etc/zabbix/apache.conf
@@ -144,7 +144,7 @@ sudo nano /etc/zabbix/apache.conf
 php_value date.timezone Asia/Jakarta
 ```
 
-**11. Start Zabbix Server and check the services are active.**
+**A-11. Start Zabbix Server and check the services are active.**
 
 ```
 sudo systemctl enable zabbix-server zabbix-agent apache2
@@ -156,23 +156,100 @@ sudo systemctl restart zabbix-server zabbix-agent apache2
 systemctl status zabbix-server zabbix-agent apache2
 ```
 
-**12. Open the following URL in your browser to see Zabbix dashboard.**
+**A-12. Open the following URL in your browser to see Zabbix dashboard.**
 
 - URL: `http://<ZABBIX_SERVER_IP_OR_NAME>/zabbix/`
 
 ![Zabbix](https://user-images.githubusercontent.com/11935643/156909972-5ec27eed-4ba9-4b0d-8cc0-4c2e5b029947.png)
 
-**13. Continue setup of the following parameters and finish the configuration.**
+**A-13. Continue setup of the following parameters and finish the configuration.**
 
 - Setup Configure DB connection
 - Settings
 
-**14. Login to Zabbix dashboard.**
+**A-14. Login to Zabbix dashboard.**
 
 - Default login account is "Admin" and its password is "zabbix".
 - **DO NOT** forget to change Admin password after the first login.
 
 ![Zabbix](https://user-images.githubusercontent.com/11935643/156909904-fc13ea7c-7601-47b3-b90d-4573573ec178.png)
+
+
+## Install Zabbix Agent
+
+**B-1. Prepare the package database for Zabbix 6.0 Installation.**
+
+```
+mkdir ~/zabbix
+```
+```
+cd ~/zabbix
+```
+```
+wget https://repo.zabbix.com/zabbix/6.0/ubuntu/pool/main/z/zabbix-release/zabbix-release_6.0-1+ubuntu18.04_all.deb
+```
+```
+sudo dpkg -i zabbix-release_6.0-1+ubuntu18.04_all.deb
+```
+```
+sudo apt update
+```
+
+**B-2. Install Zabbix Agent.**
+
+```
+sudo apt -y install zabbix-agent
+```
+
+## Setup Zabbix Agent
+
+**B-3. Configure "zabbix_agentd.conf" to specify Zabbix server and agent.**
+
+```
+sudo nano /etc/zabbix/zabbix_agentd.conf
+```
+- Configuration
+```
+#Server=127.0.0.1
+Server=<ZABBIX_SERVER_IP_OR_NAME>
+
+#Hostname=Zabbix server
+Hostname=<HOSTNAME_OF_AGENT>
+```
+
+**B-4. Start Zabbix Agent and check the service is active.**
+
+```
+sudo systemctl enable zabbix-agent
+```
+```
+sudo systemctl restart zabbix-agent
+```
+```
+systemctl status zabbix-agent
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ## Installing Zabbix's agent
