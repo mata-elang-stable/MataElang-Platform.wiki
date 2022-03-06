@@ -17,9 +17,10 @@ https://www.zabbix.com/download?zabbix=6.0&os_distribution=ubuntu&os_version=18.
   - [Setup MariaDB](#setup-mariadb)
   - [Install Zabbix Server](#install-zabbix-server)
   - [Setup Zabbix Server](#setup-zabbix-server)
-- [b. Zabbix Agent](#b-zabbix-agent)
+- [B. Zabbix Agent](#b-zabbix-agent)
   - [Install Zabbix Agent](#install-zabbix-agent)
   - [Configure Zabbix Agent](#configure-zabbix-agent)
+- [C. Add hosts & notifications to Zabbix](c-add-hosts--notifications-to-zabbix)
 
 ## A. Zabbix Server
 
@@ -239,9 +240,9 @@ sudo systemctl restart zabbix-agent
 systemctl status zabbix-agent
 ```
 
-## Add hosts to Zabbix
+## C. Add hosts & notifications to Zabbix
 
-**C-1. Create hosts on Zabbix dashboard.**
+**C-1. Add hosts on Zabbix dashboard.**
 
 - [Configuration] -> [Host] -> [Create Host]
 
