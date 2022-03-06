@@ -9,6 +9,7 @@ We use Zabbix as a monitoring system for Mata Elang.
 
 
 ## Installing Zabbix's server
+
 We install Zabbix's server and Zabbix's agent installation based on Zabbix'documentation :
 https://www.zabbix.com/download?zabbix=6.0&os_distribution=ubuntu&os_version=18.04_bionic
 
@@ -30,6 +31,26 @@ sudo apt update
 ```
 sudo apt -y install mariadb-server
 ```
+
+**2. Configure MariaDB.**
+
+```
+sudo mysql_secure_installation
+```
+```
+systemctl status mariadb
+```
+```
+mysql -u root -p
+```
+```
+MariaDB > CREATE DATABASE zabbix CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;
+MariaDB > CREATE USER zabbix@localhost IDENTIFIED BY '<YOUR PASSWORD>';
+MariaDB > GRANT ALL PRIVILEGES ON zabbix.* TO zabbix@localhost;
+MariaDB > FLUSH PRIVILEGES;
+MariaDB > exit;
+```
+
 
 **1. Install the repository**
 
