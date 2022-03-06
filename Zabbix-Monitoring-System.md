@@ -93,6 +93,12 @@ sudo nano /etc/zabbix/apache.conf
 php_value date.timezone Asia/Jakarta
 ```
 
+```
+sudo systemctl enable zabbix-server zabbix-agent apache2
+sudo systemctl restart zabbix-server
+systemctl status zabbix-server
+```
+
 
 **2. Install the server**
 
