@@ -62,7 +62,7 @@ sudo docker-compose exec elasticsearch bin/elasticsearch-reset-password --batch 
 sudo docker-compose exec elasticsearch bin/elasticsearch-reset-password --batch --user kibana_system -i
 ```
 
-**5. Change password on kibana.yml and logstash.conf, replace `<NEW PASSWORD HERE>`.**
+**5. Change password on "kibana.yml" and "logstash.conf", replace `<NEW PASSWORD HERE>`.**
 
 - Use elastic user password just changed.
 ```
@@ -74,7 +74,7 @@ nano logstash/pipeline/logstash.conf
 nano kibana/config/kibana.yml
 ````
 
-**6. change the new password inside the .env (replace changeme for each user password just changed).**
+**6. change the new password inside the ".env" (replace changeme for each user password just changed).**
 
 ```
 nano .env
