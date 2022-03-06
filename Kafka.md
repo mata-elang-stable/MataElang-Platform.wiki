@@ -73,7 +73,7 @@ nano connector.json
 
 ## Start Kafka
 
-**5. Start Kafka services and confirm that the services are up.**
+**5. Start Kafka services and confirm the services are up.**
 
 ```
 cd ~/MataElang-Confluent
