@@ -134,7 +134,7 @@ cqlsh> exit
 **10. Check user authentication.**
 
 ```
-cqlsh -u <NEW_USER> -p <NEW_PASSWORD>
+cqlsh -u <YOUR_USER> -p <YOUR_PASSWORD>
 ```
 - Result
 ```
@@ -160,7 +160,7 @@ wget https://raw.githubusercontent.com/Mata-Elang-Stable/MataElang-Cassandra/mai
 **12. Create tables and check them.**
 
 ```
-cqlsh -u <NEW_USER> -p <NEW_PASSWORD>
+cqlsh -u <YOUR_USER> -p <YOUR_PASSWORD>
 ```
 - Commands
 ```
