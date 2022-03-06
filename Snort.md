@@ -90,7 +90,7 @@ sudo ./setup.sh
 
 ## Start Snort
 
-**6. Start mataelang-snort service and confirm the service is active.**
+**6. Start mataelang-snort and confirm the service is active.**
 
 ```
 sudo systemctl start mataelang-snort
