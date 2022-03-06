@@ -18,7 +18,7 @@
 
 ## Install Java
 
-**1. Install Java JDK and check its version.**
+**1. Install Java JDK 8 and check its version.**
 
 ```
 sudo apt -y install openjdk-8-jdk
@@ -37,26 +37,6 @@ openjdk version "1.8.0_312"
 
 ```
 ssh-keygen -t rsa -P '' -f ~/.ssh/id_rsa
-```
-- Result
-```
-Generating public/private rsa key pair.
-Your identification has been saved in /home/ubuntu/.ssh/id_rsa.
-Your public key has been saved in /home/ubuntu/.ssh/id_rsa.pub.
-The key fingerprint is:
-SHA256:/F90BaLKGhQsGfAHmqagxHSyrW0aM2pwJkENlzEA9EM ubuntu@ip-172-16-2-175
-The key's randomart image is:
-+---[RSA 2048]----+
-|+B=E=+.     . .  |
-|+ O*+...   . . . |
-|o+++..o   .     .|
-|++o .o o .      .|
-|==oo  . S     . .|
-|o+*    o .   . . |
-|.o    .   .   .  |
-|.          . .   |
-|            .    |
-+----[SHA256]-----+
 ```
 
 **3. Generate a public key from key pair.**
