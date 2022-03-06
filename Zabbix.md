@@ -1,14 +1,5 @@
 [Back to HOME](https://github.com/mata-elang-stable/mataelang-platform/wiki)
 
-- Zabbix Server
-  - [Install MariaDB for Zabbix Server](#install-mariadb-for-zabbix-server)
-  - [Setup MariaDB](#setup-mariadb)
-  - [Install Zabbix Server](#install-zabbix-server)
-  - [Setup Zabbix Server](#setup-zabbix-server)
-- Zabbix Agent
-  - [Install Zabbix Agent](#install-zabbix-agent)
-  - [Configure Zabbix Agent](#configure-zabbix-agent)
-
 We use Zabbix as a monitoring system for Mata Elang. 
 
 We install Zabbix's server and agent based on Zabbix's documentation:
@@ -18,6 +9,17 @@ https://www.zabbix.com/download?zabbix=6.0&os_distribution=ubuntu&os_version=18.
 
 - [x] Ubuntu 18.04.6 LTS installed and updated by `sudo apt update && sudo apt -y upgrade` command.
 - [x] [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) already set.
+
+## Installation procedure of each components
+
+- Zabbix Server
+  - [Install MariaDB for Zabbix Server](#install-mariadb-for-zabbix-server)
+  - [Setup MariaDB](#setup-mariadb)
+  - [Install Zabbix Server](#install-zabbix-server)
+  - [Setup Zabbix Server](#setup-zabbix-server)
+- Zabbix Agent
+  - [Install Zabbix Agent](#install-zabbix-agent)
+  - [Configure Zabbix Agent](#configure-zabbix-agent)
 
 ## A. Install MariaDB for Zabbix Server
 
