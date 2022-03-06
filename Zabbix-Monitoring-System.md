@@ -109,6 +109,8 @@ sudo apt update
 sudo apt -y install zabbix-agent zabbix-server-mysql php-mysql zabbix-frontend-php zabbix-sql-scripts zabbix-apache-conf
 ```
 
+## Setup Zabbix Server
+
 **8. Create tables.**
 
 ```
