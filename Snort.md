@@ -39,7 +39,7 @@ iface eth1 inet manual
 
 auto eth2
 iface eth2 inet static
-  address [IP address/netmask of eht2 (e.g. 172.16.2.24/24)]
+  address <IP_address/netmask_of_eht2 (e.g. 172.16.2.24/24)>
 ```
 
 **3. Restart networking service and confirm the service is active.**
