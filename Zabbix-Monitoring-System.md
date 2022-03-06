@@ -2,17 +2,17 @@
 
 We use Zabbix as a monitoring system for Mata Elang. 
 
+We install Zabbix's server and agent based on Zabbix's documentation:
+https://www.zabbix.com/download?zabbix=6.0&os_distribution=ubuntu&os_version=18.04_bionic
+
 ## Prerequisite
 
 - [x] Ubuntu 18.04.6 LTS installed and updated by `sudo apt update && sudo apt -y upgrade` command.
 - [x] [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) already set.
 
-## Installing Zabbix's server
+## Install MariaDB on Zabbix Server
 
-We install Zabbix's server and Zabbix's agent installation based on Zabbix'documentation :
-https://www.zabbix.com/download?zabbix=6.0&os_distribution=ubuntu&os_version=18.04_bionic
-
-**1. Install MariaDB 10.6.**
+**1. Prepare the package database for MariaDB 10.6 Installation.**
 
 ```
 sudo apt -y install software-properties-common dirmngr apt-transport-https
@@ -23,28 +23,59 @@ sudo apt-key adv --fetch-keys 'https://mariadb.org/mariadb_release_signing_key.a
 ```
 sudo add-apt-repository 'deb [arch=amd64,arm64,ppc64el] https://mirror.poliwangi.ac.id/mariadb/repo/10.6/ubuntu bionic main'
 ```
-
 ```
 sudo apt update
 ```
+
+**2. Install MariaDB.**
+
 ```
 sudo apt -y install mariadb-server
 ```
 
-**2. Configure MariaDB.**
+**3. Setup MariaDB.**
 
 ```
 sudo mysql_secure_installation
 ```
+- Configuration
+```
+Enter current password for root (enter for none): 
+
+Switch to unix_socket authentication [Y/n] Y
+
+Change the root password? [Y/n] Y
+
+New password: <NEW_PASSWORD>
+
+Re-enter new password: <NEW_PASSWORD>
+
+Remove anonymous users? [Y/n] Y
+
+Disallow root login remotely? [Y/n] Y
+
+Remove test database and access to it? [Y/n] Y
+
+Reload privilege tables now? [Y/n] Y
+
+All done!
+```
+
+**4. Confirm MariaDB is active.**
+
 ```
 systemctl status mariadb
 ```
+
+**5. Create a database and an account for Zabbix.**
+
 ```
 mysql -u root -p
 ```
+- Commands
 ```
 MariaDB > CREATE DATABASE zabbix CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;
-MariaDB > CREATE USER zabbix@localhost IDENTIFIED BY '<YOUR PASSWORD>';
+MariaDB > CREATE USER zabbix@localhost IDENTIFIED BY '<YOUR_PASSWORD>';
 MariaDB > GRANT ALL PRIVILEGES ON zabbix.* TO zabbix@localhost;
 MariaDB > FLUSH PRIVILEGES;
 MariaDB > exit;
