@@ -19,7 +19,7 @@
 
 ## Install Java
 
-**1. Install Java JDK and check its version.**
+**1. Install Java JDK 8 and check its version.**
 
 ```
 sudo apt -y install openjdk-8-jdk
@@ -48,7 +48,7 @@ echo "deb http://www.apache.org/dist/cassandra/debian 311x main" | sudo tee -a /
 sudo apt update
 ```
 
-**3. Install Cassandra.**
+**3. Install Cassandra 3.11.**
 
 ```
 sudo apt -y install cassandra
@@ -56,7 +56,7 @@ sudo apt -y install cassandra
 
 ## Start Cassandra
 
-**4. Start Cassandra service and confirm that the service is active.**
+**4. Start Cassandra service and confirm the service is active.**
 
 ```
 sudo systemctl start cassandra
@@ -109,7 +109,7 @@ rpc_address: 0.0.0.0
 broadcast_rpc_address: localhost
 ```
 
-**8. Restart service and confirm that the service is active again.**
+**8. Restart service and confirm the service is active again.**
 
 ```
 sudo systemctl restart cassandra
@@ -157,7 +157,7 @@ cd ~/cassandra
 wget https://raw.githubusercontent.com/Mata-Elang-Stable/MataElang-Cassandra/main/cassandraQueryScript.cql
 ```
 
-**12. Create tables & check them.**
+**12. Create tables and check them.**
 
 ```
 cqlsh -u <user> -p <password>
