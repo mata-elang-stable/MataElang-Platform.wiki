@@ -20,7 +20,7 @@
 
 ## Install Java
 
-**1. Install Java JDK and check its version.**
+**1. Install Java JDK 8 and check its version.**
 
 ```
 sudo apt -y install openjdk-8-jdk
