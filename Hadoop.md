@@ -144,18 +144,18 @@ nano /usr/local/hadoop/etc/hadoop/core-site.xml
 ```
 nano /usr/local/hadoop/etc/hadoop/hdfs-site.xml
 ```
-- Configuration: **DO NOT** forget to change \<username\>.
+- Configuration: **DO NOT** forget to change \<USERNAME\>.
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
 <configuration>
   <property>
     <name>dfs.namenode.name.dir</name>
-    <value>/home/<username>/hadoop/dfs/name</value>
+    <value>/home/<USERNAME>/hadoop/dfs/name</value>
   </property>
   <property>
     <name>dfs.datanode.data.dir</name>
-    <value>/home/<username>/hadoop/dfs/data</value>
+    <value>/home/<USERNAME>/hadoop/dfs/data</value>
   </property>
   <property>
     <name>dfs.replication</name>
@@ -184,19 +184,19 @@ start-dfs.sh
 
 **15. Create Hadoop-HDFS directories.**
 
-- **DO NOT** forget to change \<username\>.
+- **DO NOT** forget to change \<USERNAME\>.
 ```
-hdfs dfs -mkdir -p hdfs://localhost:9000/user/<username>/job
-hdfs dfs -mkdir -p hdfs://localhost:9000/user/<username>/kaspa
-hdfs dfs -mkdir -p hdfs://localhost:9000/user/<username>/kafka-checkpoint
-hdfs dfs -mkdir -p hdfs://localhost:9000/user/<username>/kaspa-checkpoint
-hdfs dfs -mkdir -p hdfs://localhost:9000/user/<username>/schema/raw_kaspa
-hdfs dfs -mkdir -p hdfs://localhost:9000/user/<username>/file/maxmind
+hdfs dfs -mkdir -p hdfs://localhost:9000/user/<USERNAME>/job
+hdfs dfs -mkdir -p hdfs://localhost:9000/user/<USERNAME>/kaspa
+hdfs dfs -mkdir -p hdfs://localhost:9000/user/<USERNAME>/kafka-checkpoint
+hdfs dfs -mkdir -p hdfs://localhost:9000/user/<USERNAME>/kaspa-checkpoint
+hdfs dfs -mkdir -p hdfs://localhost:9000/user/<USERNAME>/schema/raw_kaspa
+hdfs dfs -mkdir -p hdfs://localhost:9000/user/<USERNAME>/file/maxmind
 ```
 
 **16. Open the following URL in your browser to see Hadoop dashboard.**
 
-- URL: `http://<Hadoop Server (e.g. 172.16.2.60)>:9870/`
+- URL: `http://<HADOOP_SERVER_IP_OR_NAME (e.g. 172.16.2.60)>:9870/`
 
 ![hadoop](https://user-images.githubusercontent.com/11935643/153708131-3b2fc4dd-9643-45b0-a47f-410163504674.png)
 
@@ -222,16 +222,16 @@ hdfs dfs -mkdir -p hdfs://localhost:9000/user/<username>/file/maxmind
 cd ~
 ```
 ```
-tar -xzf GeoLite2-City_<yyyymmdd>.tar.gz
+tar -xzf GeoLite2-City_<YYYYMMDD>.tar.gz
 ```
 ```
-hdfs dfs -put ~/GeoLite2-City_<yyyymmdd>/GeoLite2-City.mmdb /user/<username>/file/maxmind
+hdfs dfs -put ~/GeoLite2-City_<YYYYMMDD>/GeoLite2-City.mmdb /user/<USERNAME>/file/maxmind
 ```
 
 **20. Confirm that the file exists in Hadoop-HDFS.**
 
 ```
-hdfs dfs -ls /user/<username>/file/maxmind
+hdfs dfs -ls /user/<USERNAME>/file/maxmind
 ```
 
 ## Useful Commands
