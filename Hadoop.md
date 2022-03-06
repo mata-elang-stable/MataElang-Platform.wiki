@@ -66,7 +66,7 @@ exit
 
 ## Install Hadoop
 
-**6. Download Hadoop and extract it to the specified directory.**
+**6. Download Hadoop 3.2 and extract it to the specified directory.**
 
 ```
 cd ~
