@@ -36,7 +36,7 @@ openjdk version "1.8.0_312"
 
 *Reference: [Installing Cassandra](https://cassandra.apache.org/doc/latest/getting_started/installing.html)*
 
-**2. Prepare the package database for installation.**
+**2. Prepare the package database for Cassandra 3.11 installation.**
 
 ```
 curl https://downloads.apache.org/cassandra/KEYS | sudo apt-key add -
@@ -48,7 +48,7 @@ echo "deb http://www.apache.org/dist/cassandra/debian 311x main" | sudo tee -a /
 sudo apt update
 ```
 
-**3. Install Cassandra 3.11.**
+**3. Install Cassandra.**
 
 ```
 sudo apt -y install cassandra
@@ -56,7 +56,7 @@ sudo apt -y install cassandra
 
 ## Start Cassandra
 
-**4. Start Cassandra service and confirm the service is active.**
+**4. Start Cassandra and confirm the service is active.**
 
 ```
 sudo systemctl start cassandra
