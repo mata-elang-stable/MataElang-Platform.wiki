@@ -257,7 +257,7 @@ Input the parameters:
 And then save your configuration. Wait until Zabbix Server identifies your monitored host.
 If your configuration is correct, the availability sign will turn green.
 
-**C-2. Add notificationa according your environment.**
+**C-2. Add notifications according your environment.**
 
 Please refer [Zabbix Notifications & Automatic actions](https://www.zabbix.com/notification).
 
