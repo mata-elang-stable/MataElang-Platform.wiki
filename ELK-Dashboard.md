@@ -51,6 +51,16 @@ git clone https://github.com/Mata-Elang-Stable/Dashboard.git
 ```
 cd Dashboard
 ```
+if you want to custom JVM heap size based on a node’s roles and total memory, change `ES_JAVA_OPTS`. The default uses 2 GB of memory as below
+```
+elasticsearch:
+    .....
+    environment:
+      ES_JAVA_OPTS: -Xmx2g -Xms2g
+    .....
+```
+
+
 ```
 sudo docker-compose up -d elasticsearch
 ```
@@ -59,6 +69,8 @@ sudo docker-compose up -d elasticsearch
 
 ```
 sudo docker-compose exec elasticsearch bin/elasticsearch-reset-password --batch --user elastic -i
+```
+```
 sudo docker-compose exec elasticsearch bin/elasticsearch-reset-password --batch --user kibana_system -i
 ```
 
@@ -107,6 +119,8 @@ sudo docker-compose up -d logstash kibana
 
 ```
 curl http://localhost:9200 -u elastic:<YOUR_PASSWORD>
+```
+```
 curl http://localhost:9200 -u kibana_system:<YOUR_PASSWORD>
 ```
 - Reuslt
