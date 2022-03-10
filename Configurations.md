@@ -7,7 +7,7 @@
 - [Kafka](#kafka)
 - [Spark](#spark)
 - [KaspaCore](#kaspacore)
-- [Kaspa Dashboard](#kaspa-dashboard)
+- [ELK Dashboard](#elk-dashboard)
 
 ---
 
