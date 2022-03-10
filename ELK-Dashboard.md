@@ -107,15 +107,27 @@ input {
 }
 ```
 
+**8. Edit "kibana.yaml" to specify the public IP or name of the server.**
+
+```
+nano kibana/config/kibana.yml
+```
+- Configuration
+```
+server.name: kibana
+server.host: 0.0.0.0
+server.publicBaseUrl: http://<PUBLIC_SERVER_IP_OR_NAME>:5601
+```
+
 ## Start ELK
 
-**8. Restart Logstash and Kibana to reconnect to Elasticsearch with new passwords.**
+**9. Restart Logstash and Kibana to reconnect to Elasticsearch with new passwords.**
 
 ```
 sudo docker-compose up -d logstash kibana
 ```
 
-**9. Check each user password (elastic, kibana_system).**
+**10. Check each user password (elastic, kibana_system).**
 
 ```
 curl http://localhost:9200 -u elastic:<YOUR_PASSWORD>
@@ -146,17 +158,17 @@ curl http://localhost:9200 -u kibana_system:<YOUR_PASSWORD>
 
 ## Import Dashboard
 
-**10. Access Kibana with the following URL and log in as elastic user.**
+**11. Access Kibana with the following URL and log in as elastic user.**
 
 - URL: `http://<ELK_SERVER_IP_OR_NAME>:5601`
 
 ![login](https://user-images.githubusercontent.com/11935643/156885855-803a8456-f77c-48d7-aa83-43c95bc606a9.png)
 
-**11. Download [MataElang Dashboard Template](https://raw.githubusercontent.com/Mata-Elang-Stable/Dashboard/master/MataElang-ELK-Dasboard.ndjson) from GitHub and save it on your PC.**
+**12. Download [MataElang Dashboard Template](https://raw.githubusercontent.com/Mata-Elang-Stable/Dashboard/master/MataElang-ELK-Dasboard.ndjson) from GitHub and save it on your PC.**
 
 - URL: `https://raw.githubusercontent.com/Mata-Elang-Stable/Dashboard/master/MataElang-ELK-Dasboard.ndjson`
 
-**12. Import [MataElang Dashboard Template](https://raw.githubusercontent.com/Mata-Elang-Stable/Dashboard/master/MataElang-ELK-Dasboard.ndjson) to Kibana on the side panel.**
+**13. Import [MataElang Dashboard Template](https://raw.githubusercontent.com/Mata-Elang-Stable/Dashboard/master/MataElang-ELK-Dasboard.ndjson) to Kibana on the side panel.**
 
 - [Stack Management]->[Saved Object]->[import]
 
