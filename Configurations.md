@@ -290,8 +290,12 @@ output {
 ### ~/Dashboard/kibana/config/kibana.yml
 
 ```
+server.name: kibana
+server.host: 0.0.0.0
+server.publicBaseUrl: http://<PUBLIC_SERVER_IP_OR_NAME>:5601    # Public IP or Name of Kibana Server
+  ---
 elasticsearch.username: kibana_system
-elasticsearch.password: <NEW PASSWORD HERE>    # Password of kibana_system user
+elasticsearch.password: <NEW PASSWORD HERE>                     # Password of kibana_system user
 ```
 
 ## Zabbix
