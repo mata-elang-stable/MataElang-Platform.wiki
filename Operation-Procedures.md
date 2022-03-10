@@ -88,47 +88,58 @@ sudo systemctl start zabbix-agent
 ## Stop Procedure
 
 ### 1. Snort
+
 ```
 sudo systemctl stop mataelang-snort
 ```
 
 ### 2. Mosquitto
+
 ```
 sudo systemctl stop mosquitto
 ```
 
 ### 3. Kafka
+
 ```
 cd ~/MataElang-Confluent  
 sudo docker-compose down
 ```
 
 ### 4. Spark & KaspaCore
+
 ```
 stop-slave.sh && stop-master.sh
 ```
 
 ### 5. Hadoop
+
 ```
 stop-dfs.sh
 ```
 
 ### 6. Cassadra
+
 ```
 sudo systemctl stop cassandra
 ```
 
 ### 7. ELK Dashboard
+
 ```
 cd ~/Dashboard
-sudo docker-compose up -d elasticsearch
-sudo docker-compose up -d logstash kibana
-sudo docker-compose down
+sudo docker-compose down -v
 ```
 
-### 9. Stevia
+### 8. Zabbix Server
+
 ```
-ps -afe | grep node
-kill [PID of node]
+sudo systemctl stop zabbix-server zabbix-agent apache2
+sudo systemctl stop mariadb
 ```
 
+### 9. Zabbix Agent
+
+```
+sudo systemctl stop zabbix-agent
+```
