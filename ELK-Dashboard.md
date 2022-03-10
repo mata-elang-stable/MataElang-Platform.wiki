@@ -160,7 +160,7 @@ curl http://localhost:9200 -u kibana_system:<YOUR_PASSWORD>
 
 - [Stack Management]->[Saved Object]->[import]
 
-![Dashboard](https://user-images.githubusercontent.com/11935643/156886606-505f5ca9-c5ed-4111-8258-fa237690af56.png)
+![Dashboard](https://user-images.githubusercontent.com/11935643/157606429-b1f3106d-b827-4f48-a766-416d68d59c5b.png)
 
 ## 
 
