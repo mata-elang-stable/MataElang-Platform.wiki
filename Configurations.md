@@ -222,12 +222,12 @@ SPARK_WORKER_OPTS supports the following properties:
 | SPARK_APP_NAME | "Kaspa Core System Ultimate" | The name of Spark application |
 | SPARK_APP_ID | "KaspaCoreUltimate" | The ID of Spark application |
 | SPARK_CASSANDRA_CONNECTION_HOST | "<u>172.16.2.70</u>" | The address of Cassandra server |
-| GEOIP_PATH | "hdfs://localhost:9000/user/ubuntu/file/maxmind/GeoLite2-City.mmdb" | The connection URL of GeoIP |
+| GEOIP_PATH | "hdfs://localhost:9000/user/<u>ubuntu</u><br>/file/maxmind/GeoLite2-City.mmdb" | The connection URL of GeoIP |
 | GEOIP_FILENAME | "GeoLite2-City.mmdb" | The file name of GeoIP |
-| HADOOP_EVENT_FILE_PATH | "hdfs://localhost:9000/user/ubuntu/kaspa/" | The folder path of HDFS event |
-| HADOOP_SCHEMA_FILE_PATH | "hdfs://localhost:9000/user/ubuntu/schema/raw_kaspa/schema.json"　| The file path of schema.json |
-| CHECKPOINT_LOCATION | "hdfs://localhost:9000/user/ubuntu/kaspa-checkpoint/" | The folder path of Kaspa checkpoint |
-| KAFKA_CHECKPOINT_LOCATION | "hdfs://localhost:9000/user/ubuntu/kafka-checkpoint/" | The folder path of Kafka checkpoint |
+| HADOOP_EVENT_FILE_PATH | "hdfs://localhost:9000/user/<u>ubuntu</u><br>/kaspa/" | The folder path of HDFS event |
+| HADOOP_SCHEMA_FILE_PATH | "hdfs://localhost:9000/user/<u>ubuntu</u><br>/schema/raw_kaspa/schema.json"　| The file path of schema.json |
+| CHECKPOINT_LOCATION | "hdfs://localhost:9000/user/<u>ubuntu</u><br>/kaspa-checkpoint/" | The folder path of Kaspa checkpoint |
+| KAFKA_CHECKPOINT_LOCATION | "hdfs://localhost:9000/user/<u>ubuntu</u><br>/kafka-checkpoint/" | The folder path of Kafka checkpoint |
 | CASSANDRA_USERNAME | "<u>user</u>" | The username of Cassandra account |
 | CASSANDRA_PASSWORD | "<u>password</u>" | The password of Cassandra account |
 | CASSANDRA_KEYSPACE | "kaspa" | Cassandra keyspace for Kaspa |
