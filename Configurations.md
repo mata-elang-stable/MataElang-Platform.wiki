@@ -66,7 +66,6 @@ COMPANY=PT.ABC
 ### ~/SnorqttAlpine-Sensor/require/libs/snort_parser.py
 
 ```
-# Reference: http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node21.html#SECTION00364000000000000000
 log_csv_handler = CsvLogger(
   filename=log_path,
   fmt=FORMAT,
