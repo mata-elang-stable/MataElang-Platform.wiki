@@ -298,6 +298,16 @@ elasticsearch.username: kibana_system
 elasticsearch.password: <NEW PASSWORD HERE>                     # Password of kibana_system user
 ```
 
+### ~/Dashboard/.env
+
+```
+ELASTIC_PASSWORD='changeme'              # Password of elastic user
+
+LOGSTASH_INTERNAL_PASSWORD='changeme'    # Password of logstash user
+
+KIBANA_SYSTEM_PASSWORD='changeme'        # Password of kibana_system user
+```
+
 ## Zabbix
 
 ### /etc/zabbix/zabbix_server.conf
