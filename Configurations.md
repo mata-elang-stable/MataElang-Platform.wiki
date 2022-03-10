@@ -225,13 +225,12 @@ SPARK_WORKER_OPTS supports the following properties:
 | GEOIP_PATH | "hdfs://localhost:9000/user/ubuntu/file/maxmind/GeoLite2-City.mmdb" | The connection URL of GeoIP |
 | GEOIP_FILENAME | "GeoLite2-City.mmdb" | The file name of GeoIP |
 | HADOOP_EVENT_FILE_PATH | "hdfs://localhost:9000/user/ubuntu/kaspa/" | The folder path of HDFS event |
-| HADOOP_SCHEMA_FILE_PATH |    | Unused |
+| HADOOP_SCHEMA_FILE_PATH | "hdfs://localhost:9000/user/ubuntu/schema/raw_kaspa/schema.json"　| The file path of schema.json |
 | CHECKPOINT_LOCATION | "hdfs://localhost:9000/user/ubuntu/kaspa-checkpoint/" | The folder path of Kaspa checkpoint |
-| KAFKA_CHECKPOINT_LOCATION |    | Unused |
+| KAFKA_CHECKPOINT_LOCATION | "hdfs://localhost:9000/user/ubuntu/kafka-checkpoint/" | The folder path of Kafka checkpoint |
 | CASSANDRA_USERNAME | "<u>user</u>" | The username of Cassandra account |
 | CASSANDRA_PASSWORD | "<u>password</u>" | The password of Cassandra account |
 | CASSANDRA_KEYSPACE | "kaspa" | Cassandra keyspace for Kaspa |
-| MONGODB_URI | "mongodb://<u>user:password@172.16.2.80</u>:27017/stevia?replicaSet=rs0&authSource=admin" | The connection URL for MongoDB |
 
 ### spark-submit
 
