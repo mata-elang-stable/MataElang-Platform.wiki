@@ -8,6 +8,7 @@
 - [Spark](#spark)
 - [KaspaCore](#kaspacore)
 - [ELK Dashboard](#elk-dashboard)
+- [Zabbix](#zabbix)
 
 ---
 
@@ -286,6 +287,14 @@ output {
 }
 ```
 
+### ~/Dashboard/kibana/config/kibana.yml
+
+```
+elasticsearch.username: kibana_system
+elasticsearch.password: <NEW PASSWORD HERE>    # Password of kibana_system user
+```
+
+## Zabbix
 
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
