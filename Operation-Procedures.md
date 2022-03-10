@@ -27,20 +27,13 @@ sudo systemctl start cassandra
 ```
 - NOTE : The systemd starts the service automatically.
 
-### 4. MongoDB
-
-```
-systemctl start mongod
-```
-- NOTE : The systemd starts the service automatically. 
-
-### 5. Hadoop
+### 4. Hadoop
 
 ```
 start-dfs.sh
 ```
 
-### 6. Kafka
+### 5. Kafka
 
 ```
 cd ~/MataElang-Confluent
@@ -56,7 +49,7 @@ If the connect-add service exits with code 7, run the following command until th
 sudo docker-compose start connect-add
 ```
 
-### 7. Spark & KaspaCore
+### 6. Spark & KaspaCore
 
 ```
 start-master.sh && start-slave.sh spark://localhost:7077
@@ -64,23 +57,33 @@ start-master.sh && start-slave.sh spark://localhost:7077
 
 ```
 cd ~/KaspaCoreSystem
-nohup spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class me.mamotis.kaspacore.jobs.DataStream --total-executor-cores 4 --conf spark.submit.deployMode=client --conf spark.executor.cores=1 --conf spark.executor.memory=2g file:///usr/local/spark/jars/KaspaCore-assembly-0.1.jar &
+spark-submit --master spark://localhost:7077 --class me.mamotis.kaspacore.jobs.DataStream --total-executor-cores 4 --conf spark.submit.deployMode=cluster --conf spark.executor.cores=1 --conf spark.executor.memory=2g file:///usr/local/spark/jars/KaspaCore-assembly-0.1.jar
 ```
 
-### 8. Kaspa Dashboard
+### 7. ELK Dashboard
 
 ```
-cd ~/KaspaDashboard
-sudo docker-compose up -d
+cd ~/Dashboard
+sudo docker-compose up -d elasticsearch
+sudo docker-compose up -d logstash kibana
 sudo docker-compose ps
 ```
 
-### 9. Stevia
+### 8. Zabbix Server
 
 ```
-cd ~/stevia
-nohup npm start &
+sudo systemctl start mariadb
+sudo systemctl start zabbix-server zabbix-agent apache2
 ```
+- NOTE : The systemd starts the service automatically.
+
+### 9. Zabbix Agent
+
+```
+sudo systemctl start zabbix-agent
+```
+- NOTE : The systemd starts the service automatically.
+
 
 ## Stop Procedure
 
@@ -115,14 +118,11 @@ stop-dfs.sh
 sudo systemctl stop cassandra
 ```
 
-### 7. MongoDB
+### 7. ELK Dashboard
 ```
-systemctl stop mongod
-```
-
-### 8. Kaspa Dashboard
-```
-cd ~/KaspaDashboard  
+cd ~/Dashboard
+sudo docker-compose up -d elasticsearch
+sudo docker-compose up -d logstash kibana
 sudo docker-compose down
 ```
 
