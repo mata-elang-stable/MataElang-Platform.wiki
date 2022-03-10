@@ -273,7 +273,7 @@ elasticsearch:
 ```
 input {
   kafka {
-    bootstrap_servers => "<KAFKA_SERVER_IP_OR_NAME>:9092"    # IP Address or Name of Kafka 
+    bootstrap_servers => "<KAFKA_SERVER_IP_OR_NAME>:9092"    # IP or Name of Kafka 
     topics => "event_1s"
   }
 }
@@ -296,8 +296,26 @@ elasticsearch.password: <NEW PASSWORD HERE>    # Password of kibana_system user
 
 ## Zabbix
 
-| Configuration | Value | Description | 
-| :--- | :--- | :--- | 
-| CASSANDRA_USERNAME | <u>user</u> | Cassandra user |
-| CASSANDRA_PASSWORD | <u>password</u> | Password of Cassandra user | 
-| CASSANDRA_CLUSTER_HOST | <u>172.16.2.70</u> | Address of Cassandra server |
+### /etc/zabbix/zabbix_server.conf
+
+```
+# DBPassword=
+DBPassword=<YOUR_PASSWORD>    # Password of Zabbix DB user
+```
+
+### /etc/zabbix/apache.conf
+
+```
+# php_value date.timezone Europe/Riga
+php_value date.timezone Asia/Jakarta     # Timezone
+```
+
+### /etc/zabbix/zabbix_agentd.conf
+
+```
+#Server=127.0.0.1
+Server=<ZABBIX_SERVER_IP_OR_NAME>    # IP or Name of Zabbix Server
+
+#Hostname=Zabbix server
+Hostname=<HOSTNAME_OF_AGENT>         # Name of Monitored Host
+```
