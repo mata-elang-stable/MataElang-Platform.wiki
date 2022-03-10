@@ -255,9 +255,37 @@ SPARK_WORKER_OPTS supports the following properties:
 
 ---
 
-## Kaspa Dashboard
+## ELK Dashboard
 
-### ~/dashboard/KaspaServices/kaspaservices.env
+### ~/Dashboard/docker-compose.yml
+
+```
+elasticsearch:
+  ---
+  environment:
+    ES_JAVA_OPTS: -Xmx2g -Xms2g    # Java VM Heap Size
+  ---
+```
+
+### ~/Dashboard/logstash/pipeline/logstash.conf
+
+```
+input {
+  kafka {
+    bootstrap_servers => "<KAFKA_SERVER_IP_OR_NAME>:9092"    # IP Address or Name of Kafka 
+    topics => "event_1s"
+  }
+}
+  ---
+output {
+  elasticsearch {
+    hosts => "elasticsearch:9200"
+    user => "elastic"
+    password => "<NEW PASSWORD HERE>"                         # Password of elastic user
+  }
+}
+```
+
 
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
