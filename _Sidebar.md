@@ -33,5 +33,4 @@
 ## Others
 
 - [Operation Procedures](https://github.com/mata-elang-stable/mataelang-platform/wiki/operation-procedures)
-- [Communication Test](https://github.com/mata-elang-stable/mataelang-platform/wiki/Communication-Test)
 - [Errors and Solutions](https://github.com/mata-elang-stable/mataelang-platform/wiki/errors-and-solutions)
