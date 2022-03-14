@@ -40,7 +40,6 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 ## Others
 
 - [Operation Procedures](https://github.com/mata-elang-stable/mataelang-platform/wiki/operation-procedures)
-- [Communication Test](https://github.com/mata-elang-stable/mataelang-platform/wiki/Communication-Test)
 - [Errors and Solutions](https://github.com/mata-elang-stable/mataelang-platform/wiki/errors-and-solutions)
 
 ## IP Addresses assignments in this wiki
