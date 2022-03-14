@@ -131,15 +131,15 @@ cd ~/Dashboard
 sudo docker-compose down -v
 ```
 
-### 8. Zabbix Server
+### 8. Zabbix Agent
+
+```
+sudo systemctl stop zabbix-agent
+```
+
+### 9. Zabbix Server
 
 ```
 sudo systemctl stop zabbix-server zabbix-agent apache2
 sudo systemctl stop mariadb
-```
-
-### 9. Zabbix Agent
-
-```
-sudo systemctl stop zabbix-agent
 ```
