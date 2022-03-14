@@ -1,64 +1,51 @@
+## Spark
 
-## Case 1 : Error for the Submit of Spark Application 
-**The example of error :**  
-> **ERROR** MicroBatchExecution: Query [id = 4bc1c418-0e17-47a3-9b6a-4927a2e1b55c, runId = 96457dcd-ba81-4598-aa1c-195f29b4a6f8] terminated with error
-> java.lang.IllegalStateException: Partition snoqttv5-0's offset was changed from 59311 to 182, some data may have been missed. 
- > Some data may have been lost because they are not available in Kafka any more; either the
- > data was aged out by Kafka or the topic may have been deleted before all the data in the
- > topic was processed. If you don't want your streaming query to fail on such cases, set the
- > source option "failOnDataLoss" to "false".
+### Spark-submit Error: "The offset was changed."
 
-#### You will need to reset the Hadoop-HDFS files. Please check that `start-dfs.sh` is already working. <br> Then, execute the following commands to deal with the error:
-----
-### 1. Stop Kafka
-```
-cd ~/MataElang-Confluent  
-sudo docker-compose down
-```
+> MicroBatchExecution: Query [id = 4bc1...b55c, runId = 9645...a6f8] terminated with error java.lang.IllegalStateException: Partition snoqttv5-0's offset was changed from 59311 to 182, some data may have been missed. 
 
-### 2. Reset HDFS files of Hadoop
-Use a file `reset-mataelang-hdfs.sh` 
-```
-clone https://github.com/Mata-Elang-Stable/MataElang-Hadoop.git
-sh ~/MataElang-Hadoop/reset-mataelang-hdfs.sh
+**- Cause**
+
+Some data in Kafka was lost while the Spark application was stopped.
+
+**- Solution**
+
+You need to reset the offset of the Spark application stored in Hadoop.
+
+Run the following scripts.
+
+This command tool is stored in GitHub.
+
 ```  
->***NOTE :** Check that **the current user** is the same user for Hadoop-HDFS directories.*  
-
-> **The main contents of the reset-mataelang-hdfs.sh :**  
-> #Delete directories
-> hdfs dfs -rm -r hdfs://localhost:9000/user/**[current user]**/job  
-> hdfs dfs -rm -r hdfs://localhost:9000/user/**[current user]**/kaspa  
-> hdfs dfs -rm -r hdfs://localhost:9000/user/**[current user]**/kafka-checkpoint  
-> hdfs dfs -rm -r hdfs://localhost:9000/user/**[current user]**/kaspa-checkpoint  
-> hdfs dfs -rm -r hdfs://localhost:9000/user/**[current user]**/schema/raw_kaspa  
-> 
->#Reconstruct directries  
-> hdfs dfs -mkdir -p hdfs://localhost:9000/user/**[current user]**/job  
-> hdfs dfs -mkdir -p hdfs://localhost:9000/user/**[current user]**/kaspa  
-> hdfs dfs -mkdir -p hdfs://localhost:9000/user/**[current user]**/kafka-checkpoint  
-> hdfs dfs -mkdir -p hdfs://localhost:9000/user/**[current user]**/kaspa-checkpoint  
-> hdfs dfs -mkdir -p hdfs://localhost:9000/user/**[current user]**/schema/raw_kaspa
-
-
-### 3. Start Kafka
-```
-cd ~/MataElang-Confluent
-sudo docker-compose up -d
-
-sudo docker-compose start connect-add
+# Delete directories
+hdfs dfs -rm -r hdfs://localhost:9000/user/[USERNAME]/job  
+hdfs dfs -rm -r hdfs://localhost:9000/user/[USERNAME]/kaspa  
+hdfs dfs -rm -r hdfs://localhost:9000/user/[USERNAME]/kafka-checkpoint  
+hdfs dfs -rm -r hdfs://localhost:9000/user/[USERNAME]/kaspa-checkpoint  
+hdfs dfs -rm -r hdfs://localhost:9000/user/[USERNAME]/schema/raw_kaspa  
+ 
+# Reconstruct directories
+hdfs dfs -mkdir -p hdfs://localhost:9000/user/[USERNAME]/job  
+hdfs dfs -mkdir -p hdfs://localhost:9000/user/[USERNAME]/kaspa  
+hdfs dfs -mkdir -p hdfs://localhost:9000/user/[USERNAME]/kafka-checkpoint  
+hdfs dfs -mkdir -p hdfs://localhost:9000/user/[USERNAME]/kaspa-checkpoint  
+hdfs dfs -mkdir -p hdfs://localhost:9000/user/[USERNAME]/schema/raw_kaspa
 ```
 
-### 4. Submit the Spark Application
+After resetting Hadoop, submit the spark application again.
 
-```
-cd ~/KaspaCoreSystem
-nohup spark-submit --master spark://SPARK_MASTER_HOST:SPARK_MASTER_PORT --class me.mamotis.kaspacore.jobs.DataStream --total-executor-cores 4 --conf spark.submit.deployMode=client --conf spark.executor.cores=1 --conf spark.executor.memory=2g file:///usr/local/spark/jars/KaspaCore-assembly-0.1.jar &
-```
+### Spark-submit Error: "AccessControlException"
 
-> ***NOTE** : Notice that the CPU core to be used is set to `--total-executor-cores 4`. For example, if you have 4 cores, set `--total-executor-cores 2` to pass 2 CPU cores to the other.* 
+> FileFormatWriter: Aborting job 02fc...d126.
+org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 4 times, most recent failure: Lost task 0.3 in stage 0.0 (TID 9, xxx.xxx.xxx.xxx, executor 2): org.apache.hadoop.security.AccessControlException: Permission denied: user=root, access=WRITE, inode="/user/ubuntu/kaspa":ubuntu:supergroup:drwxr-xr-x
 
-[>> Top of *Dealing with Errors*](#dealing-with-errors)
-<br>
+**- Cause**
+
+The execution user of the command is wrong.
+
+**- Solution**
+
+According to the above error message, the execution user must be "ubuntu", not "root". You need to run the command as user "ubuntu".
 
 
 ---
@@ -97,18 +84,6 @@ pip install cassandra-driver
 export CQLSH_NO_BUNDLED=true
 ```
 
-### Spark-submit Error: "AccessControlException"
-
-> FileFormatWriter: Aborting job 02fc1ecd-9b98-4e1f-bf76-74986997d126.
-org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 4 times, most recent failure: Lost task 0.3 in stage 0.0 (TID 9, 153.127.38.167, executor 2): org.apache.hadoop.security.AccessControlException: Permission denied: user=root, access=WRITE, inode="/user/ubuntu/kaspa":ubuntu:supergroup:drwxr-xr-x
-
-**- Cause**
-
-The execution user of the command is wrong.
-
-**- Solution**
-
-According to the above error message, the execution user must be "ubuntu", not "root". You need to run the command as user "ubuntu".
 
 ---
 ## Kaspa Dashboard
