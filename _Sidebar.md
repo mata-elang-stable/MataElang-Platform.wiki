@@ -9,16 +9,13 @@
 
 1. [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) 
 
-### Defense Center
-
-2. [Mosquitto](https://github.com/mata-elang-stable/mataelang-platform/wiki/mosquitto)
-
 ### Sensor
 
-3. [Snort](https://github.com/mata-elang-stable/mataelang-platform/wiki/snort)
+2. [Snort](https://github.com/mata-elang-stable/mataelang-platform/wiki/snort)
 
 ### Defense Center
 
+3. [Mosquitto](https://github.com/mata-elang-stable/mataelang-platform/wiki/mosquitto)
 4. [Cassandra](https://github.com/mata-elang-stable/mataelang-platform/wiki/cassandra)
 5. [Hadoop](https://github.com/mata-elang-stable/mataelang-platform/wiki/hadoop)
 6. [Kafka](https://github.com/mata-elang-stable/mataelang-platform/wiki/kafka)
