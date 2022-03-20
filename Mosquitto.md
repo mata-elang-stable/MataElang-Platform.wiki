@@ -48,4 +48,4 @@ mosquitto_sub -h localhost -t snoqttv5 -v
 
 ## 
 
-[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/snort)
+[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/cassandra)
