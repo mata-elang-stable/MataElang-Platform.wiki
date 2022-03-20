@@ -101,4 +101,4 @@ systemctl status mataelang-snort
 
 ##
 
-[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/cassandra)
+[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/mosquitto)
