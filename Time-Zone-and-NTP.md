@@ -1,14 +1,14 @@
 [Back to HOME](https://github.com/mata-elang-stable/mataelang-platform/wiki)
 
 - [Time Synchronization](#time-synchronization)
-- [Build NTP Server](#build-ntp-server)
 - [Setup NTP Client](#setup-ntp-client)
+- [Build NTP Server](#build-ntp-server)
 
 ## Time Synchronization
 
 **Time is of great importance.**
 
-If your servers are put on closed network, where the Internet is not available, you need to [build a NTP server](#build-ntp-server) on your network.
+If your servers are put on closed network, **where the Internet is not available**, you need to [build a NTP server](#build-ntp-server) on your network.
 
 If not, servers can refer to NTP servers on Internet. In this case, You can skip ["Build NTP Server"](#build-ntp-server) and go to next ["Setup NTP Client"](#setup-ntp-client).
 
@@ -16,7 +16,65 @@ As for the time zone, this document assumes that you use **"Asia/Jakarta"** time
 
 ![ntp](https://user-images.githubusercontent.com/11935643/147258055-05c3d74a-4b7c-42b5-8c4b-4f1ef087795f.png)
 
-## Build NTP Server
+
+## Setup NTP Client
+
+**1. Configure your time zone.**
+
+- Change according to your time zone.
+- If you want to see the list of time zone, use `timedatectl list-timezones` command.
+```
+sudo timedatectl set-timezone Asia/Jakarta
+```
+
+**2. RTC (Real Time Clock) is set to UTC.**
+
+```
+sudo timedatectl set-local-rtc false
+```
+
+**3. Enable NTP client for time synchronization.**
+
+```
+sudo timedatectl set-ntp true
+```
+
+**4. Edit "timesyncd.conf" to specify your NTP servers.**
+
+```
+sudo nano /etc/systemd/timesyncd.conf
+```
+- Configuration: set **your NTP server** according to your environment.
+```
+#NTP=
+NTP=0.id.pool.ntp.org
+```
+
+**5. Restart the time synchronization service and confirm the service is active.**
+
+```
+sudo systemctl restart systemd-timesyncd
+```
+```
+systemctl status systemd-timesyncd
+```
+
+**6. Check the time and date configuration at the end.**
+
+```
+timedatectl
+```
+- Result
+```
+                      Local time: Mon 2021-08-23 20:14:02 WIB
+                  Universal time: Mon 2021-08-23 13:14:02 UTC
+                        RTC time: Mon 2021-08-23 13:14:02
+                       Time zone: Asia/Jakarta (WIB, +0700)
+       System clock synchronized: yes
+systemd-timesyncd.service active: yes
+                 RTC in local TZ: no
+```
+## Build NTP Server (Suggest to build on Defence Center if the Internet is not available)
 
 **1. Configure your time zone.**
 
@@ -100,64 +158,8 @@ ntpq -p
 *LOCAL(0)        .LOCL.          10 l   19   64    1    0.000    0.000   0.000
 ```
 
-## Setup NTP Client
-
-**1. Configure your time zone.**
-
-- Change according to your time zone.
-- If you want to see the list of time zone, use `timedatectl list-timezones` command.
-```
-sudo timedatectl set-timezone Asia/Jakarta
-```
-
-**2. RTC (Real Time Clock) is set to UTC.**
-
-```
-sudo timedatectl set-local-rtc false
-```
-
-**3. Enable NTP client for time synchronization.**
-
-```
-sudo timedatectl set-ntp true
-```
-
-**4. Edit "timesyncd.conf" to specify your NTP servers.**
-
-```
-sudo nano /etc/systemd/timesyncd.conf
-```
-- Configuration: set **your NTP server** according to your environment.
-```
-#NTP=
-NTP=0.id.pool.ntp.org
-```
-
-**5. Restart the time synchronization service and confirm the service is active.**
-
-```
-sudo systemctl restart systemd-timesyncd
-```
-```
-systemctl status systemd-timesyncd
-```
-
-**6. Check the time and date configuration at the end.**
-
-```
-timedatectl
-```
-- Result
-```
-                      Local time: Mon 2021-08-23 20:14:02 WIB
-                  Universal time: Mon 2021-08-23 13:14:02 UTC
-                        RTC time: Mon 2021-08-23 13:14:02
-                       Time zone: Asia/Jakarta (WIB, +0700)
-       System clock synchronized: yes
-systemd-timesyncd.service active: yes
-                 RTC in local TZ: no
-```
 
 ##
+
 
 [Back to HOME](https://github.com/mata-elang-stable/mataelang-platform/wiki)
