@@ -1,16 +1,16 @@
 [Back to HOME](https://github.com/mata-elang-stable/mataelang-platform/wiki)
 
 - [Time Synchronization](#time-synchronization)
-- [Setup NTP Client](#setup-ntp-client)
-- [Build NTP Server](#build-ntp-server)
+- [Setup NTP Clients](#setup-ntp-client)
+- [Build a local NTP Server](#build-a-local-ntp-server) (optional)
 
 ## Time Synchronization
 
 **Time is of great importance.**
 
-If your servers are put on closed network, **where the Internet is not available**, you need to [build a NTP server](#build-ntp-server) on your network.
+> If your servers are put on closed network, where the **Internet is not available**, you need to ["Build a local NTP server"](#build-ntp-server) on your network.
 
-If not, servers can refer to NTP servers on Internet. In this case, You can skip ["Build NTP Server"](#build-ntp-server) and go to next ["Setup NTP Client"](#setup-ntp-client).
+> If not, servers can refer to NTP servers on the Internet. In this case, You don't need ["Build a local NTP server"](#build-ntp-server) but ["Setup NTP clients"](#setup-ntp-client) on all servers.
 
 As for the time zone, this document assumes that you use **"Asia/Jakarta"** time zone. However, if you manage multiple sensors over different time zones, it is better to set the time zone to **"UTC"**.
 
@@ -74,7 +74,8 @@ timedatectl
 systemd-timesyncd.service active: yes
                  RTC in local TZ: no
 ```
-## Build NTP Server (Suggest to build on Defence Center if the Internet is not available)
+## Build a local NTP Server
+>(optional) If the Internet is not available, build the server on **defence center** 
 
 **1. Configure your time zone.**
 
