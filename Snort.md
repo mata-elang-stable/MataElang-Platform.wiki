@@ -74,14 +74,15 @@ chmod +x update-rule.sh
 ```
 sudo ./setup.sh
 ```
+- Press Enter for using default settings.
 
 | Configuration | Sample | Description | 
 | :--- | :--- | :--- | 
 | Protected Subnet | 172.16.1.0/24 | Protected network address.<br>This is same as "$HOME_NET" of Snort. |
-| External Subnet | any | External network address | 
-| MQTT Topic | snoqttv5 |     | 
+| External Subnet | any (default)| External network address. | 
+| MQTT Topic | snoqttv5 (default)| Use Default setting.    | 
 | Mosquitto (MQTT Broker) IP | 172.16.2.30 | IPv4 address of MQTT in Defense Center |
-| Mosquitto (MQTT Broker) Port | 1883 |      | 
+| Mosquitto (MQTT Broker) Port | 1883 (default) | Use Default setting.     | 
 | Device ID | sensor_001 | Sensor ID | 
 | Network Interface | eth1 | NIC connected to the network tap | 
 | Company | PT.ABC | Your company or organization | 
