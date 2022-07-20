@@ -133,7 +133,7 @@ curl http://localhost:8083/connectors
 
 ![Kafka Control Center](https://user-images.githubusercontent.com/11935643/153719143-c3a1c52b-ac32-4af3-bef8-6ee1c84573b0.png)
 
-**9. You can check received messages by selecting "Topics" -> "snoqttv5" -> "Messages" in the dashboard**
+**9. You can check received messages by selecting "Topics" -> "snoqttv5"(MQTT Topic) -> "Messages" in the dashboard**
 
 ![Kafka Topics Messages](https://user-images.githubusercontent.com/11935643/153719204-3c6f617d-8ad1-4529-a2cf-429db2388aff.png)
 
