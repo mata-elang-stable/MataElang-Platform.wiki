@@ -239,6 +239,7 @@ hdfs dfs -ls /user/<USERNAME>/file/maxmind
 - Start service: `start-dfs.sh`
 - Stop service: `stop-dfs.sh`
 - Show version: `hadoop version`
+- Check in service nodes(URL): `http://<HADOOP_SERVER_IP_OR_NAME (e.g. 172.16.2.60)>:9870/dfshealth.html#tab-datanode`
 
 ##
 
