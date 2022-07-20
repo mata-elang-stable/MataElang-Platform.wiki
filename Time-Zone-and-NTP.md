@@ -110,7 +110,7 @@ systemd-timesyncd.service active: yes
 **4. Install NTP server for time synchronization.**
 
 ```
-sudo apt upgrade
+sudo apt update && sudo apt -y upgrade
 sudo apt -y install ntp
 ```
 
