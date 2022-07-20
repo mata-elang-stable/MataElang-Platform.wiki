@@ -72,7 +72,7 @@ exit
 cd ~
 ```
 ```
-wget https://www-eu.apache.org/dist/hadoop/common/hadoop-3.2.2/hadoop-3.2.2.tar.gz
+wget https://archive.apache.org/dist/hadoop/common/hadoop-3.2.2/hadoop-3.2.2.tar.gz
 ```
 ```
 tar -xzf hadoop-3.2.2.tar.gz
