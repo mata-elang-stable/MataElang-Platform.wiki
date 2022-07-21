@@ -52,6 +52,47 @@ The execution user of the command is wrong.
 
 According to the above error message, the execution user must be "ubuntu", not "root". You need to run the command as user "ubuntu".
 
+### HTTP ERROR 500: "NoSuchElementException"
+
+>  WARN HttpChannel: /jobs/<br>
+java.util.NoSuchElementException: Failed to get the application information. If you are starting up Spark, please wait a while until it's ready.
+
+
+> ERROR StandaloneSchedulerBackend: Application has been killed. Reason: All masters are unresponsive! Giving up.<br>
+ERROR SparkContext: Error initializing SparkContext.<br>
+java.lang.NullPointerException
+
+**- Cause**
+
+The value of spark master address you set is incorrect.
+
+**- Solution**
+
+Make sure that the same address is set when you execute following commands and edit files.
+
+8.Configure environment variables of Spark.
+
+/usr/local/spark/conf/spark-env.sh
+```
+SPARK_MASTER_HOST=localhost
+```
+
+11.Start Spark service.
+```
+start-slave.sh spark://localhost:7077
+```
+
+15.Edit "application.conf".
+
+/KaspaCoreSystem/src/main/resources/application.conf
+```
+SPARK_MASTER = "spark://localhost:7077
+```
+
+17.Submit Spark application to Spark.
+```
+spark-submit --master spark://localhost:7077 --class me.mamotis.kaspacore.jobs.DataStream --total-executor-cores 4 --conf spark.submit.deployMode=cluster --conf spark.executor.cores=1 --conf spark.executor.memory=2g file:///usr/local/spark/jars/KaspaCore-assembly-0.1.jar
+```
 
 ---
 ## Cassandra
