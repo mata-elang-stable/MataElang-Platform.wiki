@@ -263,11 +263,11 @@ Input the parameters:
 And then save your configuration. Wait until Zabbix Server identifies your monitored host.
 If your configuration is correct, the availability sign will turn green.
 
-**C-2. Add notifications according your environment.**
+**C-2. Add notifications according to your environment.**
 
 Please refer [Zabbix Notifications & Automatic actions](https://www.zabbix.com/notification).
 
-- Confiture [Media Type] what you want to use.
+- Configure [Media Type] what you want to use.
 - Attach [Media] to [User].
 - Enable [Actions] what you want to notify.
 - Add [Conditions] to [Action] like "Host group equals Linux servers".
