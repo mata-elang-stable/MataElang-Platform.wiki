@@ -37,7 +37,7 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 ## Others
 
 - [Operation Procedures](https://github.com/mata-elang-stable/mataelang-platform/wiki/operation-procedures)
-- [Errors and Solutions](https://github.com/mata-elang-stable/mataelang-platform/wiki/errors-and-solutions)
+- [Troubleshooting](https://github.com/mata-elang-stable/mataelang-platform/wiki/troubleshooting)
 
 ## IP Addresses assignments in this wiki
 
