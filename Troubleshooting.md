@@ -52,15 +52,12 @@ The execution user of the command is wrong.
 
 According to the above error message, the execution user must be "ubuntu", not "root". You need to run the command as user "ubuntu".
 
-### HTTP ERROR 500: "NoSuchElementException"
+### Spark-submit Error: "All masters are unresponsive!"
 
->  WARN HttpChannel: /jobs/<br>
-java.util.NoSuchElementException: Failed to get the application information. If you are starting up Spark, please wait a while until it's ready.
+> WARN HttpChannel: /jobs/
+> java.util.NoSuchElementException: Failed to get the application information. If you are starting up Spark, please wait a while until it's ready.
 
-
-> ERROR StandaloneSchedulerBackend: Application has been killed. Reason: All masters are unresponsive! Giving up.<br>
-ERROR SparkContext: Error initializing SparkContext.<br>
-java.lang.NullPointerException
+> ERROR StandaloneSchedulerBackend: Application has been killed. Reason: All masters are unresponsive! Giving up.
 
 **- Cause**
 
