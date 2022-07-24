@@ -30,4 +30,4 @@
 ## Others
 
 - [Operation Procedures](https://github.com/mata-elang-stable/mataelang-platform/wiki/operation-procedures)
-- [Errors and Solutions](https://github.com/mata-elang-stable/mataelang-platform/wiki/errors-and-solutions)
+- [Troubleshooting](https://github.com/mata-elang-stable/mataelang-platform/wiki/troubleshooting)
