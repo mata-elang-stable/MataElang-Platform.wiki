@@ -65,7 +65,7 @@ The value of spark master address you set is incorrect.
 
 **- Solution**
 
-Make sure that the same address is set when you execute following commands and edit files.
+Make sure that the same host address is set when you execute following commands and edit files.
 
 8.Configure environment variables of Spark.
 
