@@ -42,7 +42,14 @@ iface eth2 inet static
   address <IP_address/netmask_of_eht2 (e.g. 172.16.2.24/24)>
 ```
 
-**3. Restart networking service and confirm the service is active.**
+**3. Set eth2 offline**
+
+```
+sudo ip link set eth2 down
+```
+
+
+**4. Restart networking service and confirm the service is active.**
 
 ```
 sudo systemctl restart networking
@@ -53,7 +60,7 @@ systemctl status networking
 
 ## Install Snort
 
-**4. Make clone of [Mata-Elang-Stable/sensor-installer](https://github.com/mata-elang-stable/sensor-installer) from GitHub.**
+**5. Make clone of [Mata-Elang-Stable/sensor-installer](https://github.com/mata-elang-stable/sensor-installer) from GitHub.**
 
 ```
 cd ~
@@ -62,7 +69,7 @@ cd ~
 git clone https://github.com/Mata-Elang-Stable/sensor-installer
 ```
 
-**5. Install and setup Snort.**
+**6. Install and setup Snort.**
 
 ```
 cd sensor-installer
@@ -91,7 +98,7 @@ sudo ./setup.sh
 
 ## Start Snort
 
-**6. Start mataelang-snort and confirm the service is active.**
+**7. Start mataelang-snort and confirm the service is active.**
 
 ```
 sudo systemctl start mataelang-snort
