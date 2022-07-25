@@ -42,7 +42,7 @@ iface eth2 inet static
   address <IP_address/netmask_of_eht2 (e.g. 172.16.2.24/24)>
 ```
 
-**3. Set eth2 offline**
+**3. Set eth2 offline so that eth2 can reload the configuration in the next step**
 
 ```
 sudo ip link set eth2 down
