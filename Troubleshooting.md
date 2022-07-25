@@ -67,26 +67,22 @@ The value of spark master address you set is incorrect.
 
 Make sure that the same host address is set when you execute following commands and edit files.
 
-8.Configure environment variables of Spark.
-
 /usr/local/spark/conf/spark-env.sh
 ```
 SPARK_MASTER_HOST=localhost
 ```
 
-11.Start Spark service.
+start-slave command
 ```
 start-slave.sh spark://localhost:7077
 ```
 
-15.Edit "application.conf".
-
-/KaspaCoreSystem/src/main/resources/application.conf
+~/KaspaCoreSystem/src/main/resources/application.conf
 ```
 SPARK_MASTER = "spark://localhost:7077
 ```
 
-17.Submit Spark application to Spark.
+spark-submit command
 ```
 spark-submit --master spark://localhost:7077 --class me.mamotis.kaspacore.jobs.DataStream --total-executor-cores 4 --conf spark.submit.deployMode=cluster --conf spark.executor.cores=1 --conf spark.executor.memory=2g file:///usr/local/spark/jars/KaspaCore-assembly-0.1.jar
 ```
