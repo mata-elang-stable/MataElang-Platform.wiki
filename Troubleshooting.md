@@ -54,7 +54,7 @@ According to the above error message, the execution user must be "ubuntu", not "
 
 ### Spark-submit Error: "All masters are unresponsive!"
 
-> WARN HttpChannel: /jobs/
+> WARN HttpChannel: /jobs/<br>
 > java.util.NoSuchElementException: Failed to get the application information. If you are starting up Spark, please wait a while until it's ready.
 
 > ERROR StandaloneSchedulerBackend: Application has been killed. Reason: All masters are unresponsive! Giving up.
