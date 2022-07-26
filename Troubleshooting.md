@@ -59,6 +59,8 @@ According to the above error message, the execution user must be "ubuntu", not "
 
 > ERROR StandaloneSchedulerBackend: Application has been killed. Reason: All masters are unresponsive! Giving up.
 
+> ERROR SparkContext: Error initializing SparkContext.
+
 **- Cause**
 
 The value of spark master address you set is incorrect.
