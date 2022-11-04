@@ -132,6 +132,10 @@ sudo apt -y install zabbix-agent zabbix-server-mysql php-mysql zabbix-frontend-p
 ```
 sudo zcat /usr/share/doc/zabbix-sql-scripts/mysql/server.sql.gz | mysql -u zabbix -p'<YOUR_PASSWORD>' zabbix
 ```
+or
+```
+sudo zcat /usr/share/zabbix-sql-scripts/mysql/server.sql.gz | mysql -u zabbix -p'<YOUR_PASSWORD>' zabbix
+```
 
 **A-9. Configure "zabbix_server.conf" to set "DB Password".**
 
