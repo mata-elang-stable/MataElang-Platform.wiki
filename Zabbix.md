@@ -88,7 +88,7 @@ systemctl status mariadb
 **A-5. Create a database and an account for Zabbix.**
 
 ```
-mysql -u root -p
+sudo mysql -u root -p
 ```
 - Commands
 ```
