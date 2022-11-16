@@ -98,9 +98,26 @@ ansible all -u ubuntu -m ping
 ```
 
 ```
-ansible-playbook -i inventory.ini playbook.yml
+ansible-playbook -i inventory.yml playbook.yml
 ```
 
----
-
-18.183.209.80
+```
+all:
+  hosts:
+    18.183.209.80:
+  children:
+    ntpservers:
+      hosts:
+        18.183.209.80:
+      vars:
+        ansible_ssh_user: ubuntu
+```
+```
+- hosts: ntpservers
+  become: true
+  tasks:
+  - name: Set timezone to Asia/Tokyo
+    timezone:
+      name: Asia/Tokyo
+      hwclock: UTC
+```
