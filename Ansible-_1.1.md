@@ -9,7 +9,7 @@ sudo apt update
 sudo apt -y install software-properties-common
 ```
 
-The following questions appeared while installation.
+The following questions regarding geolocation and time zone will appear during installation.
 
 ```
 Please select the geographic area in which you live. Subsequent configuration questions will narrow this down by presenting a list of cities, representing the time zones in which they are located.
