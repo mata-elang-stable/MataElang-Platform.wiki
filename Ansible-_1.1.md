@@ -7,14 +7,14 @@
 
 - [x] ssh is established.
 
-IP address 192.0.2.1 is an example in this case.
+IP address 192.0.2.10 is an example in this case.
 
 ```
-ssh -l ubuntu 192.0.2.1
+ssh -l ubuntu 192.0.2.10
 ```
 
 ```
-The authenticity of host '192.0.2.1 (192.0.2.1)' can't be established.
+The authenticity of host '192.0.2.10 (192.0.2.10)' can't be established.
 ECDSA key fingerprint is SHA256:MZfk....vUtw.
 Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 ```
@@ -71,7 +71,7 @@ sudo nano /etc/ansible/hosts
 Add the following line
 ```
 [sensor]
-192.0.2.1
+192.0.2.10
 ```
 
 ```
@@ -80,7 +80,7 @@ ansible all --list-hosts
 
 ```
   hosts (1):
-    192.0.2.1
+    192.0.2.10
 ```
 
 ```
@@ -88,7 +88,7 @@ ansible all -u ubuntu -m ping
 ```
 
 ```
-192.0.2.1 | SUCCESS => {
+192.0.2.10 | SUCCESS => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/bin/python3"
     },
