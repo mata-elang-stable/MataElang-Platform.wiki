@@ -25,5 +25,5 @@ Time zone: 35 (Jakarta)
 
 ```
 sudo apt-add-repository --yes --update ppa:ansible/ansible
-sudo apt install ansible
+sudo apt -y install ansible
 ```
