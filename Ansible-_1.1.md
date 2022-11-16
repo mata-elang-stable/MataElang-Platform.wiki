@@ -97,6 +97,10 @@ ansible all -u ubuntu -m ping
 }
 ```
 
+```
+ansible-playbook -i inventory.ini playbook.yml
+```
+
 ---
 
 18.183.209.80
