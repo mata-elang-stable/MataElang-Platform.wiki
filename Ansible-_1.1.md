@@ -9,16 +9,19 @@ sudo apt update
 sudo apt -y install software-properties-common
 ```
 
+The following questions appeared while installation.
+
+```
 Please select the geographic area in which you live. Subsequent configuration questions will narrow this down by presenting a list of cities, representing the time zones in which they are located.
 
   1. Africa  2. America  3. Antarctica  4. Australia  5. Arctic  6. Asia  ...  13. Etc
-Geographic area:　`6` (Asia)
+Geographic area:　6 (Asia)
 
 Please select the city or region corresponding to your time zone.
 
   1. Aden ... 84. Ust-Nera
-Time zone: `35` (Jakarta)
-
+Time zone: 35 (Jakarta)
+```
 
 ```
 sudo apt-add-repository --yes --update ppa:ansible/ansible
