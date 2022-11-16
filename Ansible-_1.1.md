@@ -3,7 +3,20 @@ Please refer the following url.
 https://docs.ansible.com/ansible/2.9/installation_guide/intro_installation.html
 
 ### Prerequisite
+
 - [x] ssh is established.
+
+IP address 192.0.2.1 is an example in this case.
+
+```
+ssh -l ubuntu 192.0.2.1
+```
+
+```
+The authenticity of host '192.0.2.1 (192.0.2.1)' can't be established.
+ECDSA key fingerprint is SHA256:MZfk....vUtw.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+```
 
 
 ### Install Ansible on Ubuntu
@@ -63,11 +76,5 @@ Add the following line
 
 ```
 ansible all --list-hosts
-```
-
-```
-The authenticity of host '192.0.2.1 (192.0.2.1)' can't be established.
-ECDSA key fingerprint is SHA256:MZfk....vUtw.
-Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 ```
 
