@@ -43,3 +43,15 @@ ansible [core 2.12.10]
   jinja version = 2.10.1
   libyaml = True
 ```
+
+Edit `/etc/ansible/hosts`.
+
+```
+sudo nano /etc/ansible/hosts
+```
+
+Add the following line
+```
+[sensor]
+18.183.209.80
+```
