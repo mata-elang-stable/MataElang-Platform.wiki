@@ -78,3 +78,16 @@ Add the following line
 ansible all --list-hosts
 ```
 
+```
+ansible all -u ubuntu -m ping
+```
+
+```
+192.0.2.1 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+```
