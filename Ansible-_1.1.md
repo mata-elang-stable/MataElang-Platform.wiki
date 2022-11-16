@@ -71,11 +71,15 @@ Add the following line
 ```
 [sensor]
 192.0.2.1
-18.183.209.80
 ```
 
 ```
 ansible all --list-hosts
+```
+
+```
+  hosts (1):
+    192.0.2.1
 ```
 
 ```
@@ -91,3 +95,7 @@ ansible all -u ubuntu -m ping
     "ping": "pong"
 }
 ```
+
+---
+
+18.183.209.80
