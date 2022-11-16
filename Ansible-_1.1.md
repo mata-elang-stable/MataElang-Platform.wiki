@@ -19,7 +19,7 @@ Geographic area:　6 (Asia)
 
 Please select the city or region corresponding to your time zone.
 
-  1. Aden ... 84. Ust-Nera
+  1. Aden  2. Almaty  3.Aman  ...  84. Ust-Nera
 Time zone: 35 (Jakarta)
 ```
 
