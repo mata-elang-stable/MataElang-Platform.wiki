@@ -27,3 +27,19 @@ Time zone: 35 (Jakarta)
 sudo apt-add-repository --yes --update ppa:ansible/ansible
 sudo apt -y install ansible
 ```
+
+```
+ansible --version
+```
+
+```
+ansible [core 2.12.10]
+  config file = /etc/ansible/ansible.cfg
+  configured module search path = ['/root/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /usr/lib/python3/dist-packages/ansible
+  ansible collection location = /root/.ansible/collections:/usr/share/ansible/collections
+  executable location = /usr/bin/ansible
+  python version = 3.8.10 (default, Jun 22 2022, 20:18:18) [GCC 9.4.0]
+  jinja version = 2.10.1
+  libyaml = True
+```
