@@ -55,3 +55,14 @@ Add the following line
 [sensor]
 18.183.209.80
 ```
+
+```
+ansible all --list-hosts
+```
+
+```
+The authenticity of host '18.183.209.80 (18.183.209.80)' can't be established.
+ECDSA key fingerprint is SHA256:MZfkm548C9fP8uT2pio5H3mBZF14um8ctXLSqnCvUtw.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+```
+
