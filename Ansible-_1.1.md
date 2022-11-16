@@ -2,6 +2,10 @@ Please refer the following url.
 
 https://docs.ansible.com/ansible/2.9/installation_guide/intro_installation.html
 
+### Prerequisite
+- [x] ssh is established.
+
+
 ### Install Ansible on Ubuntu
 
 ```
