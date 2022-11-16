@@ -2,6 +2,9 @@
 
 ### Prerequisite
 
+- Control node: the host on which you use Ansible to execute tasks on the managed nodes
+- Managed node: a host that is configured by the control node
+
 - [x] ssh is established.
 
 IP address 192.0.2.1 is an example in this case.
