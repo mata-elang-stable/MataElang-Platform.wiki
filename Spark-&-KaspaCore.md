@@ -30,33 +30,11 @@ Clone [Mata-Elang-Stable/spark-asset](https://github.com/mata-elang-stable/spark
 git clone https://github.com/mata-elang-stable/spark-asset.git ~/spark
 ```
 
-## Start Mosquitto
-
-```
-sudo docker-compose -f ~/spark/docker-compose.yml up -d
-```
-
-Confirm the container is running.
-
-```
-sudo docker-compose -f ~/spark/docker-compose.yml ps -a
-```
-
-<details open><summary>Result</summary>
-
-```
-NAME                   COMMAND                  SERVICE             STATUS              PORTS
-spark-spark-master-1   "/opt/entrypoint.sh …"   spark-master        running             0.0.0.0:7077->7077/tcp, :::7077->7077/tcp, 0.0.0.0:8180->8080/tcp, :::8180->8080/tcp
-spark-spark-worker-1   "/opt/entrypoint.sh …"   spark-worker        running
-spark-spark-worker-2   "/opt/entrypoint.sh …"   spark-worker        running
-spark-spark-worker-3   "/opt/entrypoint.sh …"   spark-worker        running
-```
-</details>
 
 
-## Useful Commands
 
 
+https://github.com/mata-elang-stable/spark-asset.git
 
 
 ## Install Java
