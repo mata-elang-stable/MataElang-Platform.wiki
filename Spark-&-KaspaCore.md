@@ -13,29 +13,10 @@
 
 ![Spark](https://user-images.githubusercontent.com/11935643/156883066-236d9811-ba5e-4862-a8c8-3d8b480767a1.png)
 
+## Prerequisite
 
-- [x] Ubuntu 20.04 LTS installed and updated with `sudo apt update && sudo apt -y upgrade` command.
-- [x] [Time Zone and NTP](/mata-elang-stable/mataelang-platform/wiki/1.-time-zone-and-ntp-_1.1) already set.
-- [x] Docker 20.10 or later installed with `sudo apt -y install docker.io` command.
-- [x] Docker Compose 2.13 or later installed with `sudo curl -L "https://github.com/docker/compose/releases/download/v2.13.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/bin/docker-compose && sudo chmod +x /usr/bin/docker-compose` command.
-
-
-## Setup Spark
-
-### 1. Download spark-asset.
-
-Clone [Mata-Elang-Stable/spark-asset](https://github.com/mata-elang-stable/spark-asset.git) from GitHub to your server.
-
-```
-git clone https://github.com/mata-elang-stable/spark-asset.git ~/spark
-```
-
-
-
-
-
-https://github.com/mata-elang-stable/spark-asset.git
-
+- [x] Ubuntu 18.04.6 LTS installed and updated by `sudo apt update && sudo apt -y upgrade` command.
+- [x] [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) already set.
 
 ## Install Java
 
