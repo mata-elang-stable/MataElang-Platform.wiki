@@ -11,7 +11,8 @@
 - [Start KaspaCore](#start-kaspacore)
 - [Useful Commands](#useful-commands)
 
-![Spark](https://user-images.githubusercontent.com/11935643/156883066-236d9811-ba5e-4862-a8c8-3d8b480767a1.png)
+![spark](https://user-images.githubusercontent.com/11935643/212241064-5db6a59e-9994-4f8d-9c92-f91bb20eb9bf.png)
+
 
 ## Prerequisite
 
