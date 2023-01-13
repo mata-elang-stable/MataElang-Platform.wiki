@@ -1,4 +1,4 @@
-[Back to HOME](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki)
+[Back to HOME](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/0.-HOME-_1.1)
 
 - [Time Zone and NTP](#time-zone-and-ntp)
 - [Snort](#snort)
