@@ -315,54 +315,17 @@ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
 <details><summary>Configuration</summary>
 
 ```
-version: '3'
-
-volumes:
-  zookeeper_data:
-  zookeeper_log:
-  kafka_data:
-
-services:
   mqtt-source:
     image: mataelang/kafka-mqtt-source:1.1
     container_name: mqtt-source
     environment:
-      MQTT_HOST: 172.17.0.1
+      MQTT_HOST: <MQTT_HOST_IP_OR_NAME (e.g. 172.16.2.30)>
       MQTT_PORT: 1883
-      MQTT_USERNAME:
-      MQTT_PASSWORD:
+      MQTT_USERNAME: <MQTT_USERNAME>
+      MQTT_PASSWORD: <MQTT_PASSWORD>
       MQTT_TOPIC: mataelang/sensor/v3/+
       KAFKA_BOOSTRAP_SERVERS: kafka:9092
       KAFKA_PRODUCE_TOPIC: sensor_events
-    deploy:
-      resources:
-        limits:
-          cpus: '0.5'
-          memory: 64M
-        reservations:
-          cpus: '0.25'
-          memory: 32M
-
-  zookeeper:
-    image: confluentinc/cp-zookeeper:7.3.0
-    environment:
-      ZOOKEEPER_CLIENT_PORT: 2181
-      ZOOKEEPER_TICK_TIME: 2000
-    volumes:
-      - zookeeper_data:/var/lib/zookeeper/data
-      - zookeeper_log:/var/lib/zookeeper/log
-    deploy:
-      mode: replicated
-      replicas: 1
-      restart_policy:
-        condition: on-failure
-      resources:
-        limits:
-          cpus: '0.5'
-          memory: 512M
-        reservations:
-          cpus: '0.25'
-          memory: 256M
 
   kafka:
     image: confluentinc/cp-kafka:7.3.0
@@ -377,44 +340,10 @@ services:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://172.17.0.1:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://<Kafka IP address (e.g. 172.16.2.40)>:9093
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
-    volumes:
-      - kafka_data:/var/lib/kafka/data
-    deploy:
-      mode: replicated
-      replicas: 1
-      resources:
-        limits:
-          cpus: '0.5'
-          memory: 2G
-        reservations:
-          cpus: '0.25'
-          memory: 1G
-
-  control-center:
-    image: provectuslabs/kafka-ui
-    container_name: control-center
-    depends_on:
-      - zookeeper
-      - kafka
-      - mqtt-source
-    ports:
-      - "9021:8080"
-    environment:
-      KAFKA_CLUSTERS_0_NAME: MataElangKafkaCluster
-      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
-      KAFKA_CLUSTERS_0_ZOOKEEPER: zookeeper:2181
-    deploy:
-      resources:
-        limits:
-          cpus: '0.50'
-          memory: 768M
-        reservations:
-          cpus: '0.25'
-          memory: 384M
 ```
 
 *Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
