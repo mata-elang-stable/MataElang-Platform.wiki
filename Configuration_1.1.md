@@ -731,7 +731,7 @@ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
 
 ### ~/kafka/docker-compose.yaml
 
-<details open><summary>Configuration</summary>
+<details><summary>Configuration</summary>
 
 ```
 version: '3'
@@ -844,36 +844,102 @@ services:
 
 ## Spark
 
-### ~/.bashrc
+### Setup
 
-| Configuration | Value | Description | 
-| :--- | :--- | :--- | 
-| SPARK_HOME | /usr/local/spark | Defines the path where Spark was installed. |
-| PATH | $PATH:$SPARK_HOME/sbin:$SPARK_HOME/bin | Sets the paths to look in when commands are executed. |
+```
+| Item| Value |
+| --- | :---: |
+| Spark IP address                      | 172.16.2.50  |
+| Hadoop IP address (docker0 interface) | 172.17.0.1 |
+| Kafka IP address                      | 172.16.2.40  |
+| Hadoop user                           | ubuntu       |
+```
 
-### /usr/local/spark/conf/spark-env.sh
+### ~/spark/.env
 
-| Configuration | Value | Description | 
-| :--- | :--- | :--- | 
-| SPARK_MASTER_HOST | <u>localhost</u> | The address of Spark master |
-| SPARK_MASTER_PORT | 7077 | Default port number of Spark master |
-| SPARK_PUBLIC_DNS | <u>172.16.2.50</u> | The public address of the Spark master |
-| SPARK_WORKER_OPTS | "-D<u>x=y</u> -D<u>x=y</u> ..." | Configuration properties that apply only to the worker in the form "-Dx=y".<br>See below for a list of possible options. |
+<details><summary>Configuration</summary>
 
-SPARK_WORKER_OPTS supports the following properties:
-
-| Property (x) | Value (y) | Description | 
-| :--- | :--- | :--- |
-| spark.worker.cleanup.enabled | true | Enables periodic cleanup of worker / application directories. |
-| spark.worker.cleanup.appDataTtl | 604800 | The number of seconds to retain application work directories.<br>604800 secs = 7 days (7 * 24 * 3600) |
+```
+HADOOP_USER_NAME=ubuntu
+SPARK_EVENTLOG_DIR=hdfs://172.17.0.1:9000/user/ubuntu/spark/spark-events
+SPARK_APP_JAR_PATH=hdfs://172.17.0.1:9000/user/ubuntu/kaspacore/files/kaspacore.jar
+SPARK_HISTORY_OPTS="-Dspark.history.fs.logDirectory=hdfs://172.17.0.1:9000/user/ubuntu/spark/spark-events"
+```
 
 *Reference : https://spark.apache.org/docs/latest/spark-standalone.html*
 
-### /usr/local/spark/conf/log4j.properties
+</details>
 
-| Configuration | Value | Description | 
-| :--- | :--- | :--- | 
-| log4j.rootCategory | ERROR, console | Sets default logger level of Spark to ERROR and output to console. |
+### ~/spark/conf/app.properties
+
+<details><summary>Configuration</summary>
+
+```
+SPARK_MASTER=spark://spark-master:7077
+SPARK_CHECKPOINT_PATH=hdfs://172.17.0.1:9000/user/ubuntu/kafka-checkpoint
+TIMEZONE=UTC
+
+KAFKA_BOOTSTRAP_SERVERS=172.17.0.1:9093
+KAFKA_INPUT_STARTING_OFFSETS=latest
+
+SENSOR_STREAM_INPUT_TOPIC=sensor_events
+SENSOR_STREAM_OUTPUT_TOPIC=sensor_events_with_geoip
+
+MAXMIND_DB_PATH=hdfs://172.17.0.1:9000/user/ubuntu/kaspacore/files/GeoLite2-City.mmdb
+MAXMIND_DB_FILENAME=GeoLite2-City.mmdb
+```
+
+</details>
+
+### ~/spark/conf/spark-defaults.conf
+
+<details><summary>Configuration</summary>
+
+```
+# Worker
+spark.worker.cleanup.enabled=true
+spark.worker.cleanup.interval=1800
+spark.worker.cleanup.appDataTtl=14400
+
+# History Server
+spark.history.ui.port=18080
+spark.history.retainedApplications=10
+spark.history.fs.update.interval=10s
+spark.history.fs.cleaner.enabled=true
+spark.history.fs.cleaner.interval=1d
+spark.history.fs.cleaner.maxAge=7d
+
+# App Configuration
+spark.master=spark://spark-master:7077
+spark.eventLog.enabled=true
+```
+
+</details>
+
+### ~/spark/conf/log4j.properties
+
+<details><summary>Configuration</summary>
+
+```
+log4j.rootLogger=ERROR, console
+
+# set the log level for these components
+log4j.logger.com.test=DEBUG
+log4j.logger.org=ERROR
+log4j.logger.org.apache.spark=ERROR
+log4j.logger.org.spark-project=ERROR
+log4j.logger.org.apache.hadoop=ERROR
+log4j.logger.io.netty=ERROR
+log4j.logger.org.apache.zookeeper=ERROR
+
+# add a ConsoleAppender to the logger stdout to write to the console
+log4j.appender.console=org.apache.log4j.ConsoleAppender
+log4j.appender.console.layout=org.apache.log4j.PatternLayout
+# use a simple message format
+log4j.appender.console.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n
+```
+
+</details>
 
 ---
 
