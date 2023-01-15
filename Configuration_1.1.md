@@ -677,11 +677,11 @@ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
 </configuration>
 ```
 
-</details>
-
 *Reference: https://hadoop.apache.org/docs/r3.1.4/hadoop-project-dist/hadoop-common/ClusterSetup.html*
 
 *Reference: https://hadoop.apache.org/docs/r3.1.4/hadoop-project-dist/hadoop-common/core-default.xml*
+
+</details>
 
 ### /usr/local/hadoop/etc/hadoop/hdfs-site.xml
 
@@ -710,11 +710,11 @@ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
 </configuration>
 ```
 
-</details>
-
 *Reference: https://hadoop.apache.org/docs/r3.1.4/hadoop-project-dist/hadoop-common/ClusterSetup.html*
 
 *Reference: https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/hdfs-default.xml*
+
+</details>
 
 ---
 
