@@ -2,7 +2,7 @@
 
 - [Time Zone and NTP](#time-zone-and-ntp)
 - [Snort](#snort)
-- [Cassandra](#cassandra)
+- [Mosquitto](#mosquitto)
 - [Hadoop](#hadoop)
 - [Kafka](#kafka)
 - [Spark](#spark)
