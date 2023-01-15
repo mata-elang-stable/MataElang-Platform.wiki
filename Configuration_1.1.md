@@ -1079,7 +1079,6 @@ networks:
 
 ### Setup
 
-```
 | Item | Value |
 | --- | :---: |
 | Zabbix server     | 172.16.2.110 |
@@ -1087,7 +1086,6 @@ networks:
 | Zabbix user       | Admin (default password is zabbix) |
 | MySQL root user   | root (password will be set below) |
 | MySQL zabbix user | zabbix (password will be set below) |
-```
 
 ### ~/zabbix/docker-compose.yaml
 
