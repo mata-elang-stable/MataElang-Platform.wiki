@@ -6,8 +6,7 @@
 - [Hadoop](#hadoop)
 - [Kafka](#kafka)
 - [Spark](#spark)
-- [KaspaCore](#kaspacore)
-- [ELK Dashboard](#elk-dashboard)
+- [OpenSearch](#opensearch)
 - [Zabbix](#zabbix)
 
 ---
@@ -943,117 +942,619 @@ log4j.appender.console.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} %-5p %c{
 
 ---
 
-## KaspaCore
+## OpenSearch
 
-### KaspaCoreSystem/src/main/resources/application.conf 
+### Setup
 
-| Configuration | Value | Description | 
-| :--- | :--- | :--- | 
-| KAFKA_BROKER_URL | "<u>172.16.2.40</u>:9092" | The connection URL for Kafka broker (Consumer) |
-| SCHEMA_REGISTRY_URL | "http://<u>172.16.2.40</u>:8081" | The connection URL for schema registry |
-| KAFKA_INPUT_TOPIC | "snoqttv5" | The name of Kafka topic to consume |
-| KAFKA_STARTING_OFFSET | "latest" | Kafka consumption starts at the latest offset |
-| KAFKA_BROKER_URL_OUTPUT | "<u>172.16.2.40</u>:9092" | The connection URL for Kafka broker (Producer) |
-| KAFKA_EVENT1S_OUTPUT_TOPIC | "event_1s" | The name of Kafka topic to write the 1s interval data |
-| SPARK_MASTER | "spark://<u>localhost</u>:7077" | The connection URL of Spark master |
-| SPARK_APP_NAME | "Kaspa Core System Ultimate" | The name of Spark application |
-| SPARK_APP_ID | "KaspaCoreUltimate" | The ID of Spark application |
-| SPARK_CASSANDRA_CONNECTION_HOST | "<u>172.16.2.70</u>" | The address of Cassandra server |
-| GEOIP_PATH | "hdfs://localhost:9000/user/<u>ubuntu</u><br>/file/maxmind/GeoLite2-City.mmdb" | The connection URL of GeoIP |
-| GEOIP_FILENAME | "GeoLite2-City.mmdb" | The file name of GeoIP |
-| HADOOP_EVENT_FILE_PATH | "hdfs://localhost:9000/user/<u>ubuntu</u><br>/kaspa/" | The folder path of HDFS event |
-| HADOOP_SCHEMA_FILE_PATH | "hdfs://localhost:9000/user/<u>ubuntu</u><br>/schema/raw_kaspa/schema.json"　| The file path of schema.json |
-| CHECKPOINT_LOCATION | "hdfs://localhost:9000/user/<u>ubuntu</u><br>/kaspa-checkpoint/" | The folder path of Kaspa checkpoint |
-| KAFKA_CHECKPOINT_LOCATION | "hdfs://localhost:9000/user/<u>ubuntu</u><br>/kafka-checkpoint/" | The folder path of Kafka checkpoint |
-| CASSANDRA_USERNAME | "<u>user</u>" | The username of Cassandra account |
-| CASSANDRA_PASSWORD | "<u>password</u>" | The password of Cassandra account |
-| CASSANDRA_KEYSPACE | "kaspa" | Cassandra keyspace for Kaspa |
+| Item | Value |
+| --- | :---: |
+| Kafka IP address      | 172.16.2.40 |
+| OpenSearch IP address | 172.16.2.60 |
+| OpenSearch user       | (user and password will be set below) |
 
-### spark-submit
+### /etc/sysctl.conf
 
-| Configuration | Value | Description | 
-| :--- | :--- | :--- | 
-| --master | spark://localhost:7077 | Spark master URL | 
-| --class | me.mamotis.kaspacore.jobs.DataStream | The entry point for the application | 
-| --total-executor-cores | 4 | Total cores for all executors | 
-| --conf | \<key\>=\<value\> | Configurations. See below for a list of possible keys. | 
-
---conf  supports the following keys:
-
-| Key | Value | Description | 
-| :--- | :--- | :--- | 
-| spark.submit.deployMode | cluster | The deploy mode, "client" means to launch the driver program locally, "cluster" means to launch the driver program as cluster | 
-| spark.executor.cores | 1 | The number of cores to use on each executor | 
-| spark.executor.memory | 2g | The amount of memory to use per executor process |
-
-*Reference : https://spark.apache.org/docs/latest/submitting-applications.html*
-
-*Reference : https://spark.apache.org/docs/latest/configuration.html*
-
----
-
-## ELK Dashboard
-
-### ~/Dashboard/docker-compose.yml
+<details><summary>Configuration</summary>
 
 ```
-elasticsearch:
-  ---
-  environment:
-    ES_JAVA_OPTS: -Xmx2g -Xms2g    # Java VM Heap Size
-  ---
+### Append to the end of the file.
+vm.max_map_count=262144
 ```
 
-### ~/Dashboard/logstash/pipeline/logstash.conf
+</details>
+
+### ~/opensearch/pipeline.conf
+
+<details><summary>Configuration</summary>
 
 ```
 input {
   kafka {
-    bootstrap_servers => "<KAFKA_SERVER_IP_OR_NAME>:9092"    # IP or Name of Kafka 
-    topics => "event_1s"
+    bootstrap_servers => "172.17.0.1:9093"
   }
 }
-  ---
+
 output {
-  elasticsearch {
-    hosts => "elasticsearch:9200"
-    user => "elastic"
-    password => "<NEW PASSWORD HERE>"                         # Password of elastic user
+  opensearch {
+    user => "admin"
+    password => "admin"
   }
 }
 ```
 
-### ~/Dashboard/kibana/config/kibana.yml
+</details>
+
+### ~/opensearch/docker-compose.yaml
+
+<details><summary>Configuration</summary>
 
 ```
-server.name: kibana
-server.host: 0.0.0.0
-server.publicBaseUrl: http://<PUBLIC_SERVER_IP_OR_NAME>:5601    # Public IP or Name of Kibana Server
-  ---
-elasticsearch.username: kibana_system
-elasticsearch.password: <NEW PASSWORD HERE>                     # Password of kibana_system user
+version: '3'
+services:
+  opensearch-node1: # This is also the hostname of the container within the Docker network (i.e. https://opensearch-node1/)
+    image: opensearchproject/opensearch:latest # Specifying the latest available image - modify if you want a specific version
+    container_name: opensearch-node1
+    environment:
+      - cluster.name=opensearch-cluster # Name the cluster
+      - node.name=opensearch-node1 # Name the node that will run in this container
+      - discovery.seed_hosts=opensearch-node1,opensearch-node2 # Nodes to look for when discovering the cluster
+      - cluster.initial_cluster_manager_nodes=opensearch-node1,opensearch-node2 # Nodes eligibile to serve as cluster manager
+      - bootstrap.memory_lock=true # Disable JVM heap memory swapping
+      - "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m" # Set min and max JVM heap sizes to at least 50% of system RAM
+    ulimits:
+      memlock:
+        soft: -1 # Set memlock to unlimited (no soft or hard limit)
+        hard: -1
+      nofile:
+        soft: 65536 # Maximum number of open files for the opensearch user - set to at least 65536
+        hard: 65536
+    volumes:
+      - opensearch-data1:/usr/share/opensearch/data # Creates volume called opensearch-data1 and mounts it to the container
+    ports:
+      - 9200:9200 # REST API
+      # - 9600:9600 # Performance Analyzer
+    networks:
+      - opensearch-net # All of the containers will join the same Docker bridge network
+      
+  opensearch-node2:
+    image: opensearchproject/opensearch:latest # This should be the same image used for opensearch-node1 to avoid issues
+    container_name: opensearch-node2
+    environment:
+      - cluster.name=opensearch-cluster
+      - node.name=opensearch-node2
+      - discovery.seed_hosts=opensearch-node1,opensearch-node2
+      - cluster.initial_cluster_manager_nodes=opensearch-node1,opensearch-node2
+      - bootstrap.memory_lock=true
+      - "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - opensearch-data2:/usr/share/opensearch/data
+    networks:
+      - opensearch-net
+
+  opensearch-dashboards:
+    image: opensearchproject/opensearch-dashboards:latest # Make sure the version of opensearch-dashboards matches the version of opensearch installed on other nodes
+    container_name: opensearch-dashboards
+    ports:
+      - 5601:5601 # Map host port 5601 to container port 5601
+    expose:
+      - "5601" # Expose port 5601 for web access to OpenSearch Dashboards
+    environment:
+      OPENSEARCH_HOSTS: '["https://opensearch-node1:9200","https://opensearch-node2:9200"]' # Define the OpenSearch nodes that OpenSearch Dashboards will query
+    networks:
+      - opensearch-net
+  opensearch-logstash:
+    image: opensearchproject/logstash-oss-with-opensearch-output-plugin:8.4.0
+    container_name: opensearch-logstash
+    command: "-f /usr/share/logstash/config/pipeline.conf"
+    ports:
+      - "5044:5044"
+      - "5000:5000/tcp"
+      - "5000:5000/udp"
+      - "9600:9600"
+    environment:
+      LS_JAVA_OPTS: -Xmx256m -Xms256m
+      LOGSTASH_INTERNAL_PASSWORD: ${LOGSTASH_INTERNAL_PASSWORD:-}
+    volumes:
+      - ./pipeline.conf:/usr/share/logstash/config/pipeline.conf 
+    networks:
+      - opensearch-net
+volumes:
+  opensearch-data1:
+  opensearch-data2:
+
+networks:
+  opensearch-net:
 ```
 
-### ~/Dashboard/.env
+</details>
 
-```
-ELASTIC_PASSWORD='changeme'              # Password of elastic user
-
-LOGSTASH_INTERNAL_PASSWORD='changeme'    # Password of logstash user
-
-KIBANA_SYSTEM_PASSWORD='changeme'        # Password of kibana_system user
-```
+---
 
 ## Zabbix
 
-### /etc/zabbix/zabbix_server.conf
+### Setup
 
 ```
-# DBPassword=
-DBPassword=<YOUR_PASSWORD>    # Password of Zabbix DB user
+| Item | Value |
+| --- | :---: |
+| Zabbix server     | 172.16.2.110 |
+| Zabbix agent      | (Installed on all sensors and servers) |
+| Zabbix user       | Admin (default password is zabbix) |
+| MySQL root user   | root (password will be set below) |
+| MySQL zabbix user | zabbix (password will be set below) |
 ```
 
-### /etc/zabbix/apache.conf
+### ~/zabbix/docker-compose.yaml
+
+<details><summary>Configuration</summary>
+
+```
+version: '3.5'
+
+secrets:
+  MYSQL_USER:
+    file: ./env_vars/.MYSQL_USER
+  MYSQL_PASSWORD:
+    file: ./env_vars/.MYSQL_PASSWORD
+  MYSQL_ROOT_USER:
+    file: ./env_vars/.MYSQL_ROOT_USER
+  MYSQL_ROOT_PASSWORD:
+    file: ./env_vars/.MYSQL_ROOT_PASSWORD
+
+volumes:
+  snmptraps:
+
+networks:
+  zbx_net_frontend:
+    driver: bridge
+    driver_opts:
+      com.docker.network.enable_ipv6: "false"
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.16.238.0/24
+  zbx_net_backend:
+    driver: bridge
+    driver_opts:
+      com.docker.network.enable_ipv6: "false"
+    internal: true
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.16.239.0/24
+
+services:
+  zabbix-server:
+    image: zabbix/zabbix-server-mysql:ubuntu-6.2-latest
+    ports:
+      - "10051:10051"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./zbx_env/usr/lib/zabbix/alertscripts:/usr/lib/zabbix/alertscripts:ro
+      - ./zbx_env/usr/lib/zabbix/externalscripts:/usr/lib/zabbix/externalscripts:ro
+      - ./zbx_env/var/lib/zabbix/dbscripts:/var/lib/zabbix/dbscripts:ro
+      - ./zbx_env/var/lib/zabbix/export:/var/lib/zabbix/export:rw
+      - ./zbx_env/var/lib/zabbix/modules:/var/lib/zabbix/modules:ro
+      - ./zbx_env/var/lib/zabbix/enc:/var/lib/zabbix/enc:ro
+      - ./zbx_env/var/lib/zabbix/ssh_keys:/var/lib/zabbix/ssh_keys:ro
+      - ./zbx_env/var/lib/zabbix/mibs:/var/lib/zabbix/mibs:ro
+      - snmptraps:/var/lib/zabbix/snmptraps:rw
+    ulimits:
+      nproc: 65535
+      nofile:
+        soft: 20000
+        hard: 40000
+    deploy:
+      resources:
+        limits:
+          cpus: '0.70'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+    env_file:
+      - ./env_vars/.env_db_mysql
+      - ./env_vars/.env_srv
+    secrets:
+      - MYSQL_USER
+      - MYSQL_PASSWORD
+      - MYSQL_ROOT_USER
+      - MYSQL_ROOT_PASSWORD
+    depends_on:
+      - mysql-server
+    networks:
+      zbx_net_backend:
+        aliases:
+          - zabbix-server
+          - zabbix-server-mysql
+          - zabbix-server-ubuntu-mysql
+          - zabbix-server-mysql-ubuntu
+      zbx_net_frontend:
+    stop_grace_period: 30s
+    sysctls:
+      - net.ipv4.ip_local_port_range=1024 65000
+      - net.ipv4.conf.all.accept_redirects=0
+      - net.ipv4.conf.all.secure_redirects=0
+      - net.ipv4.conf.all.send_redirects=0
+    labels:
+      com.zabbix.description: "Zabbix server with MySQL database support"
+      com.zabbix.company: "Zabbix LLC"
+      com.zabbix.component: "zabbix-server"
+      com.zabbix.dbtype: "mysql"
+      com.zabbix.os: "ubuntu"
+
+  zabbix-proxy-sqlite3:
+    image: zabbix/zabbix-proxy-sqlite3:ubuntu-latest
+    profiles:
+      - all
+    ports:
+      - "10061:10051"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./zbx_env/usr/lib/zabbix/externalscripts:/usr/lib/zabbix/externalscripts:ro
+      - ./zbx_env/var/lib/zabbix/modules:/var/lib/zabbix/modules:ro
+      - ./zbx_env/var/lib/zabbix/enc:/var/lib/zabbix/enc:ro
+      - ./zbx_env/var/lib/zabbix/ssh_keys:/var/lib/zabbix/ssh_keys:ro
+      - ./zbx_env/var/lib/zabbix/mibs:/var/lib/zabbix/mibs:ro
+      - snmptraps:/var/lib/zabbix/snmptraps:rw
+    ulimits:
+      nproc: 65535
+      nofile:
+        soft: 20000
+        hard: 40000
+    deploy:
+      resources:
+        limits:
+          cpus: '0.70'
+          memory: 512M
+        reservations:
+          cpus: '0.3'
+          memory: 256M
+    env_file:
+      - ./env_vars/.env_prx
+      - ./env_vars/.env_prx_sqlite3
+    depends_on:
+      - zabbix-java-gateway
+      - zabbix-snmptraps
+    networks:
+      zbx_net_backend:
+        aliases:
+          - zabbix-proxy-sqlite3
+          - zabbix-proxy-ubuntu-sqlite3
+          - zabbix-proxy-sqlite3-ubuntu
+      zbx_net_frontend:
+    stop_grace_period: 30s
+    labels:
+      com.zabbix.description: "Zabbix proxy with SQLite3 database support"
+      com.zabbix.company: "Zabbix LLC"
+      com.zabbix.component: "zabbix-proxy"
+      com.zabbix.dbtype: "sqlite3"
+      com.zabbix.os: "ubuntu"
+
+  zabbix-proxy-mysql:
+    image: zabbix/zabbix-proxy-mysql:ubuntu-6.2-latest
+    profiles:
+      - all
+    ports:
+      - "10071:10051"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./zbx_env/usr/lib/zabbix/externalscripts:/usr/lib/zabbix/externalscripts:ro
+      - ./zbx_env/var/lib/zabbix/modules:/var/lib/zabbix/modules:ro
+      - ./zbx_env/var/lib/zabbix/enc:/var/lib/zabbix/enc:ro
+      - ./zbx_env/var/lib/zabbix/ssh_keys:/var/lib/zabbix/ssh_keys:ro
+      - ./zbx_env/var/lib/zabbix/mibs:/var/lib/zabbix/mibs:ro
+      - snmptraps:/var/lib/zabbix/snmptraps:rw
+    ulimits:
+      nproc: 65535
+      nofile:
+        soft: 20000
+        hard: 40000
+    deploy:
+      resources:
+        limits:
+          cpus: '0.70'
+          memory: 512M
+        reservations:
+          cpus: '0.3'
+          memory: 256M
+    env_file:
+      - ./env_vars/.env_db_mysql_proxy
+      - ./env_vars/.env_prx
+      - ./env_vars/.env_prx_mysql
+    depends_on:
+      - mysql-server
+    secrets:
+      - MYSQL_USER
+      - MYSQL_PASSWORD
+      - MYSQL_ROOT_USER
+      - MYSQL_ROOT_PASSWORD
+    networks:
+      zbx_net_backend:
+        aliases:
+          - zabbix-proxy-mysql
+          - zabbix-proxy-ubuntu-mysql
+          - zabbix-proxy-mysql-ubuntu
+      zbx_net_frontend:
+    stop_grace_period: 30s
+    labels:
+      com.zabbix.description: "Zabbix proxy with MySQL database support"
+      com.zabbix.company: "Zabbix LLC"
+      com.zabbix.component: "zabbix-proxy"
+      com.zabbix.dbtype: "mysql"
+      com.zabbix.os: "ubuntu"
+
+  zabbix-web-apache-mysql:
+    image: zabbix/zabbix-web-apache-mysql:ubuntu-6.2-latest
+    profiles:
+      - all
+    ports:
+      - "8081:8080"
+      - "8443:8443"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./zbx_env/etc/ssl/apache2:/etc/ssl/apache2:ro
+      - ./zbx_env/usr/share/zabbix/modules/:/usr/share/zabbix/modules/:ro
+    deploy:
+      resources:
+        limits:
+          cpus: '0.70'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+    env_file:
+      - ./env_vars/.env_db_mysql
+      - ./env_vars/.env_web
+    secrets:
+      - MYSQL_USER
+      - MYSQL_PASSWORD
+    depends_on:
+      - mysql-server
+      - zabbix-server
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/" ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    networks:
+      zbx_net_backend:
+        aliases:
+          - zabbix-web-apache-mysql
+          - zabbix-web-apache-ubuntu-mysql
+          - zabbix-web-apache-mysql-ubuntu
+      zbx_net_frontend:
+    stop_grace_period: 10s
+    sysctls:
+      - net.core.somaxconn=65535
+    labels:
+      com.zabbix.description: "Zabbix frontend on Apache web-server with MySQL database support"
+      com.zabbix.company: "Zabbix LLC"
+      com.zabbix.component: "zabbix-frontend"
+      com.zabbix.webserver: "apache2"
+      com.zabbix.dbtype: "mysql"
+      com.zabbix.os: "ubuntu"
+
+  zabbix-web-nginx-mysql:
+    image: zabbix/zabbix-web-nginx-mysql:ubuntu-6.2-latest
+    ports:
+      - "80:8080"
+      - "443:8443"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./zbx_env/etc/ssl/nginx:/etc/ssl/nginx:ro
+      - ./zbx_env/usr/share/zabbix/modules/:/usr/share/zabbix/modules/:ro
+    deploy:
+      resources:
+        limits:
+          cpus: '0.70'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+    env_file:
+      - ./env_vars/.env_db_mysql
+      - ./env_vars/.env_web
+    secrets:
+      - MYSQL_USER
+      - MYSQL_PASSWORD
+    depends_on:
+      - mysql-server
+      - zabbix-server
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    networks:
+      zbx_net_backend:
+        aliases:
+          - zabbix-web-nginx-mysql
+          - zabbix-web-nginx-ubuntu-mysql
+          - zabbix-web-nginx-mysql-ubuntu
+      zbx_net_frontend:
+    stop_grace_period: 10s
+    sysctls:
+      - net.core.somaxconn=65535
+    labels:
+      com.zabbix.description: "Zabbix frontend on Nginx web-server with MySQL database support"
+      com.zabbix.company: "Zabbix LLC"
+      com.zabbix.component: "zabbix-frontend"
+      com.zabbix.webserver: "nginx"
+      com.zabbix.dbtype: "mysql"
+      com.zabbix.os: "ubuntu"
+
+  zabbix-agent:
+    image: zabbix/zabbix-agent:ubuntu-6.2-latest
+    profiles:
+      - full
+      - all
+    ports:
+      - "10050:10050"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./zbx_env/etc/zabbix/zabbix_agentd.d:/etc/zabbix/zabbix_agentd.d:ro
+      - ./zbx_env/var/lib/zabbix/modules:/var/lib/zabbix/modules:ro
+      - ./zbx_env/var/lib/zabbix/enc:/var/lib/zabbix/enc:ro
+      - ./zbx_env/var/lib/zabbix/ssh_keys:/var/lib/zabbix/ssh_keys:ro
+    deploy:
+      resources:
+        limits:
+          cpus: '0.2'
+          memory: 128M
+        reservations:
+          cpus: '0.1'
+          memory: 64M
+      mode: global
+    env_file:
+      - ./env_vars/.env_agent
+    privileged: true
+    pid: "host"
+    networks:
+      zbx_net_backend:
+        aliases:
+          - zabbix-agent
+          - zabbix-agent-passive
+          - zabbix-agent-ubuntu
+    stop_grace_period: 5s
+    labels:
+      com.zabbix.description: "Zabbix agent"
+      com.zabbix.company: "Zabbix LLC"
+      com.zabbix.component: "zabbix-agentd"
+      com.zabbix.os: "ubuntu"
+
+  zabbix-java-gateway:
+    image: zabbix/zabbix-java-gateway:ubuntu-6.2-latest
+    profiles:
+      - full
+      - all
+    ports:
+      - "10052:10052"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    env_file:
+      - ./env_vars/.env_java
+    networks:
+      zbx_net_backend:
+        aliases:
+          - zabbix-java-gateway
+          - zabbix-java-gateway-ubuntu
+    stop_grace_period: 5s
+    labels:
+      com.zabbix.description: "Zabbix Java Gateway"
+      com.zabbix.company: "Zabbix LLC"
+      com.zabbix.component: "java-gateway"
+      com.zabbix.os: "ubuntu"
+
+  zabbix-snmptraps:
+    image: zabbix/zabbix-snmptraps:ubuntu-6.2-latest
+    profiles:
+      - full
+      - all
+    ports:
+      - "162:1162/udp"
+    volumes:
+      - snmptraps:/var/lib/zabbix/snmptraps:rw
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+    networks:
+      zbx_net_frontend:
+        aliases:
+          - zabbix-snmptraps
+      zbx_net_backend:
+    stop_grace_period: 5s
+    labels:
+      com.zabbix.description: "Zabbix snmptraps"
+      com.zabbix.company: "Zabbix LLC"
+      com.zabbix.component: "snmptraps"
+      com.zabbix.os: "ubuntu"
+
+  zabbix-web-service:
+    image: zabbix/zabbix-web-service:ubuntu-6.2-latest
+    profiles:
+      - full
+      - all
+    ports:
+      - "10053:10053"
+    volumes:
+      - ./zbx_env/var/lib/zabbix/enc:/var/lib/zabbix/enc:ro
+    cap_add:
+      - SYS_ADMIN
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    env_file:
+      - ./env_vars/.env_web_service
+    networks:
+      zbx_net_backend:
+        aliases:
+          - zabbix-web-service
+          - zabbix-web-service-ubuntu
+    stop_grace_period: 5s
+    labels:
+      com.zabbix.description: "Zabbix web service"
+      com.zabbix.company: "Zabbix LLC"
+      com.zabbix.component: "web-service"
+      com.zabbix.os: "ubuntu"
+
+  mysql-server:
+    image: mysql:8.0-oracle
+    command:
+      - mysqld
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_bin
+      - --default-authentication-plugin=mysql_native_password
+    volumes:
+      - ./zbx_env/var/lib/mysql:/var/lib/mysql:rw
+    env_file:
+      - ./env_vars/.env_db_mysql
+    secrets:
+      - MYSQL_USER
+      - MYSQL_PASSWORD
+      - MYSQL_ROOT_PASSWORD
+    stop_grace_period: 1m
+    networks:
+      zbx_net_backend:
+        aliases:
+          - mysql-server
+          - zabbix-database
+          - mysql-database
+
+  db_data_mysql:
+    image: busybox
+    volumes:
+      - ./zbx_env/var/lib/mysql:/var/lib/mysql:rw
+```
+
+</details>
+
+### /etc/zabbix/zabbix_agentd.conf
 
 ```
 # php_value date.timezone Europe/Riga
@@ -1062,10 +1563,16 @@ php_value date.timezone Asia/Jakarta     # Timezone
 
 ### /etc/zabbix/zabbix_agentd.conf
 
-```
-#Server=127.0.0.1
-Server=<ZABBIX_SERVER_IP_OR_NAME>    # IP or Name of Zabbix Server
+<details><summary>Configuration</summary>
 
-#Hostname=Zabbix server
-Hostname=<HOSTNAME_OF_AGENT>         # Name of Monitored Host
 ```
+### Line 117: Set the IP or DNS names of the Zabbix server
+#Server=127.0.0.1
+Server=<ZABBIX_SERVER_IP_OR_NAME (e.g. 172.16.2.110)>,172.16.238.0/24
+
+### Line 182: Set the hostname of the Zabbix agent.
+#Hostname=Zabbix server
+Hostname=<HOSTNAME_OF_AGENT (e.g. zabbix)>
+```
+
+</details>
