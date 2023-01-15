@@ -845,14 +845,12 @@ services:
 
 ### Setup
 
-```
 | Item| Value |
 | --- | :---: |
 | Spark IP address                      | 172.16.2.50  |
 | Hadoop IP address (docker0 interface) | 172.17.0.1 |
 | Kafka IP address                      | 172.16.2.40  |
 | Hadoop user                           | ubuntu       |
-```
 
 ### ~/spark/.env
 
