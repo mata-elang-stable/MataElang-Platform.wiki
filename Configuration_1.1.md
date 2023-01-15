@@ -40,7 +40,7 @@
 
 | Configuration | Value | Description | 
 | :--- | :--- | :--- | 
-| Protected Subnet | <u>172.16.1.0/24</u> | Protected network address.<br>This is same as "$HOME_NET" of Snort. |
+| Protected Subnet | <u>172.16.16.0/16</u> | Protected network address.<br>This is same as "$HOME_NET" of Snort. |
 | External Subnet | any | External network address | 
 | MQTT Topic | snoqttv5 |     | 
 | Mosquitto (MQTT Broker) IP | <u>172.16.2.24</u> | IPv4 address of MQTT in Defense Center |
