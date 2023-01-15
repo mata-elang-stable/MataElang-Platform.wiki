@@ -114,6 +114,8 @@ services:
           memory: 15M
 ```
 
+*Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
+
 </details>
 
 ### ~/sensor/snort/snort.lua
@@ -559,41 +561,123 @@ iface eth2 inet static
 
 ---
 
-## Cassandra
+## Mosquitto
 
-### /etc/cassandra/cassandra.yaml
+### ~/mosquitto/docker-compose.yaml
 
-| Configuration | Value | Description |
-| :--- | :--- | :--- | 
-| authenticator | PasswordAuthenticator | Authenticates users with names and hashed passwords. |
-| rpc_address | 0.0.0.0 | Listens on all interfaces.<br>You must set the broadcast_rpc_address to a value other than 0.0.0.0. |
-| broadcast_rpc_address | localhost | The RPC address for broadcast to drivers and other Cassandra nodes. |
+<details><summary>Configuration</summary>
 
-*Reference : https://docs.datastax.com/en/cassandra-oss/3.0/cassandra/configuration/configCassandra_yaml.html*
+```
+version: '3'
+
+volumes:
+  mosquitto_data:
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.15
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto_passwd:/mosquitto/config/password_file:ro
+      - mosquitto_data:/mosquitto/data
+    ports:
+      - 1883:1883
+    deploy:
+      mode: replicated
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+```
+
+*Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
+
+</details>
+
+### ~/mosquitto/mosquitto.conf
+
+<details><summary>Configuration</summary>
+
+```
+listener 1883
+allow_anonymous false
+persistence true
+persistence_location /mosquitto/data/
+autosave_interval 60
+queue_qos0_messages true
+store_clean_interval 20
+max_queued_messages 100000
+max_inflight_messages 10000
+
+connection_messages true
+log_dest stdout
+
+persistent_client_expiration 1h
+
+password_file /mosquitto/config/password_file
+```
+
+</details>
 
 ---
 
 ## Hadoop
 
+### Setup
+
+| Item| Value |
+| --- | :---: |
+| Hadoop IP address (network interface) | 172.16.2.50 |
+| Hadoop IP address (docker0 interface) | 172.17.0.1  |
+| Hadoop user                           | ubuntu      |
+
 ### ~/.bashrc
 
-| Configuration | Value | Description | 
-| :--- | :--- | :--- | 
-| JAVA_HOME | /usr/lib/jvm/java-8-openjdk-amd64 | Defines the path where Java was installed. |
-| HADOOP_HOME | /usr/local/hadoop | Defines the path where Hadoop was installed. |
-| PATH | $PATH:$HADOOP_HOME/sbin:$HADOOP_HOME/bin | Sets the paths to look in when commands are executed. |
+<details><summary>Configuration</summary>
+
+```
+### Append to the end of the file.
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+export HADOOP_HOME=/usr/local/hadoop
+export PATH=$PATH:$HADOOP_HOME/sbin:$HADOOP_HOME/bin
+```
+
+</details>
 
 ### /usr/local/hadoop/etc/hadoop/hadoop-env.sh
 
-| Configuration | Value | Description | 
-| :--- | :--- | :--- | 
-| JAVA_HOME | /usr/lib/jvm/java-8-openjdk-amd64 | Notifies Hadoop service of the path where Java was installed. |
+<details><summary>Configuration</summary>
+
+```
+### Line 55: Change JAVA_HOME.
+# export JAVA_HOME=
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+```
+
+</details>
 
 ### /usr/local/hadoop/etc/hadoop/core-site.xml
 
-| Configuration | Value | Description | 
-| :--- | :--- | :--- | 
-| fs.defaultFS | hdfs://localhost:9000 | Defines the default file system. |
+<details><summary>Configuration</summary>
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration>
+  <property>
+    <name>fs.defaultFS</name>
+    <value>hdfs://172.17.0.1:9000</value>
+  </property>
+</configuration>
+```
+
+</details>
 
 *Reference: https://hadoop.apache.org/docs/r3.1.4/hadoop-project-dist/hadoop-common/ClusterSetup.html*
 
@@ -601,12 +685,32 @@ iface eth2 inet static
 
 ### /usr/local/hadoop/etc/hadoop/hdfs-site.xml
 
-| Configuration | Value | Description | 
-| :--- | :--- | :--- | 
-| dfs.namenode.name.dir | /home/ubuntu/hadoop/dfs/name | Defines the path where the DFS name node should stores the data. |
-| dfs.datanode.data.dir | /home/ubuntu/hadoop/dfs/data | Defines the path where the DFS data node should stores the data. |
-| dfs.replication | 1 | Defines the default number of block replication. If set to 1, it means no replication. |
-| dfs.namenode.rpc-bind-host | 0.0.0.0 | Allows access to the name node on all interfaces. |
+<details><summary>Configuration</summary>
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration>
+  <property>
+    <name>dfs.namenode.name.dir</name>
+    <value>/home/ubuntu/hadoop/dfs/name</value>
+  </property>
+  <property>
+    <name>dfs.datanode.data.dir</name>
+    <value>/home/ubuntu/hadoop/dfs/data</value>
+  </property>
+  <property>
+    <name>dfs.replication</name>
+    <value>1</value>
+  </property>
+  <property>
+    <name>dfs.namenode.rpc-bind-host</name>
+    <value>0.0.0.0</value>
+  </property>
+</configuration>
+```
+
+</details>
 
 *Reference: https://hadoop.apache.org/docs/r3.1.4/hadoop-project-dist/hadoop-common/ClusterSetup.html*
 
@@ -616,21 +720,125 @@ iface eth2 inet static
 
 ## Kafka
 
-### docker-compose.yml
+### Setup
 
-| Configuration | Value | Description | 
-| :--- | :--- | :--- | 
-| KAFKA_ADVERTISED_LISTENERS | PLAINTEXT://broker:29092,<br>PLAINTEXT_HOST://<u>172.16.2.40</u>:9092 | Specifies the address to access Kafka broker from outside the Docker container. |
+| Item| Value |
+| --- | :---: |
+| Mosquitto IP address                     | 172.16.2.30   |
+| Kafka IP address                         | 172.16.2.40   |
+| MQTT_USERNAME                            | (Username defined on Mosquitto) |
+| MQTT_PASSWORD                            | (Password defined on Mosquitto) |
+
+### ~/kafka/docker-compose.yaml
+
+<details open><summary>Configuration</summary>
+
+```
+version: '3'
+
+volumes:
+  zookeeper_data:
+  zookeeper_log:
+  kafka_data:
+
+services:
+  mqtt-source:
+    image: mataelang/kafka-mqtt-source:1.1
+    container_name: mqtt-source
+    environment:
+      MQTT_HOST: 172.17.0.1
+      MQTT_PORT: 1883
+      MQTT_USERNAME:
+      MQTT_PASSWORD:
+      MQTT_TOPIC: mataelang/sensor/v3/+
+      KAFKA_BOOSTRAP_SERVERS: kafka:9092
+      KAFKA_PRODUCE_TOPIC: sensor_events
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 64M
+        reservations:
+          cpus: '0.25'
+          memory: 32M
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.3.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    volumes:
+      - zookeeper_data:/var/lib/zookeeper/data
+      - zookeeper_log:/var/lib/zookeeper/log
+    deploy:
+      mode: replicated
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+  kafka:
+    image: confluentinc/cp-kafka:7.3.0
+    depends_on:
+      - zookeeper
+    ports:
+      - target: 9093
+        published: 9093
+        protocol: tcp
+        mode: host
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://172.17.0.1:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    deploy:
+      mode: replicated
+      replicas: 1
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 2G
+        reservations:
+          cpus: '0.25'
+          memory: 1G
+
+  control-center:
+    image: provectuslabs/kafka-ui
+    container_name: control-center
+    depends_on:
+      - zookeeper
+      - kafka
+      - mqtt-source
+    ports:
+      - "9021:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: MataElangKafkaCluster
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+      KAFKA_CLUSTERS_0_ZOOKEEPER: zookeeper:2181
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 768M
+        reservations:
+          cpus: '0.25'
+          memory: 384M
+```
 
 *Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
 
-### connector.json
-
-| Configuration | Value | Description | 
-| :--- | :--- | :--- | 
-| connect.mqtt.hosts | tcp://<u>172.16.2.30</u>:1833 | Specifies the address of MQTT broker. |
-
-*Reference: https://docs.lenses.io/4.3/integrations/connectors/stream-reactor/sources/mqttsourceconnector/#options*
+</details>
 
 ---
 
