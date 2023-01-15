@@ -1063,13 +1063,6 @@ services:
 
 ### /etc/zabbix/zabbix_agentd.conf
 
-```
-# php_value date.timezone Europe/Riga
-php_value date.timezone Asia/Jakarta     # Timezone
-```
-
-### /etc/zabbix/zabbix_agentd.conf
-
 <details><summary>Configuration</summary>
 
 ```
