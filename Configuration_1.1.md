@@ -136,9 +136,9 @@ iface eth2 inet static
   address <YOUR_CIDR_IP_ADDRESS (e.g. 172.16.2.10/24)>
 ```
 
-</details>
-
 *Reference : http://manpages.ubuntu.com/manpages/trusty/man5/interfaces.5.html*
+
+</details>
 
 ---
 
