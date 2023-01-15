@@ -53,64 +53,21 @@
 <details><summary>Configuration</summary>
 
 ```
-version: "3.8"
-name: "mataelang-sensor"
-
-volumes:
-  snort_data:
-
 services:
   snort:
-    build: 
-      context: snort/
-    network_mode: host
-    restart: always
     environment:
-      - NETWORK_INTERFACE=enp2s0
-    volumes:
-      - ./snort/snort.lua:/usr/local/etc/snort/snort.lua:ro
-      - snort_data:/var/log/snort:rw
-    deploy:
-      resources:
-        limits:
-          cpus: '1'
-          memory: 512M
-        reservations:
-          cpus: '0.7'
-          memory: 256M
-
-###########################
-#         Note            #
-###########################
-# String/text `<machine-id>` will be replaced with content from /etc/machine-id
-# String/text `<sensor-id>` will be replaced with content from SENSOR_ID env var
-#
+      - NETWORK_INTERFACE=<NETWORK_INTERFACE_NAME (e.g. eth1)>
 
   snort-parser:
-    image: mataelang/snort3-parser:1.1
-    depends_on:
-      - snort
-    restart: always
     environment:
-      - MQTT_HOST=192.168.1.1
+      - MQTT_HOST=<MQTT_HOST_IP_OR_NAME (e.g. 172.16.2.30)>
       - MQTT_PORT=1883
-      # - MQTT_USERNAME=username
-      # - MQTT_PASSWORD=password
+      # - MQTT_USERNAME=<MQTT_USERNAME>
+      # - MQTT_PASSWORD=<MQTT_PASSWORD>
       - MAX_PCAP_FILES=5
       - SENSOR_ID=<machine-id>
       - MQTT_TOPIC=mataelang/sensor/v3/<sensor-id>
       - SNORT_ALERT_FILE_PATH=/var/log/snort/alert_json.txt
-    volumes:
-      - /etc/machine-id:/etc/machine-id:ro
-      - snort_data:/var/log/snort:rw
-    deploy:
-      resources:
-        limits:
-          cpus: '0.25'
-          memory: 25M
-        reservations:
-          cpus: '0.15'
-          memory: 15M
 ```
 
 *Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
