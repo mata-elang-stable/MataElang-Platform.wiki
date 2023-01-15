@@ -3,7 +3,7 @@
 - [Time Zone and NTP](#time-zone-and-ntp)
 - [Snort](#snort)
 - [Mosquitto](#mosquitto)
-- [Hadoop](#hadoop)
+- [Hadoop & Kaspacore & GeoLite](#hadoop-&-kaspacore-&-geolite)
 - [Kafka](#kafka)
 - [Spark](#spark)
 - [OpenSearch](#opensearch)
@@ -208,7 +208,7 @@ password_file /mosquitto/config/password_file
 
 ---
 
-## Hadoop
+## Hadoop & Kaspacore & GeoLite
 
 ### Setup
 
