@@ -146,7 +146,7 @@ iface eth2 inet static
 
 ### ~/mosquitto/docker-compose.yaml
 
-You don't need to change the file.
+You don't need to configure or change by yourself, you can use the provided file as it is.
 
 ### ~/mosquitto/mosquitto.conf
 
@@ -462,7 +462,7 @@ output {
 
 ### ~/opensearch/docker-compose.yaml
 
-You don't need to change the file.
+You don't need to configure or change by yourself, you can use the provided file as it is.
 
 ---
 
@@ -480,7 +480,7 @@ You don't need to change the file.
 
 ### ~/zabbix/docker-compose.yaml
 
-You don't need to change the file.
+You don't need to configure or change by yourself, you can use the provided file as it is.
 
 ### /etc/zabbix/zabbix_agentd.conf
 
