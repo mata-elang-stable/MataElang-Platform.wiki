@@ -183,7 +183,7 @@ password_file /mosquitto/config/password_file
 | --- | :---: |
 | Hadoop IP address (network interface) | 172.16.2.50 |
 | Hadoop IP address (docker0 interface) | 172.17.0.1  |
-| Hadoop user                           | ubuntu      |
+| User who runs Hadoop service          | ubuntu      |
 
 ### ~/.bashrc
 
