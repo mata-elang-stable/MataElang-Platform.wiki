@@ -79,6 +79,7 @@
 | oinkcode | _<your-oinkcode_> | Specify the oinkcode you have |
 
 *Reference : [What is an oinkcode?](https://www.snort.org/oinkcodes)*
+
 *Reference : [How to find your oinkcode](https://snort.org/documents/how-to-find-and-use-your-oinkcode)*
 
 ### /etc/network/interfaces
