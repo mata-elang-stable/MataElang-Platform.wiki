@@ -74,14 +74,12 @@
 
 ### ~/sensor/snort/pulledpork.conf
 
-<details><summary>Configuration</summary>
+| Configuration | Value | Description |
+| :--- | :--- | :--- | 
+| oinkcode | _<your-oinkcode_> | Specify the oinkcode you have |
 
-```
-# Your Snort oinkcode is required for snort/talos Subscription, Light_SPD, and Registered rulesets
-oinkcode = <your-oinkcode>
-```
-
-</details>
+*Reference : [What is an oinkcode?](https://www.snort.org/oinkcodes)*
+*Reference : [How to find your oinkcode](https://snort.org/documents/how-to-find-and-use-your-oinkcode)*
 
 ### /etc/network/interfaces
 
