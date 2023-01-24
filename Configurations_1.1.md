@@ -93,6 +93,8 @@ log_pcap = {
 }
 ```
 
+*Reference : https://github.com/snort3/snort3/blob/master/lua/snort.lua*
+
 </details>
 
 ### ~/sensor/snort/pulledpork.conf
