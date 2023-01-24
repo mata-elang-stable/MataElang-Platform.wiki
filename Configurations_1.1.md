@@ -56,7 +56,7 @@
 | MQTT_HOST | 172.16.2.30 | IP address of MQTT host |
 | MQTT_USERNAME<br>MQTT_PASSWORD | mataelang<br>mataelang | The username and password for MQTT authentication |
 | MAX_PCAP_FILES | 5 | The maximum retention number of PCAP files |
-| SENSOR_ID | <machine-id> | The ID for identifying the sensor. If SENSOR_ID is not set, the text of '<machine-id>' will be automatically replaced with the contents of /etc/machine-id. |
+| SENSOR_ID | _<machine-id_> | The ID for identifying the sensor. If SENSOR_ID is not set, the text of '<machine-id>' will be automatically replaced with the contents of /etc/machine-id. |
 | MQTT_TOPIC | mataelang/sensor/v3/<sensor-id> | Specify the MQTT topic. `<sensor-id>` will be replaced with content from SENSOR_ID env var |
 | SNORT_ALERT_FILE_PATH | /var/log/snort/alert_json.txt | Specify the log file location |
 
