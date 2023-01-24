@@ -64,38 +64,13 @@
 
 ### ~/sensor/snort/snort.lua
 
-<details><summary>Configuration</summary>
-
-```
----------------------------------------------------------------------------
--- 1. configure defaults
----------------------------------------------------------------------------
-
--- HOME_NET and EXTERNAL_NET must be set now
--- setup the network addresses you are protecting
-HOME_NET = 'any'
-
--- set up the external network addresses.
--- (leave as "any" in most situations)
-EXTERNAL_NET = 'any'
-
----------------------------------------------------------------------------
--- 7. configure outputs
----------------------------------------------------------------------------
-
-alert_json = {
-    file = true,
-    limit = 100,
-}
-
-log_pcap = {
-    limit = 100, -- in MBytes
-}
-```
+| Configuration | Value | Description |
+| :--- | :--- | :--- | 
+| HOME_NET | 'any' | 'any' by default, set the network address you protect to HOME_NET if you want to suppress the alert. |
+| EXTERNAL_NET | 'any' | 'any' by default, leave as 'any' in most situations |
+| alert_json.limit<br>log_pcap.limit | 100 | Specify the maximum size (MB) of log files |
 
 *Reference : https://github.com/snort3/snort3/blob/master/lua/snort.lua*
-
-</details>
 
 ### ~/sensor/snort/pulledpork.conf
 
