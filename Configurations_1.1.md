@@ -86,11 +86,10 @@
 
 | Configuration | Value | Description |
 | :--- | :--- | :--- | 
-| auto [network interface] | auto eth1<br>auto eth2 | Physical interface names should follow the word "auto" on the same line.  |
-| iface [network interface] inet manual | iface eth1 inet manual<br>iface eth2 inet static | logical interfaces start with a line consisting of the word "iface". The  interface name is followed by the name of the address family that the interface uses (e.g. `inet` `ipx` `inet6`).
-Following that is the name of the method used to configure the interface (e.g. `manual` `static`). `manual` method  may  be  used  to  define  interfaces  for which no configuration is done by default. `static` for `inet` method may be used to define Ethernet interfaces with statically allocated IPv4 addresses. |
-| address [address] | address 0.0.0.0/0<br>address 172.16.2.10/24 | Specify the address (dotted quad/netmask) allocated to the interface. |
-| [up/down] ip link set [network interface] promisc [on/off] | up ip link set eth1 promisc on<br>down ip link set eth1 promisc off | `up` and `down` for the manual method for inet can configure interfaces. `promisc` enable/disable promiscous mode. |
+| auto [network interface] | auto <u>eth1</u><br>auto <u>eth2</u> | Physical interface names should follow the word "auto" on the same line.  |
+| iface [network interface] inet [manual/static] | iface <u>eth1</u> inet <u>manual</u><br>iface <u>eth2</u> inet <u>static</u> | logical interfaces start with a line consisting of the word "iface". The  interface name is followed by the name of the address family that the interface uses (e.g. `inet` `ipx` `inet6`). Following that is the name of the method used to configure the interface (e.g. `manual` `static`). `manual` method  may  be  used  to  define  interfaces  for which no configuration is done by default. `static` for `inet` method may be used to define Ethernet interfaces with statically allocated IPv4 addresses. |
+| address [address] | address <u>0.0.0.0/0</u><br>address <u>172.16.2.10/24</u> | Specify the address (dotted quad/netmask) allocated to the interface. |
+| [up/down] ip link set [network interface] promisc [on/off] | <u>up</u> ip link set <u>eth1</u> promisc <u>on</u><br><u>down</u> ip link set <u>eth1</u> promisc <u>off</u> | `up` and `down` for the manual method for inet can configure interfaces. `promisc` enable/disable promiscous mode. |
 
 *Reference : http://manpages.ubuntu.com/manpages/trusty/man5/interfaces.5.html*
 
