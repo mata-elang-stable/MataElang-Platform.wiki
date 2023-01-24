@@ -13,6 +13,14 @@
 
 ## Time Zone and NTP
 
+### /etc/systemd/timesyncd.conf
+
+| Configuration | Value | Description |
+| :--- | :--- | :--- | 
+| NTP | 0.id.pool.ntp.org (for Internet available network) <br>or<br><u>172.20.1.188</u> (for closed network) | Specifies the NTP server. |
+
+*Reference : http://manpages.ubuntu.com/manpages/bionic/man5/timesyncd.conf.5.html*
+
 ### /etc/ntp.conf
 
 | Configuration | Value| Description |
@@ -22,14 +30,6 @@
 | fudge [clock server] stratum 10 | fudge 127.127.1.0 stratum 10 | Reads the hardware clock of the specified host (usually itself), with stratum set to the 10th lowest priority.<br>If you want to refer to an external NTP server, you can comment it out. |
 
 *Reference : http://manpages.ubuntu.com/manpages/bionic/man5/ntp.conf.5.html*
-
-### /etc/systemd/timesyncd.conf
-
-| Configuration | Value | Description |
-| :--- | :--- | :--- | 
-| NTP | 0.id.pool.ntp.org (for Internet available network) <br>or<br><u>172.20.1.188</u> (for closed network) | Specifies the NTP server. |
-
-*Reference : http://manpages.ubuntu.com/manpages/bionic/man5/timesyncd.conf.5.html*
 
 ---
 
