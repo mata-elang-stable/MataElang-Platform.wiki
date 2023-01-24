@@ -35,19 +35,6 @@
 
 ## Snort
 
-### Setup
-
-| Item| Value |
-| --- | :---: |
-| Protected network address                | 172.16.0.0/16 |
-| Monitored network interface              | eth1          |
-| Sensor IP address of monitored side      | 0.0.0.0       |
-| Defence center network interface         | eth2          |
-| Sensor IP address of defense center side | 172.16.2.10   |
-| Mosquitto IP address                     | 172.16.2.30   |
-| Sensor ID                                | (Any ID for sensor) |
-| Oinkcode                                 | (Code obtained from Snort webpage) | 
-
 ### ~/sensor/docker-compose.yaml
 
 | Configuration | Value | Description |
