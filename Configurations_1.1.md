@@ -72,11 +72,25 @@
 ### /etc/network/interfaces
 
 | Configuration | Value | Description |
-| :--- | :--- | :--- | 
-| auto [network interface] | auto <u>eth1</u><br>auto <u>eth2</u> | Physical interface names should follow the word "auto" on the same line.  |
+| --- | --- | --- | 
+| auto [network interface] | auto <u>eth1</u><br>auto <u>eth2</u> | Specify the network interface to be brought up at system boot. |
 | iface [network interface] inet [manual/static] | iface <u>eth1</u> inet <u>manual</u><br>iface <u>eth2</u> inet <u>static</u> | logical interfaces start with a line consisting of the word "iface". The  interface name is followed by the name of the address family that the interface uses (e.g. `inet` `ipx` `inet6`). Following that is the name of the method used to configure the interface (e.g. `manual` `static`). `manual` method  may  be  used  to  define  interfaces  for which no configuration is done by default. `static` for `inet` method may be used to define Ethernet interfaces with statically allocated IPv4 addresses. |
-| address [address] | address <u>0.0.0.0/0</u><br>address <u>172.16.2.10/24</u> | Specify the address (dotted quad/netmask) allocated to the interface. |
+| address [address] | address <u>0.0.0.0/0</u><br>address <u>172.16.2.10/24</u> | Specify an IP address in CIDR format for the interface. (e.g. 172.16.2.10/24)<br />One is for the monitoring interface and the other is for the defense center side network.<br />Mata Elang normally uses IP address 0.0.0.0/0 for the monitoring interface. |
 | [up/down] ip link set [network interface] promisc [on/off] | <u>up</u> ip link set <u>eth1</u> promisc <u>on</u><br><u>down</u> ip link set <u>eth1</u> promisc <u>off</u> | `up` and `down` for the manual method for inet can configure interfaces. `promisc` enable/disable promiscous mode. |
+
+```
+source-directory /etc/network/interfaces.d
+
+auto eth1
+iface eth1 inet manual
+  address 0.0.0.0/0
+  up ip link set eth1 promisc on
+  down ip link set eth1 promisc off
+
+auto eth2
+iface eth2 inet static
+  address <YOUR_CIDR_IP_ADDRESS (e.g. 172.16.2.10/24)>
+```
 
 *Reference : http://manpages.ubuntu.com/manpages/trusty/man5/interfaces.5.html*
 
