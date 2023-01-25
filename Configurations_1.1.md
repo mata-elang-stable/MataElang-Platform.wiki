@@ -63,9 +63,9 @@ services:
 | MQTT_USERNAME     | mataelang   | The MQTT user name for MQTT authentication. |
 | MQTT_PASSWORD     | mataelang   | The password of the MQTT user. |
 | MAX_PCAP_FILES    | 5           | The maximum retention number of PCAP files. |
-| SENSOR_ID         | _<machine-id_> | The ID for identifying the sensor.<br />If `SENSOR_ID` is not set, it will be automatically replaced with the contents of `/etc/machine-id`. |
-| MQTT_TOPIC        | mataelang/sensor/v3/<sensor-id> | The MQTT topic.<br />`<sensor-id>` will be replaced with content of variable `SENSOR_ID`. |
-| SNORT_ALERT_FILE_PATH | /var/log/snort/alert_json.txt | Specify the log file location |
+| SENSOR_ID         | _<machine-id_> | The ID for identifying the sensor.<br />If no ID is specified, `<machine-id>` is automatically replaced by the contents of `/etc/machine-id`. |
+| MQTT_TOPIC        | mataelang/sensor/v3/<sensor-id> | The MQTT topic.<br />`<sensor-id>` is replaced with content of environment variable `SENSOR_ID`. |
+| SNORT_ALERT_FILE_PATH | /var/log/snort/alert_json.txt | The path of the snort alert file. |
 
 *Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
 
