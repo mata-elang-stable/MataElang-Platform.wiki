@@ -59,11 +59,12 @@ services:
 | --- | --- | --- |
 | NETWORK_INTERFACE | eth1        | The network interface to be monitored by Snort. |
 | MQTT_HOST         | 172.16.2.30 | The IP address of MQTT server. |
-| MQTT_USERNAME     | mataelang   | The MQTT username for MQTT authentication. |
-| MQTT_PASSWORD     | mataelang   | The password of the MQTT username. |
-| MAX_PCAP_FILES | 5 | The maximum retention number of PCAP files |
-| SENSOR_ID | _<machine-id_> | The ID for identifying the sensor. If SENSOR_ID is not set, the text of '<machine-id>' will be automatically replaced with the contents of /etc/machine-id. |
-| MQTT_TOPIC | mataelang/sensor/v3/<sensor-id> | Specify the MQTT topic. `<sensor-id>` will be replaced with content from SENSOR_ID env var |
+| MQTT_PORT         | 1883        | The port number of MQTT server. |
+| MQTT_USERNAME     | mataelang   | The MQTT user name for MQTT authentication. |
+| MQTT_PASSWORD     | mataelang   | The password of the MQTT user. |
+| MAX_PCAP_FILES    | 5           | The maximum retention number of PCAP files. |
+| SENSOR_ID         | _<machine-id_> | The ID for identifying the sensor.<br />If `SENSOR_ID` is not set, it will be automatically replaced with the contents of `/etc/machine-id`. |
+| MQTT_TOPIC        | mataelang/sensor/v3/<sensor-id> | The MQTT topic.<br />`<sensor-id>` will be replaced with content of variable `SENSOR_ID`. |
 | SNORT_ALERT_FILE_PATH | /var/log/snort/alert_json.txt | Specify the log file location |
 
 *Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
