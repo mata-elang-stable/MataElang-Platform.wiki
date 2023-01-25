@@ -1,7 +1,7 @@
-- [Start Procedure](#start-procedure)
-- [Stop Procedure](#stop-procedure)
+- [Startup Procedure](#startup-procedure)
+- [Shutdown Procedure](#shutdown-procedure)
 
-## Start Procedure
+## Startup Procedure
 
 When starting the Mata Elang system, start each component in the following order.
 
@@ -16,23 +16,23 @@ sudo docker-compose -f ~/mosquitto/docker-compose.yaml up -d
 ```
 sudo docker-compose -f ~/sensor/docker-compose.yaml up -d
 ```
+
+### 3. Kafka
+
+```
+sudo docker-compose -f ~/kafka/docker-compose.yaml up -d
+```
   
-### 3. Hadoop
+### 4. Hadoop
 
 ```
 start-dfs.sh
 ```
 
-### 4. Spark
+### 5. Spark
 
 ```
 sudo docker-compose -f ~/spark/docker-compose.yaml up -d
-```
-
-### 5. Kafka
-
-```
-sudo docker-compose -f ~/kafka/docker-compose.yaml up -d
 ```
 
 ### 6. OpenSearch
@@ -52,10 +52,10 @@ sudo docker-compose -f ~/zabbix/docker-compose.yaml up -d
 ```
 sudo systemctl start zabbix-agent
 ```
-- NOTE : The systemd starts the service automatically.
+- NOTE: The systemd starts the service automatically.
 
 
-## Stop Procedure
+## Shutdown Procedure
 
 ### 1. Snort
 
