@@ -71,12 +71,12 @@
 
 ### /etc/network/interfaces
 
-| Configuration | Value | Description |
-| --- | --- | --- | 
+| Configuration | Description |
+| --- | --- | 
 | auto [network interface] | auto <u>eth1</u><br>auto <u>eth2</u> | Specify the network interface to be brought up at system boot. |
-| iface [network interface] inet [static/manual] | iface <u>eth1</u> inet <u>manual</u><br />iface <u>eth2</u> inet <u>static</u> | Define the configuration method of a network interface.<br />`static` is used to allocate static IP address.<br />`manual` is used to configure with `up/down` commands as shown below. |
-| address [IP address] | address <u>0.0.0.0/0</u><br>address <u>172.16.2.10/24</u> | Specify an IP address in CIDR format for the interface.<br />One is for the monitoring interface and the other is for the DC side interface.<br />Mata Elang normally uses IP address `0.0.0.0/0` for the monitoring interface. |
-| [up/down] ip link set [network interface] promisc [on/off] | <u>up</u> ip link set <u>eth1</u> promisc <u>on</u><br><u>down</u> ip link set <u>eth1</u> promisc <u>off</u> | Enable/Disable promiscuous mode when the interface is up/down.<br />A promiscuous mode makes a network interface pass all incoming traffic and is set on the monitoring interface. |
+| iface [network interface] inet [static/manual] | Define the configuration method of a network interface.<br />`static` is used to allocate static IP address.<br />`manual` is used to configure with `up/down` commands as shown below. |
+| address [IP address] | Specify an IP address in CIDR format for the interface.<br />One is for the monitoring interface and the other is for the DC side interface.<br />Mata Elang normally uses IP address `0.0.0.0/0` for the monitoring interface. |
+| [up/down] ip link set [network interface] promisc [on/off] | Enable/Disable promiscuous mode when the interface is up/down.<br />A promiscuous mode makes a network interface pass all incoming traffic and is set on the monitoring interface. |
 
 *Reference : http://manpages.ubuntu.com/manpages/trusty/man5/interfaces.5.html*
 
