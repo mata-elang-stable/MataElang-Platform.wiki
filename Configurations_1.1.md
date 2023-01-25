@@ -41,11 +41,11 @@
 services:
   snort:
     environment:
-      - NETWORK_INTERFACE=eth0
+      - NETWORK_INTERFACE=eth1
 
   snort-parser:
     environment:
-      - MQTT_HOST=192.168.1.1
+      - MQTT_HOST=172.16.2.30
       - MQTT_PORT=1883
       - MQTT_USERNAME=mataelang
       - MQTT_PASSWORD=mataelang
@@ -55,11 +55,12 @@ services:
       - SNORT_ALERT_FILE_PATH=/var/log/snort/alert_json.txt
 ```
 
-| Configuration | Value | Description |
-| :--- | :--- | :--- | 
-| NETWORK_INTERFACE | eth1 | Specify the monitored network interface |
-| MQTT_HOST | 172.16.2.30 | IP address of MQTT host |
-| MQTT_USERNAME<br>MQTT_PASSWORD | mataelang<br>mataelang | The username and password for MQTT authentication |
+| Configuration | | Description |
+| --- | --- | --- |
+| NETWORK_INTERFACE | eth1        | The network interface to be monitored by Snort. |
+| MQTT_HOST         | 172.16.2.30 | The IP address of MQTT server. |
+| MQTT_USERNAME     | mataelang   | The MQTT username for MQTT authentication. |
+| MQTT_PASSWORD     | mataelang   | The password of the MQTT username. |
 | MAX_PCAP_FILES | 5 | The maximum retention number of PCAP files |
 | SENSOR_ID | _<machine-id_> | The ID for identifying the sensor. If SENSOR_ID is not set, the text of '<machine-id>' will be automatically replaced with the contents of /etc/machine-id. |
 | MQTT_TOPIC | mataelang/sensor/v3/<sensor-id> | Specify the MQTT topic. `<sensor-id>` will be replaced with content from SENSOR_ID env var |
