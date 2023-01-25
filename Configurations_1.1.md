@@ -94,7 +94,8 @@ services:
           memory: 25M
         reservations:
           cpus: '0.15'
-          memory: 15M```
+          memory: 15M
+```
 
 | Configuration | Value | Description |
 | :--- | :--- | :--- | 
