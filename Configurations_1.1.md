@@ -73,7 +73,7 @@
 
 | Configuration | Description |
 | --- | --- | 
-| auto [network interface] | auto <u>eth1</u><br>auto <u>eth2</u> | Specify the network interface to be brought up at system boot. |
+| auto [network interface] | Specify the network interface to be brought up at system boot. |
 | iface [network interface] inet [static/manual] | Define the configuration method of a network interface.<br />`static` is used to allocate static IP address.<br />`manual` is used to configure with `up/down` commands as shown below. |
 | address [IP address] | Specify an IP address in CIDR format for the interface.<br />One is for the monitoring interface and the other is for the DC side interface.<br />Mata Elang normally uses IP address `0.0.0.0/0` for the monitoring interface. |
 | [up/down] ip link set [network interface] promisc [on/off] | Enable/Disable promiscuous mode when the interface is up/down.<br />A promiscuous mode makes a network interface pass all incoming traffic and is set on the monitoring interface. |
