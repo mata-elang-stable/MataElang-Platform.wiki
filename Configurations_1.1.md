@@ -91,7 +91,7 @@ iface eth1 inet manual
 
 auto eth2
 iface eth2 inet static
-  address <YOUR_CIDR_IP_ADDRESS (e.g. 172.16.2.10/24)>
+  address 172.16.2.10/24
 ```
 
 ---
