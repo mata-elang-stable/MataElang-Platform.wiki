@@ -60,8 +60,8 @@ services:
 | NETWORK_INTERFACE     | The network interface to be monitored by Snort. |
 | MQTT_HOST             | The IP address of MQTT server. |
 | MQTT_PORT             | The port number of MQTT server. |
-| MQTT_USERNAME         | The MQTT user name for MQTT authentication. |
-| MQTT_PASSWORD         | The password of the MQTT user. |
+| MQTT_USERNAME         | The username for MQTT authentication. |
+| MQTT_PASSWORD         | The password for MQTT authentication. |
 | MAX_PCAP_FILES        | The maximum retention number of PCAP files. |
 | SENSOR_ID             | The ID for identifying the sensor.<br />If no ID is specified, `<machine-id>` is automatically replaced by the contents of `/etc/machine-id`. |
 | MQTT_TOPIC            | The MQTT topic.<br />`<sensor-id>` is replaced with content of environment variable `SENSOR_ID`. |
