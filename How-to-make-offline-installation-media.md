@@ -33,12 +33,12 @@ cd me-ansible-playbook
 bash download.sh
 ```
 ### Update docker images and kaspacore (if necessary)
-If you want to use latest or specific version docker image, you can get it and overwrite existing one under me-ansible-playbook/files/docker_images/. The following code is an example of exporting latest snort-base docker image.
+If you want to use latest or specific version docker image, you can get it and overwrite existing one under `me-ansible-playbook/files/docker_images/`. The following code is an example of exporting latest snort-base docker image.
 ```
 docker pull mataelang/snort-base
 docker save -o exported_image_name.tar mataelang/snort-base
 ```
-Similarly, you can build kaspacore.jar yourself and overwrite existing one under me-ansible-playbook/files/. 
+Similarly, you can build kaspacore.jar yourself and overwrite existing one under `me-ansible-playbook/files/`. 
 For details about kaspacore, see [the kaspacore page](https://github.com/mata-elang-stable/kaspacore-java).
 
 ### Copy files to a media.
