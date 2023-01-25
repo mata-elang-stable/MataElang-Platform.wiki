@@ -69,22 +69,22 @@ sudo docker-compose -f ~/sensor/docker-compose.yaml stop
 sudo docker-compose -f ~/mosquitto/docker-compose.yaml stop
 ```
 
-### 3. Kafka
-
-```
-sudo docker-compose -f ~/kafka/docker-compose.yaml stop
-```
-
-### 4. Spark
+### 3. Spark
 
 ```
 sudo docker-compose -f ~/spark/docker-compose.yaml stop
 ```
 
-### 5. Hadoop
+### 4. Hadoop
 
 ```
 stop-dfs.sh
+```
+
+### 5. Kafka
+
+```
+sudo docker-compose -f ~/kafka/docker-compose.yaml stop
 ```
 
 ### 6. OpenSearch
