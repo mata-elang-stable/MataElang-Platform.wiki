@@ -100,11 +100,11 @@ log_pcap = {
 
 | Configuration | Description |
 | --- | --- |
-| HOME_NET         | `any` by default.<br />Set the network address you are protecting. |
-| EXTERNAL_NET     | `any` by default.<br />Leave as `any` in most situations. |
+| HOME_NET         | `any` by default. Set the network address you are protecting. |
+| EXTERNAL_NET     | `any` by default. Leave as `any` in most situations. |
 | alert_json.file  | If `true`, output to file instead of stdout. |
-| alert_json.limit | Maximum size (MB) of the log file. |
-| log_pcap.limit   | Maximum size (MB) of PCAP file. |
+| alert_json.limit | Maximum size (MB) of the log file. `0` is unlimited. |
+| log_pcap.limit   | Maximum size (MB) of PCAP file. `0` is unlimited. |
 
 *Reference : https://github.com/snort3/snort3/blob/master/lua/snort.lua*
 
