@@ -119,7 +119,7 @@ oinkcode = <your-oinkcode>
 | --- | --- |
 | oinkcode | Specify the oinkcode you have.<br />The oinkcode acts as an API key for downloading rule packages |
 
-*Reference : [What is an oinkcode?](https://www.snort.org/oinkcodes), [How to find your oinkcode](https://snort.org/documents/how-to-find-and-use-your-oinkcode)*
+*Reference : [What is an oinkcode?](https://www.snort.org/oinkcodes), [How to find your oinkcode.](https://snort.org/documents/how-to-find-and-use-your-oinkcode)*
 
 ### /etc/network/interfaces
 
