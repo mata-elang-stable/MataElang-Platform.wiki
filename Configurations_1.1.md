@@ -57,17 +57,15 @@ services:
 
 | Configuration | Description |
 | --- | ---|
-| NETWORK_INTERFACE     | The network interface to be monitored by Snort. |
-| MQTT_HOST             | The IP address of MQTT server. |
-| MQTT_PORT             | The port number of MQTT server. |
-| MQTT_USERNAME         | The username for MQTT authentication. |
-| MQTT_PASSWORD         | The password for MQTT authentication. |
-| MAX_PCAP_FILES        | The maximum retention number of PCAP files. |
-| SENSOR_ID             | The ID for identifying the sensor.<br />If no ID is specified, `<machine-id>` is automatically replaced by the contents of `/etc/machine-id`. |
-| MQTT_TOPIC            | The MQTT topic.<br />`<sensor-id>` is replaced with content of environment variable `SENSOR_ID`. |
-| SNORT_ALERT_FILE_PATH | /var/log/snort/alert_json.txt | The path of the snort alert file. |
-
-*Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
+| NETWORK_INTERFACE     | Network interface to be monitored by Snort. |
+| MQTT_HOST             | IP address of MQTT server. |
+| MQTT_PORT             | Port number of MQTT server. |
+| MQTT_USERNAME         | Username for MQTT authentication. |
+| MQTT_PASSWORD         | Password for MQTT authentication. |
+| MAX_PCAP_FILES        | Maximum retention number of PCAP files. |
+| SENSOR_ID             | ID for identifying the sensor.<br />If no ID is specified, `<machine-id>` is automatically replaced by the contents of `/etc/machine-id`. |
+| MQTT_TOPIC            | MQTT topic.<br />`<sensor-id>` is replaced with content of environment variable `SENSOR_ID`. |
+| SNORT_ALERT_FILE_PATH | The path of the snort alert file. |
 
 ### ~/sensor/snort/snort.lua
 
@@ -81,9 +79,14 @@ services:
 
 ### ~/sensor/snort/pulledpork.conf
 
-| Configuration | Value | Description |
-| :--- | :--- | :--- | 
-| oinkcode | _<your-oinkcode_> | Specify the oinkcode you have |
+```
+# Your Snort oinkcode is required for snort/talos Subscription, Light_SPD, and Registered rulesets
+oinkcode = <your-oinkcode>
+```
+
+| Configuration | Description |
+| --- | ---|
+| oinkcode | Specify the oinkcode you have.<br />The oinkcode acts as an api key for downloading rule packages |
 
 *Reference : [What is an oinkcode?](https://www.snort.org/oinkcodes)*
 
