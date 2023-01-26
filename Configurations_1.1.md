@@ -82,6 +82,8 @@ HOME_NET = 'any'
 -- (leave as "any" in most situations)
 EXTERNAL_NET = 'any'
 
+include 'snort_defaults.lua'
+
 ---------------------------------------------------------------------------
 -- 7. configure outputs
 ---------------------------------------------------------------------------
@@ -98,9 +100,11 @@ log_pcap = {
 
 | Configuration | Value | Description |
 | :--- | :--- | :--- | 
-| HOME_NET | 'any' | 'any' by default, set the network address you protect to HOME_NET if you want to suppress the alert. |
-| EXTERNAL_NET | 'any' | 'any' by default, leave as 'any' in most situations |
-| alert_json.limit<br>log_pcap.limit | 100 | Specify the maximum size (MB) of log files |
+| HOME_NET         | 'any' | 'any' by default<br />Set the network address you are protecting if you want to suppress the output of the alert. |
+| EXTERNAL_NET     | 'any' | 'any' by default.<br />Leave as 'any' in most situations |
+| alert_json.file  | 100 | Specify the maximum size (MB) of log files |
+| alert_json.limit | 100 | Specify the maximum size (MB) of log files |
+| log_pcap.limit   | 100 | Specify the maximum size (MB) of log files |
 
 *Reference : https://github.com/snort3/snort3/blob/master/lua/snort.lua*
 
