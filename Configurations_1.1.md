@@ -56,7 +56,7 @@ services:
 ```
 
 | Configuration | Description |
-| --- | ---|
+| --- | --- |
 | NETWORK_INTERFACE     | Network interface to be monitored by Snort. |
 | MQTT_HOST             | IP address of MQTT server. |
 | MQTT_PORT             | Port number of MQTT server. |
@@ -98,13 +98,13 @@ log_pcap = {
 }
 ```
 
-| Configuration | Value | Description |
-| :--- | :--- | :--- | 
-| HOME_NET         | 'any' | 'any' by default<br />Set the network address you are protecting if you want to suppress the output of the alert. |
-| EXTERNAL_NET     | 'any' | 'any' by default.<br />Leave as 'any' in most situations |
-| alert_json.file  | 100 | Specify the maximum size (MB) of log files |
-| alert_json.limit | 100 | Specify the maximum size (MB) of log files |
-| log_pcap.limit   | 100 | Specify the maximum size (MB) of log files |
+| Configuration | Description |
+| --- | --- |
+| HOME_NET         | `any` by default.<br />Set the network address you are protecting. |
+| EXTERNAL_NET     | `any` by default.<br />Leave as `any` in most situations. |
+| alert_json.file  | If `true`, output to file instead of stdout. |
+| alert_json.limit | Maximum size (MB) of the log file. |
+| log_pcap.limit   | Maximum size (MB) of PCAP file. |
 
 *Reference : https://github.com/snort3/snort3/blob/master/lua/snort.lua*
 
