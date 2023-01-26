@@ -69,6 +69,33 @@ services:
 
 ### ~/sensor/snort/snort.lua
 
+```
+---------------------------------------------------------------------------
+-- 1. configure defaults
+---------------------------------------------------------------------------
+
+-- HOME_NET and EXTERNAL_NET must be set now
+-- setup the network addresses you are protecting
+HOME_NET = 'any'
+
+-- set up the external network addresses.
+-- (leave as "any" in most situations)
+EXTERNAL_NET = 'any'
+
+---------------------------------------------------------------------------
+-- 7. configure outputs
+---------------------------------------------------------------------------
+
+alert_json = {
+    file = true,
+    limit = 100,
+}
+
+log_pcap = {
+    limit = 100, -- in MBytes
+}
+```
+
 | Configuration | Value | Description |
 | :--- | :--- | :--- | 
 | HOME_NET | 'any' | 'any' by default, set the network address you protect to HOME_NET if you want to suppress the alert. |
@@ -85,8 +112,8 @@ oinkcode = <your-oinkcode>
 ```
 
 | Configuration | Description |
-| --- | ---|
-| oinkcode | Specify the oinkcode you have.<br />The oinkcode acts as an api key for downloading rule packages |
+| --- | --- |
+| oinkcode | Specify the oinkcode you have.<br />The oinkcode acts as an API key for downloading rule packages |
 
 *Reference : [What is an oinkcode?](https://www.snort.org/oinkcodes)*
 
