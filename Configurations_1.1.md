@@ -59,7 +59,7 @@ services:
 | Configuration | Description |
 | --- | --- |
 | NETWORK_INTERFACE     | Network interface to be monitored by Snort. |
-| snort-parser.image    | Specify the image to start the snort-parser from. |
+| snort-parser.image    | Image name of snort-parser. |
 | MQTT_HOST             | IP address of MQTT server. |
 | MQTT_PORT             | Port number of MQTT server. |
 | MQTT_USERNAME         | Username for MQTT authentication. |
