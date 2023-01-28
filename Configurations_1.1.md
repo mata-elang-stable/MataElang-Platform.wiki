@@ -165,7 +165,7 @@ services:
 | Configuration | Description |
 | --- | --- |
 | mosquitto.image | Image name of mosquitto. |
-| mosquitto.ports | Exposed host ports and container ports of mosquitto. |
+| mosquitto.ports | Exposed ports of host and container for mosquitto. |
 
 ### ~/mosquitto/mosquitto.conf
 
