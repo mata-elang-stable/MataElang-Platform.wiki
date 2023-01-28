@@ -151,20 +151,24 @@ iface eth2 inet static
 
 ### ~/mosquitto/docker-compose.yaml
 
-You don't need to configure or change by yourself, you can use the provided file as it is.
+```
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.15
+    ports:
+      - 1883:1883
+```
 
 ### ~/mosquitto/mosquitto.conf
 
-<details><summary>Configuration</summary>
-
 ```
+ubuntu@ip-172-16-4-71:~/mosquitto$ cat mosquitto.conf
 listener 1883
 allow_anonymous false
 persistence true
 persistence_location /mosquitto/data/
 autosave_interval 60
 queue_qos0_messages true
-store_clean_interval 20
 max_queued_messages 100000
 max_inflight_messages 10000
 
@@ -176,7 +180,6 @@ persistent_client_expiration 1h
 password_file /mosquitto/config/password_file
 ```
 
-</details>
 
 ---
 
