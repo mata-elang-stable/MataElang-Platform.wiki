@@ -170,7 +170,6 @@ services:
 ### ~/mosquitto/mosquitto.conf
 
 ```
-ubuntu@ip-172-16-4-71:~/mosquitto$ cat mosquitto.conf
 listener 1883
 allow_anonymous false
 persistence true
@@ -187,6 +186,24 @@ persistent_client_expiration 1h
 
 password_file /mosquitto/config/password_file
 ```
+
+| Configuration | Description |
+| --- | --- |
+| listener |  |
+| allow_anonymous |  |
+| persistence |  |
+| persistence_location |  |
+| autosave_interval |  |
+| queue_qos0_messages |  |
+| max_queued_messages |  |
+| max_inflight_messages |  |
+| connection_messages |  |
+| log_dest |  |
+| persistent_client_expiration |  |
+| password_file |  |
+
+*Reference : https://mosquitto.org/man/mosquitto-conf-5.html*
+
 
 [\[TOP\]](#)
 
