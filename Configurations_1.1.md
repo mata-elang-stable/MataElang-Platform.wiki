@@ -189,18 +189,18 @@ password_file /mosquitto/config/password_file
 
 | Configuration | Description |
 | --- | --- |
-| listener              |  |
-| allow_anonymous       | Boolean value that determines whether clients that connect without providing a username are allowed to connect. If set to false then another means of connection should be created to control authenticated client access. |
-| persistence           |  |
-| persistence_location  |  |
-| autosave_interval     | The number of seconds that mosquitto will wait between each time it saves the in-memory database to disk. If set to 0, the in-memory database will only be saved when mosquitto exits or when receiving the SIGUSR1 signal. Note that this setting only has an effect if persistence is enabled. Defaults to 1800 seconds (30 minutes). |
-| queue_qos0_messages   |  |
-| max_queued_messages   |  |
-| max_inflight_messages |  |
-| connection_messages   | If set to true, the log will include entries when clients connect and disconnect. If set to false, these entries will not appear. |
-| log_dest                     |  |
-| persistent_client_expiration |  |
-| password_file |  |
+| listener                     | Listen for incoming network connection on the specified port. A second optional argument allows the listener to be bound to a specific ip address/hostname. If this variable is used and neither the global bind_address nor port options are used then the default listener will not be started. |
+| allow_anonymous              | Boolean value that determines whether clients that connect without providing a username are allowed to connect. If set to false then another means of connection should be created to control authenticated client access. |
+| persistence                  | If true, connection, subscription and message data will be written to the disk in mosquitto.db at the location dictated by persistence_location. When mosquitto is restarted, it will reload the information stored in mosquitto.db. The data will be written to disk when mosquitto closes and also at periodic intervals as defined by autosave_interval. Writing of the persistence database may also be forced by sending mosquitto the SIGUSR1 signal. If false, the data will be stored in memory only. Defaults to false. |
+| persistence_location         | The path where the persistence database should be stored. If not given, then the current directory is used. |
+| autosave_interval            | The number of seconds that mosquitto will wait between each time it saves the in-memory database to disk. If set to 0, the in-memory database will only be saved when mosquitto exits or when receiving the SIGUSR1 signal. Note that this setting only has an effect if persistence is enabled. Defaults to 1800 seconds (30 minutes). |
+| queue_qos0_messages          | Set to true to queue messages with QoS 0 when a persistent client is disconnected. When bridges topics are configured with QoS level 1 or 2 incoming QoS 0 messages for these topics are also queued. These messages are included in the limit imposed by max_queued_messages. Defaults to false. |
+| max_queued_messages          | The maximum number of QoS 1 or 2 messages to hold in the queue (per client) above those messages that are currently in flight. Defaults to 1000. Set to 0 for no maximum (not recommended). See also the queue_qos0_messages and max_queued_bytes options. |
+| max_inflight_messages        | The maximum number of outgoing QoS 1 or 2 messages that can be in the process of being transmitted simultaneously. This includes messages currently going through handshakes and messages that are being retried. Defaults to 20. Set to 0 for no maximum. If set to 1, this will guarantee in-order delivery of messages. |
+| connection_messages          | If set to true, the log will include entries when clients connect and disconnect. If set to false, these entries will not appear. |
+| log_dest                     | Send log messages to a particular destination. Possible destinations are: stdout stderr syslog topic file dlt. |
+| persistent_client_expiration | This option allows the session of persistent clients (those with clean session set to false) that are not currently connected to be removed if they do not reconnect within a certain time frame. This is a non-standard option in MQTT v3.1. MQTT v3.1.1 and v5.0 allow brokers to remove client sessions. |
+| password_file                | Set the path to a password file. If defined, the contents of the file are used to control client access to the broker. The file can be created using the [mosquitto_passwd](https://mosquitto.org/man/mosquitto_passwd-1.html)(1) utility. If mosquitto is compiled without TLS support (it is recommended that TLS support is included), then the password file should be a text file with each line in the format "username:password", where the colon and password are optional but recommended. If allow_anonymous is set to false, only users defined in this file will be able to connect. Setting allow_anonymous to true when password_fileis defined is valid and could be used with acl_file to have e.g. read only guest/anonymous accounts and defined users that can publish. |
 
 *Reference : https://mosquitto.org/man/mosquitto-conf-5.html*
 
