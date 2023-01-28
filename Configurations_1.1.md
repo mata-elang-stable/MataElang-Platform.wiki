@@ -192,7 +192,7 @@ password_file /mosquitto/config/password_file
 | listener                     | Listen port for incoming network connection. |
 | allow_anonymous              | Boolean value that determines whether clients that connect without providing a username are allowed to connect. If set to false then another means of connection should be created to control authenticated client access. |
 | persistence                  | If true, data will be written to the disk in mosquitto.db.<br />If false, data will be stored in memory only. Defaults to false. |
-| persistence_location         | Path to mosquitto.db. |
+| persistence_location         | Path where mosquitto.db should be stored. |
 | autosave_interval            | The number of seconds that mosquitto will wait between each time it saves the in-memory database to disk. If set to 0, the in-memory database will only be saved when mosquitto exits or when receiving the SIGUSR1 signal. Note that this setting only has an effect if persistence is enabled. Defaults to 1800 seconds (30 minutes). |
 | queue_qos0_messages          | Set to true to queue messages with QoS 0 when a persistent client is disconnected. When bridges topics are configured with QoS level 1 or 2 incoming QoS 0 messages for these topics are also queued. These messages are included in the limit imposed by max_queued_messages. Defaults to false. |
 | max_queued_messages          | The maximum number of QoS 1 or 2 messages to hold in the queue (per client) above those messages that are currently in flight. Defaults to 1000. Set to 0 for no maximum (not recommended). See also the queue_qos0_messages and max_queued_bytes options. |
