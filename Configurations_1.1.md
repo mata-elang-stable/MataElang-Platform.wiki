@@ -189,7 +189,7 @@ password_file /mosquitto/config/password_file
 
 | Configuration | Description |
 | --- | --- |
-| listener                     | Listen for incoming network connection on the specified port. A second optional argument allows the listener to be bound to a specific ip address/hostname. If this variable is used and neither the global bind_address nor port options are used then the default listener will not be started. |
+| listener                     | Listen port for incoming network connection. |
 | allow_anonymous              | Boolean value that determines whether clients that connect without providing a username are allowed to connect. If set to false then another means of connection should be created to control authenticated client access. |
 | persistence                  | If true, connection, subscription and message data will be written to the disk in mosquitto.db at the location dictated by persistence_location. When mosquitto is restarted, it will reload the information stored in mosquitto.db. The data will be written to disk when mosquitto closes and also at periodic intervals as defined by autosave_interval. Writing of the persistence database may also be forced by sending mosquitto the SIGUSR1 signal. If false, the data will be stored in memory only. Defaults to false. |
 | persistence_location         | The path where the persistence database should be stored. If not given, then the current directory is used. |
