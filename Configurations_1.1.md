@@ -162,6 +162,11 @@ services:
       - 1883:1883
 ```
 
+| Configuration | Description |
+| --- | --- |
+| mosquitto.image | Image name of mosquitto. |
+| mosquitto.ports | Exposed host ports and container ports of mosquitto. |
+
 ### ~/mosquitto/mosquitto.conf
 
 ```
@@ -183,6 +188,7 @@ persistent_client_expiration 1h
 password_file /mosquitto/config/password_file
 ```
 
+[\[TOP\]](#)
 
 ---
 
