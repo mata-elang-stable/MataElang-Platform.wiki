@@ -67,7 +67,7 @@ services:
 | MAX_PCAP_FILES        | Maximum retention number of PCAP files. |
 | SENSOR_ID             | ID for identifying the sensor.<br />If no ID is specified, `<machine-id>` is automatically replaced by the contents of `/etc/machine-id`. |
 | MQTT_TOPIC            | MQTT topic.<br />`<sensor-id>` is replaced with content of environment variable `SENSOR_ID`. |
-| SNORT_ALERT_FILE_PATH | The path of the snort alert file. |
+| SNORT_ALERT_FILE_PATH | Path to the snort alert file. |
 
 ### ~/sensor/snort/snort.lua
 
@@ -200,7 +200,7 @@ password_file /mosquitto/config/password_file
 | connection_messages          | If set to true, the log will include entries when clients connect and disconnect. If set to false, these entries will not appear. |
 | log_dest                     | Dstination to send log messages.<br />Possible destinations are: stdout stderr syslog topic file dlt. |
 | persistent_client_expiration | This option allows the session of persistent clients (those with clean session set to false) that are not currently connected to be removed if they do not reconnect within a certain time frame. This is a non-standard option in MQTT v3.1. MQTT v3.1.1 and v5.0 allow brokers to remove client sessions. |
-| password_file                | Set the path to a password file. If defined, the contents of the file are used to control client access to the broker. The file can be created using the [mosquitto_passwd](https://mosquitto.org/man/mosquitto_passwd-1.html)(1) utility. If mosquitto is compiled without TLS support (it is recommended that TLS support is included), then the password file should be a text file with each line in the format "username:password", where the colon and password are optional but recommended. If allow_anonymous is set to false, only users defined in this file will be able to connect. Setting allow_anonymous to true when password_fileis defined is valid and could be used with acl_file to have e.g. read only guest/anonymous accounts and defined users that can publish. |
+| password_file                | Path to a password file. |
 
 *Reference : https://mosquitto.org/man/mosquitto-conf-5.html*
 
