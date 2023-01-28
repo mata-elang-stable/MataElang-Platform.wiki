@@ -139,9 +139,9 @@ iface eth2 inet static
 
 | Configuration | Description |
 | --- | --- | 
-| auto [network interface] | Specify the network interface to be brought up at system boot.<br />The network interface can be found with `ip a` command. |
-| iface [network interface] inet [static/manual] | Define the configuration method of the network interface.<br />`static` is used to allocate a static IP address.<br />`manual` is used to configure with `up/down` commands as shown below. |
-| address [IP address] | Specify the IP address in CIDR format for the interface.<br />One is for the monitoring interface and the other is for the DC side interface.<br />Mata Elang normally uses IP address `0.0.0.0/0` for the monitoring interface. |
+| auto [network interface]                                   | Specify the network interface to be brought up at system boot.<br />The network interface can be found with `ip a` command. |
+| iface [network interface] inet [static/manual]             | Define the configuration method of the network interface.<br />`static` is used to allocate a static IP address.<br />`manual` is used to configure with `up/down` commands as shown below. |
+| address [IP address]                                       | Specify the IP address in CIDR format for the interface.<br />One is for the monitoring interface and the other is for the DC side interface.<br />Mata Elang normally uses IP address `0.0.0.0/0` for the monitoring interface. |
 | [up/down] ip link set [network interface] promisc [on/off] | Enable/Disable promiscuous mode when the interface is up/down.<br />A promiscuous mode makes a network interface pass all incoming traffic and is set on the monitoring interface. |
 
 *Reference : http://manpages.ubuntu.com/manpages/trusty/man5/interfaces.5.html*
@@ -189,16 +189,16 @@ password_file /mosquitto/config/password_file
 
 | Configuration | Description |
 | --- | --- |
-| listener |  |
-| allow_anonymous |  |
-| persistence |  |
-| persistence_location |  |
-| autosave_interval |  |
-| queue_qos0_messages |  |
-| max_queued_messages |  |
+| listener              |  |
+| allow_anonymous       | Boolean value that determines whether clients that connect without providing a username are allowed to connect. If set to false then another means of connection should be created to control authenticated client access. |
+| persistence           |  |
+| persistence_location  |  |
+| autosave_interval     | The number of seconds that mosquitto will wait between each time it saves the in-memory database to disk. If set to 0, the in-memory database will only be saved when mosquitto exits or when receiving the SIGUSR1 signal. Note that this setting only has an effect if persistence is enabled. Defaults to 1800 seconds (30 minutes). |
+| queue_qos0_messages   |  |
+| max_queued_messages   |  |
 | max_inflight_messages |  |
-| connection_messages |  |
-| log_dest |  |
+| connection_messages   | If set to true, the log will include entries when clients connect and disconnect. If set to false, these entries will not appear. |
+| log_dest                     |  |
 | persistent_client_expiration |  |
 | password_file |  |
 
