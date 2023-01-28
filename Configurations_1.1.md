@@ -44,6 +44,7 @@ services:
       - NETWORK_INTERFACE=eth1
 
   snort-parser:
+    image: mataelang/snort3-parser:1.1
     environment:
       - MQTT_HOST=172.16.2.30
       - MQTT_PORT=1883
