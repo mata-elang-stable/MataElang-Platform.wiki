@@ -190,7 +190,7 @@ password_file /mosquitto/config/password_file
 | Configuration | Description |
 | --- | --- |
 | listener                     | Listen port for incoming network connection. |
-| allow_anonymous              | Boolean value that determines whether clients that connect without providing a username are allowed to connect. If set to false then another means of connection should be created to control authenticated client access. |
+| allow_anonymous              | If true and password_file is undefined, the client can connect without authentication.<br />If false, the client must authenticate with a username and password. |
 | persistence                  | If true, data will be written to the disk in mosquitto.db.<br />If false, data will be stored in memory only. Defaults to false. |
 | persistence_location         | Path where mosquitto.db should be stored. |
 | autosave_interval            | Seconds to wait for mosquitto to save the in-memory database to disk.<br />If set to 0, the in-memory database will only be saved when mosquitto exits. |
