@@ -199,7 +199,7 @@ password_file /mosquitto/config/password_file
 | max_inflight_messages        | Maximum number of outgoing messages that can be sent simultaneously. Defaults to 20.<br />Set to 0 for no maximum. If set to 1, this will guarantee in-order delivery of messages. |
 | connection_messages          | If set to true, the log will include entries when clients connect and disconnect. If set to false, these entries will not appear. |
 | log_dest                     | Destination to send log messages.<br />Possible destinations are: stdout stderr syslog topic file dlt. |
-| persistent_client_expiration | This option allows the currently unconnected session to be removed if they do not reconnect within a certain time frame. |
+| persistent_client_expiration | Grace time for removing unconnected sessions. |
 | password_file                | Path to a password file. |
 
 *Reference : https://mosquitto.org/man/mosquitto-conf-5.html*
