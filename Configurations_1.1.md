@@ -194,11 +194,11 @@ password_file /mosquitto/config/password_file
 | persistence                  | If true, data will be written to the disk in mosquitto.db.<br />If false, data will be stored in memory only. Defaults to false. |
 | persistence_location         | Path where mosquitto.db should be stored. |
 | autosave_interval            | Seconds to wait for mosquitto to save the in-memory database to disk.<br />If set to 0, the in-memory database will only be saved when mosquitto exits. |
-| queue_qos0_messages          | Set to true to queue messages with QoS 0 when a persistent client is disconnected. When bridges topics are configured with QoS level 1 or 2 incoming QoS 0 messages for these topics are also queued. These messages are included in the limit imposed by max_queued_messages. Defaults to false. |
-| max_queued_messages          | Maximum number of QoS 1 or 2 messages to hold in the queue Defaults to 1000.<br />Set to 0 for no maximum (not recommended). |
+| queue_qos0_messages          | If true, incoming snort messages are queued. Defaults to false. |
+| max_queued_messages          | Maximum number of messages to hold in the queue. Defaults to 1000.<br />Set to 0 for no maximum (not recommended). |
 | max_inflight_messages        | Maximum number of outgoing QoS 1 or 2 messages that can be in the process of being transmitted simultaneously. This includes messages currently going through handshakes and messages that are being retried. Defaults to 20. Set to 0 for no maximum. If set to 1, this will guarantee in-order delivery of messages. |
 | connection_messages          | If set to true, the log will include entries when clients connect and disconnect. If set to false, these entries will not appear. |
-| log_dest                     | Dstination to send log messages.<br />Possible destinations are: stdout stderr syslog topic file dlt. |
+| log_dest                     | Destination to send log messages.<br />Possible destinations are: stdout stderr syslog topic file dlt. |
 | persistent_client_expiration | This option allows the session of persistent clients (those with clean session set to false) that are not currently connected to be removed if they do not reconnect within a certain time frame. This is a non-standard option in MQTT v3.1. MQTT v3.1.1 and v5.0 allow brokers to remove client sessions. |
 | password_file                | Path to a password file. |
 
