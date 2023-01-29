@@ -1,35 +1,13 @@
 [Back to HOME](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/0.-HOME-_1.1)
 
-- [Time Zone and NTP](#time-zone-and-ntp)
 - [Snort](#snort)
 - [Mosquitto](#mosquitto)
-- [Hadoop](#hadoop)
 - [Kafka](#kafka)
+- [Hadoop](#hadoop)
 - [Spark](#spark)
 - [OpenSearch](#opensearch)
 - [Zabbix](#zabbix)
-
----
-
-## Time Zone and NTP
-
-### /etc/systemd/timesyncd.conf
-
-| Configuration | Value | Description |
-| :--- | :--- | :--- | 
-| NTP | 0.id.pool.ntp.org (for Internet available network) <br>or<br><u>172.20.1.188</u> (for closed network) | Specifies the NTP server. |
-
-*Reference : http://manpages.ubuntu.com/manpages/bionic/man5/timesyncd.conf.5.html*
-
-### /etc/ntp.conf
-
-| Configuration | Value| Description |
-| :--- | :--- | :--- | 
-| restrict [network address] mask [netmask] [options]| restrict <u>172.20.1.0</u> mask <u>255.255.255.0</u> notrap nomodify | Allows the specified network to access NTP server.<br>- notrap: denies control message trap service.<br>- nomodify: responds to time queries, but ignores requests to change the time. |
-| server [NTP server] prefer | server 127.127.1.0 prefer | Specifies the preferred NTP server.<br>127.127.1.0 is a pseudo IP address to refer myself used in NTP. |
-| fudge [clock server] stratum 10 | fudge 127.127.1.0 stratum 10 | Reads the hardware clock of the specified host (usually itself), with stratum set to the 10th lowest priority.<br>If you want to refer to an external NTP server, you can comment it out. |
-
-*Reference : http://manpages.ubuntu.com/manpages/bionic/man5/ntp.conf.5.html*
+- [Time Zone and NTP](#time-zone-and-ntp)
 
 ---
 
@@ -204,10 +182,66 @@ password_file /mosquitto/config/password_file
 
 *Reference : https://mosquitto.org/man/mosquitto-conf-5.html*
 
+[\[TOP\]](#)
+
+---
+
+## Kafka
+
+### ~/kafka/docker-compose.yaml
+
+```
+services:
+  mqtt-source:
+    image: mataelang/kafka-mqtt-source:1.1
+    environment:
+      MQTT_HOST: <MQTT_HOST_IP_OR_NAME (e.g. 172.16.2.30)>
+      MQTT_PORT: 1883
+      MQTT_USERNAME: <MQTT_USERNAME>
+      MQTT_PASSWORD: <MQTT_PASSWORD>
+      MQTT_TOPIC: mataelang/sensor/v3/+
+      KAFKA_BOOSTRAP_SERVERS: kafka:9092
+      KAFKA_PRODUCE_TOPIC: sensor_events
+
+  kafka:
+    image: confluentinc/cp-kafka:7.3.0
+    ports:
+      - target: 9093
+        published: 9093
+        protocol: tcp
+        mode: host
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://<Kafka IP address (e.g. 172.16.2.40)>:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+```
+
+| Configuration | Description |
+| --- | --- |
+| mosquitto.image | Docker image name of mosquitto. |
+| mosquitto.ports | Exposed ports of host and container for mosquitto. |
+
+
+### Setup
+
+| Item| Value |
+| --- | :---: |
+| Mosquitto IP address                     | 172.16.2.30   |
+| Kafka IP address                         | 172.16.2.40   |
+| MQTT_USERNAME                            | (Username defined on Mosquitto) |
+| MQTT_PASSWORD                            | (Password defined on Mosquitto) |
+
+
+*Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
 
 [\[TOP\]](#)
 
 ---
+
 
 ## Hadoop
 
@@ -295,59 +329,6 @@ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
 *Reference: https://hadoop.apache.org/docs/r3.1.4/hadoop-project-dist/hadoop-common/ClusterSetup.html*
 
 *Reference: https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/hdfs-default.xml*
-
-</details>
-
----
-
-## Kafka
-
-### Setup
-
-| Item| Value |
-| --- | :---: |
-| Mosquitto IP address                     | 172.16.2.30   |
-| Kafka IP address                         | 172.16.2.40   |
-| MQTT_USERNAME                            | (Username defined on Mosquitto) |
-| MQTT_PASSWORD                            | (Password defined on Mosquitto) |
-
-### ~/kafka/docker-compose.yaml
-
-<details><summary>Configuration</summary>
-
-```
-  mqtt-source:
-    image: mataelang/kafka-mqtt-source:1.1
-    container_name: mqtt-source
-    environment:
-      MQTT_HOST: <MQTT_HOST_IP_OR_NAME (e.g. 172.16.2.30)>
-      MQTT_PORT: 1883
-      MQTT_USERNAME: <MQTT_USERNAME>
-      MQTT_PASSWORD: <MQTT_PASSWORD>
-      MQTT_TOPIC: mataelang/sensor/v3/+
-      KAFKA_BOOSTRAP_SERVERS: kafka:9092
-      KAFKA_PRODUCE_TOPIC: sensor_events
-
-  kafka:
-    image: confluentinc/cp-kafka:7.3.0
-    depends_on:
-      - zookeeper
-    ports:
-      - target: 9093
-        published: 9093
-        protocol: tcp
-        mode: host
-    environment:
-      KAFKA_BROKER_ID: 1
-      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://<Kafka IP address (e.g. 172.16.2.40)>:9093
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
-      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
-```
-
-*Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
 
 </details>
 
@@ -531,3 +512,25 @@ Hostname=<HOSTNAME_OF_AGENT (e.g. zabbix)>
 ```
 
 </details>
+
+---
+
+## Time Zone and NTP
+
+### /etc/systemd/timesyncd.conf
+
+| Configuration | Value | Description |
+| :--- | :--- | :--- | 
+| NTP | 0.id.pool.ntp.org (for Internet available network) <br>or<br><u>172.20.1.188</u> (for closed network) | Specifies the NTP server. |
+
+*Reference : http://manpages.ubuntu.com/manpages/bionic/man5/timesyncd.conf.5.html*
+
+### /etc/ntp.conf
+
+| Configuration | Value| Description |
+| :--- | :--- | :--- | 
+| restrict [network address] mask [netmask] [options]| restrict <u>172.20.1.0</u> mask <u>255.255.255.0</u> notrap nomodify | Allows the specified network to access NTP server.<br>- notrap: denies control message trap service.<br>- nomodify: responds to time queries, but ignores requests to change the time. |
+| server [NTP server] prefer | server 127.127.1.0 prefer | Specifies the preferred NTP server.<br>127.127.1.0 is a pseudo IP address to refer myself used in NTP. |
+| fudge [clock server] stratum 10 | fudge 127.127.1.0 stratum 10 | Reads the hardware clock of the specified host (usually itself), with stratum set to the 10th lowest priority.<br>If you want to refer to an external NTP server, you can comment it out. |
+
+*Reference : http://manpages.ubuntu.com/manpages/bionic/man5/ntp.conf.5.html*
