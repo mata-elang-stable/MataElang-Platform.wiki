@@ -196,10 +196,10 @@ password_file /mosquitto/config/password_file
 | autosave_interval            | Seconds to wait for mosquitto to save the in-memory database to disk.<br />If set to 0, the in-memory database will only be saved when mosquitto exits. |
 | queue_qos0_messages          | If true, incoming snort messages are queued. Defaults to false. |
 | max_queued_messages          | Maximum number of messages to hold in the queue. Defaults to 1000.<br />Set to 0 for no maximum (not recommended). |
-| max_inflight_messages        | Maximum number of outgoing messages that can be transmitted simultaneously. Defaults to 20.<br />Set to 0 for no maximum. If set to 1, this will guarantee in-order delivery of messages. |
+| max_inflight_messages        | Maximum number of outgoing messages that can be sent simultaneously. Defaults to 20.<br />Set to 0 for no maximum. If set to 1, this will guarantee in-order delivery of messages. |
 | connection_messages          | If set to true, the log will include entries when clients connect and disconnect. If set to false, these entries will not appear. |
 | log_dest                     | Destination to send log messages.<br />Possible destinations are: stdout stderr syslog topic file dlt. |
-| persistent_client_expiration | This option allows the session of persistent clients (those with clean session set to false) that are not currently connected to be removed if they do not reconnect within a certain time frame. This is a non-standard option in MQTT v3.1. MQTT v3.1.1 and v5.0 allow brokers to remove client sessions. |
+| persistent_client_expiration | This option allows the currently unconnected session to be removed if they do not reconnect within a certain time frame. |
 | password_file                | Path to a password file. |
 
 *Reference : https://mosquitto.org/man/mosquitto-conf-5.html*
