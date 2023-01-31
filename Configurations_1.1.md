@@ -451,7 +451,11 @@ log4j.appender.console.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} %-5p %c{
 ### Append to the end of the file.
 vm.max_map_count=262144
 ```
+| Configuration | Description |
+| --- | --- |
+| vm.max_map_count | The maximum number of memory map areas a process may have. |
 
+*Reference : https://opensearch.org/docs/2.4/install-and-configure/install-opensearch/index/*
 </details>
 
 ### ~/opensearch/pipeline.conf
@@ -460,19 +464,51 @@ vm.max_map_count=262144
 
 ```
 input {
-  kafka {
-    bootstrap_servers => "172.17.0.1:9093"
-  }
+   kafka {
+     bootstrap_servers => "172.17.0.1:9093"
+     topics => "event_all_10s"
+   }
+ }
+filter {
+	json {
+		source => "message"
+		remove_field => ["message", "event"]	
+	}
 }
-
-output {
-  opensearch {
-    user => "admin"
-    password => "admin"
-  }
-}
+ output {
+   opensearch {
+     hosts => ["https://opensearch-node1:9200", "https://opensearch-node2:9200"]
+     index => "event-all-10s-%{+YYYY.MM.dd}"
+     user => "admin"
+     password => "admin"
+     ssl => true
+     ssl_certificate_verification => false
+   }
+ }
 ```
+Kafka input plugin
+| Configuration | Description |
+| --- | --- |
+| bootstrap_servers | A list of URLs of Kafka instances to use for establishing the initial connection to the cluster. This list should be in the form of `host1:port1,host2:port2` |
+| topics | A list of topics to subscribe to. Topic can be an array like `["event_all_10s", "event_all"]`.|
 
+Json filter plugin
+| Configuration | Description |
+| --- | --- |
+| source | The field of JSON to be parsed. This is a required setting. There is no default value for this setting. Value type is string.|
+| remove_field | If this filter is successful, remove the fields from this event. Value type is array.|
+
+Opensearch output plugin
+| Configuration | Description |
+| --- | --- |
+| hosts | Sets the host(s) of the remote instance. If given an array it will load balance requests across the hosts specified in the hosts. Value type is uri. Default value is `[//127.0.0.1]`.|
+| index | The index to write events to. Value type is string. |
+| user | Username for authentication. Value type is string. There is no default value for this setting.|
+| password | Password for authentication. Value type is password. There is no default value for this setting.|
+| ssl | Enable SSL/TLS secured communication. Value type is boolean. There is no default value for this setting.|
+| ssl_certificate_verification | Option to validate the server’s certificate. Disabling this severely compromises security. Value type is boolean. Default value is true. |
+
+*Reference : https://www.elastic.co/guide/en/logstash/current/index.html*
 </details>
 
 ### ~/opensearch/docker-compose.yaml
