@@ -356,7 +356,15 @@ SPARK_APP_JAR_PATH=hdfs://172.17.0.1:9000/user/ubuntu/kaspacore/files/kaspacore.
 SPARK_HISTORY_OPTS="-Dspark.history.fs.logDirectory=hdfs://172.17.0.1:9000/user/ubuntu/spark/spark-events"
 ```
 
+| Configuration | Description |
+| --- | --- |
+| SPARK_EVENTLOG_DIR | Directory where Spark events are logged. |
+| SPARK_APP_JAR_PATH | File path where app.properties is added. |
+| SPARK_HISTORY_OPTS | Configuration options for the history server (default: none). |
+| spark.history.fs.logDirectory | For the filesystem history provider, the URL to the directory containing application event logs to load.|
+
 *Reference : https://spark.apache.org/docs/latest/spark-standalone.html*
+*Reference : https://spark.apache.org/docs/3.3.1/monitoring.html*
 
 </details>
 
@@ -378,6 +386,20 @@ SENSOR_STREAM_OUTPUT_TOPIC=sensor_events_with_geoip
 MAXMIND_DB_PATH=hdfs://172.17.0.1:9000/user/ubuntu/kaspacore/files/GeoLite2-City.mmdb
 MAXMIND_DB_FILENAME=GeoLite2-City.mmdb
 ```
+
+| Configuration | Description |
+| --- | --- |
+| SPARK_MASTER | URL(host name and port) of the environment in which the application is to be run. |
+| SPARK_CHECKPOINT_PATH | File path where the system will write all the checkpoint information. |
+| TIMEZONE | TIMEZONE. |
+| KAFKA_BOOTSTRAP_SERVERS | URL(host name and port) of Kafka instances. |
+| KAFKA_INPUT_STARTING_OFFSETS |  |
+| SENSOR_STREAM_INPUT_TOPIC | Name of the topic to be parsed. |
+| SENSOR_STREAM_OUTPUT_TOPIC |　Name of the topic to be subscribed to Kafka after parsing. |
+| MAXMIND_DB_PATH | File path in which  GeoLite2 binary databases is added. |
+| MAXMIND_DB_FILENAME | File name of GeoLite2 binary databases. |
+
+*Reference : https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html*
 
 </details>
 
@@ -404,6 +426,23 @@ spark.master=spark://spark-master:7077
 spark.eventLog.enabled=true
 ```
 
+| Configuration | Description |
+| --- | --- |
+| spark.worker.cleanup.enabled | Enable periodic cleanup of worker or application directories.  |
+| spark.worker.cleanup.interval | Controls the interval, in seconds, at which the worker cleans up old application work dirs on the local machine. |
+| spark.worker.cleanup.appDataTtl | The number of seconds to retain application work directories on each worker. |
+| spark.history.ui.port | The port to which the web interface of the history server binds. |
+| spark.history.retainedApplications | 	The number of applications to retain UI data for in the cache.  |
+| spark.history.fs.update.interval | The period at which the filesystem history provider checks for new or updated logs in the log directory. |
+| spark.history.fs.cleaner.enabled | Specifies whether the History Server should periodically clean up event logs from storage. |
+| spark.history.fs.cleaner.interval | How often the filesystem job history cleaner checks for files to delete.  |
+| spark.history.fs.cleaner.maxAge | History files older than this will be deleted when the filesystem history cleaner runs. |
+| spark.master | URL(host name and port) of the environment in which the application is to be run. |
+| spark.eventLog.enabled | Specifies whether to log Spark events. |
+
+*Reference : https://spark.apache.org/docs/latest/spark-standalone.html*
+*Reference : https://spark.apache.org/docs/latest/monitoring.html*
+
 </details>
 
 ### ~/spark/conf/log4j.properties
@@ -428,6 +467,15 @@ log4j.appender.console.layout=org.apache.log4j.PatternLayout
 # use a simple message format
 log4j.appender.console.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n
 ```
+
+| Configuration | Description |
+| --- | --- |
+| log4j.rootLogger | Level of log output and where it will be output. |
+| log4j.appender.console | Specify the appender class. |
+| log4j.appender.console.layout | Specify the layout class. |
+| log4j.appender.console.layout.ConversionPattern | Specify the layout pattern. See [here](https://logging.apache.org/log4j/2.x/manual/layouts.html) for detail. |
+
+*Reference : https://logging.apache.org/log4j/2.x/*
 
 </details>
 
