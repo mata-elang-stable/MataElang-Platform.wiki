@@ -320,6 +320,7 @@ zookeeper
 | ZOOKEEPER_TICK_TIME | This is used to do heartbeats and the minimum session timeout will be twice the tickTime[ms]. |
 
 *Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
+
 *Reference : https://betterprogramming.pub/kafka-docker-run-multiple-kafka-brokers-and-zookeeper-services-in-docker-3ab287056fd5*
 
 kafka
@@ -335,8 +336,10 @@ kafka
 | KAFKA_LOG_RETENTION_BYTES | This configuration controls the maximum size a partition can grow to before we will discard old log segments to free up space. |
 | KAFKA_LOG_RETENTION_MS | This configuration controls the maximum time we will retain a log before we will discard old log segments to free up space. If set to -1, no time limit is applied. |
 
-*Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.htmlhttps://kafka.apache.org/documentation/#brokerconfigs*
-*Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.htmlhttps://docs.confluent.io/platform/current/installation/configuration/topic-configs.html*
+*Reference : https://kafka.apache.org/documentation/#brokerconfigs*
+
+*Reference : https://docs.confluent.io/platform/current/installation/configuration/topic-configs.html*
+
 *Reference : https://docs.confluent.io/platform/current/kafka/multi-node.html#configure-multi-node-environment*
 
 control-center
