@@ -408,10 +408,10 @@ MAXMIND_DB_FILENAME=GeoLite2-City.mmdb
 | SPARK_MASTER | URL(host name and port) of the environment in which the application is to be run. |
 | SPARK_CHECKPOINT_PATH | File path where the system will write all the checkpoint information. |
 | TIMEZONE | TIMEZONE. |
-| KAFKA_BOOTSTRAP_SERVERS | URL(host name and port) of Kafka instances. |
+| KAFKA_BOOTSTRAP_SERVERS | Host name and port of Kafka instances. |
 | KAFKA_INPUT_STARTING_OFFSETS |  |
 | SENSOR_STREAM_INPUT_TOPIC | Name of the topic to be parsed. |
-| SENSOR_STREAM_OUTPUT_TOPIC |　Name of the topic to be subscribed to Kafka after parsing. |
+| SENSOR_STREAM_OUTPUT_TOPIC | Name of the topic to be subscribed to Kafka after parsing. |
 | MAXMIND_DB_PATH | File path in which  GeoLite2 binary databases is added. |
 | MAXMIND_DB_FILENAME | File name of GeoLite2 binary databases. |
 
