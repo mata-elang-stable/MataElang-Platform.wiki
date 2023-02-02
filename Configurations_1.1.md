@@ -290,8 +290,17 @@ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
     <name>fs.defaultFS</name>
     <value>hdfs://172.17.0.1:9000</value>
   </property>
+  <property>
+    <name>io.file.buffre.size</name>
+    <value>65536</value>
+  </property>
 </configuration>
 ```
+
+| Parameter | Description |
+| --- | --- |
+| fs.defaultFS | URI of NameNode(hdfs://host:port/). |
+| io.file.buffer.size | Size of read/write buffer used in SequenceFiles. |
 
 *Reference: https://hadoop.apache.org/docs/r3.1.4/hadoop-project-dist/hadoop-common/ClusterSetup.html*
 
@@ -325,6 +334,13 @@ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
   </property>
 </configuration>
 ```
+
+| Parameter | Description |
+| --- | --- |
+| dfs.namenode.name.dir | Path on the local filesystem where the NameNode stores the namespace and transactions logs persistently. |
+| dfs.datanode.data.dir | Comma separated list of paths on the local filesystem of a DataNode where it should store its blocks. |
+| dfs.replication | Default block replication. The actual number of replications can be specified when the file is created. |
+| dfs.namenode.rpc-bind-host | 	The actual address the RPC server will bind to. If this optional address is set, it overrides only the hostname portion of dfs.namenode.rpc-address. |
 
 *Reference: https://hadoop.apache.org/docs/r3.1.4/hadoop-project-dist/hadoop-common/ClusterSetup.html*
 
