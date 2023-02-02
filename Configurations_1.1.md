@@ -188,43 +188,6 @@ password_file /mosquitto/config/password_file
 
 ## Kafka
 
-### ~/kafka/docker-compose.yaml
-
-```
-services:
-  mqtt-source:
-    image: mataelang/kafka-mqtt-source:1.1
-    environment:
-      MQTT_HOST: <MQTT_HOST_IP_OR_NAME (e.g. 172.16.2.30)>
-      MQTT_PORT: 1883
-      MQTT_USERNAME: <MQTT_USERNAME>
-      MQTT_PASSWORD: <MQTT_PASSWORD>
-      MQTT_TOPIC: mataelang/sensor/v3/+
-      KAFKA_BOOSTRAP_SERVERS: kafka:9092
-      KAFKA_PRODUCE_TOPIC: sensor_events
-
-  kafka:
-    image: confluentinc/cp-kafka:7.3.0
-    ports:
-      - target: 9093
-        published: 9093
-        protocol: tcp
-        mode: host
-    environment:
-      KAFKA_BROKER_ID: 1
-      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://<Kafka IP address (e.g. 172.16.2.40)>:9093
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
-      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
-```
-
-| Configuration | Description |
-| --- | --- |
-| mosquitto.image | Docker image name of mosquitto. |
-| mosquitto.ports | Exposed ports of host and container for mosquitto. |
-
 
 ### Setup
 
@@ -236,9 +199,159 @@ services:
 | MQTT_PASSWORD                            | (Password defined on Mosquitto) |
 
 
+
+### ~/kafka/docker-compose.yaml
+
+<details><summary>Configuration</summary>
+
+
+```
+services:
+  mqtt-source:
+    image: mataelang/kafka-mqtt-source:1.1
+    container_name: mqtt-source
+    environment:
+      MQTT_HOST: 172.17.0.1
+      MQTT_PORT: 1883
+      MQTT_USERNAME: mataelang
+      MQTT_PASSWORD: mataelang
+      MQTT_TOPIC: mataelang/sensor/v3/+
+      KAFKA_BOOSTRAP_SERVERS: kafka:9092
+      KAFKA_PRODUCE_TOPIC: sensor_events
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 64M
+        reservations:
+          cpus: '0.25'
+          memory: 32M
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.3.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    volumes:
+      - zookeeper_data:/var/lib/zookeeper/data
+      - zookeeper_log:/var/lib/zookeeper/log
+    deploy:
+      mode: replicated
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+  kafka:
+    image: confluentinc/cp-kafka:7.3.0
+    depends_on:
+      - zookeeper
+    ports:
+      - target: 9093
+        published: 9093
+        protocol: tcp
+        mode: host
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://172.17.0.1:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_LOG_RETENTION_BYTES: 536870912 # 512MB
+      KAFKA_LOG_RETENTION_MS: 86400000 # 1 day
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    deploy:
+      mode: replicated
+      replicas: 1
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 2G
+        reservations:
+          cpus: '0.25'
+          memory: 1G
+
+  control-center:
+    image: provectuslabs/kafka-ui
+    container_name: control-center
+    depends_on:
+      - zookeeper
+      - kafka
+      - mqtt-source
+    ports:
+      - "9021:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: MataElangKafkaCluster
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+      KAFKA_CLUSTERS_0_ZOOKEEPER: zookeeper:2181
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 768M
+        reservations:
+          cpus: '0.25'
+          memory: 384M
+```
+kafka-mqtt
+| Configuration | Description |
+| --- | --- |
+| MQTT_HOST | Host name of MQTT server. |
+| MQTT_PORT | Port number of MQTT server. |
+| MQTT_USERNAME| Username for MQTT authentication. |
+| MQTT_PASSWORD | Password for MQTT authentication. |
+| MQTT_TOPIC | MQTT topic.<br />`<sensor-id>` is replaced with content of environment variable `SENSOR_ID`.  |
+| KAFKA_BOOSTRAP_SERVERS | Host name and port of kafka instances. |
+| KAFKA_PRODUCE_TOPIC | Name of topic of messages to be queued in kadfa. |
+
+zookeeper
+| Configuration | Description |
+| --- | --- |
+| ZOOKEEPER_CLIENT_PORT | Port number for connections by clients. |
+| ZOOKEEPER_TICK_TIME | This is used to do heartbeats and the minimum session timeout will be twice the tickTime[ms]. |
+
 *Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.html*
+*Reference : https://betterprogramming.pub/kafka-docker-run-multiple-kafka-brokers-and-zookeeper-services-in-docker-3ab287056fd5*
+
+kafka
+| Configuration | Description |
+| --- | --- |
+| KAFKA_BROKER_ID | ID of this kafka instance. |
+| KAFKA_ZOOKEEPER_CONNECT | Host name and port number of zookeeper. |
+| KAFKA_LISTENER_SECURITY_PROTOCOL_MAP| Defines key/value pairs for the security protocol to use, per listener name. |
+| KAFKA_ADVERTISED_LISTENERS | A comma-separated list of listeners with their the host/IP and port. This is the metadata that is passed back to clients. |
+| KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR | The number of the replication factor of the topic used to store the consumers offset. |
+| KAFKA_TRANSACTION_STATE_LOG_MIN_ISR | The minimum number of replicas that must acknowledge a write for the write to be considered successful.  |
+| KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR | The replication factor for the transaction topic. Internal topic creation will fail until the cluster size meets this replication factor requirement. |
+| KAFKA_LOG_RETENTION_BYTES | This configuration controls the maximum size a partition can grow to before we will discard old log segments to free up space. |
+| KAFKA_LOG_RETENTION_MS | This configuration controls the maximum time we will retain a log before we will discard old log segments to free up space. If set to -1, no time limit is applied. |
+
+*Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.htmlhttps://kafka.apache.org/documentation/#brokerconfigs*
+*Reference : https://docs.confluent.io/platform/current/installation/docker/config-reference.htmlhttps://docs.confluent.io/platform/current/installation/configuration/topic-configs.html*
+*Reference : https://docs.confluent.io/platform/current/kafka/multi-node.html#configure-multi-node-environment*
+
+control-center
+| Configuration | Description |
+| --- | --- |
+| KAFKA_CLUSTERS_0_NAME | Cluster name. |
+| KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS | Host name and port of boostrap server where to connect. |
+| KAFKA_CLUSTERS_0_ZOOKEEPER | Host name and port of zookeeper where to connect. |
+
+*Reference : https://github.com/provectus/kafka-ui*
+</details>
+
 
 [\[TOP\]](#)
+
 
 ---
 
