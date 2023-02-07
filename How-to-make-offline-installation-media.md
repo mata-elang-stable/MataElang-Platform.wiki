@@ -28,9 +28,12 @@ After adding user to Docker group, re-login with the account.
 git clone https://github.com/mata-elang-stable/me-ansible-playbook
 ```
 ### Download required files
+As links in download.sh may be expired, make sure that all components have been downloaded.
 ```
 cd me-ansible-playbook
 bash download.sh
+cd files
+ls -l
 ```
 ### Update docker images and kaspacore (if necessary)
 If you want to use latest or specific version docker image, you can get it and overwrite existing one under `me-ansible-playbook/files/docker_images/`. The following code is an example of exporting latest snort-base docker image.
