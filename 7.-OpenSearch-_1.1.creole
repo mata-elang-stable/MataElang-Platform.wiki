@@ -260,29 +260,27 @@ curl -u admin:admin -k -X GET https://localhost:9200/event-all-10s-*/_search?pre
  -H 'Content-Type: application/json' -d'
 {
   "query": {
-    "bool" : {
-      "must" : [
-        {
-          "range": {
-            "@timestamp": {
-              "gte": "2023-02-07T11:04:40+07:00",
-              "lt": "2023-02-07T11:05:00+07:00"
-            }
-          }
-        }, {
-          "term": {
-            "rule.keyword": "116:281:1"
-          }
-        }, {
-          "term": {
-            "src_addr.keyword": "104.26.10.101"
-          }
-        }, {
-          "term": {
-            "dst_addr.keyword": "153.242.161.133"
+    "bool": {
+      "must" : [{
+        "range": {
+          "@timestamp": {
+            "gte": "2023-02-07T11:04:00+07:00",
+            "lt": "2023-02-07T11:05:00+07:00"
           }
         }
-      ]
+      }, {
+        "term": {
+          "rule.keyword": "116:281:1"
+        }
+      }, {
+        "term": {
+          "src_addr.keyword": "104.26.10.101"
+        }
+      }, {
+        "term": {
+          "dst_addr.keyword": "153.242.161.133"
+        }
+      }]
     }
   },
   "_source": [
@@ -333,7 +331,8 @@ NODE_TLS_REJECT_UNAUTHORIZED=0 elasticdump\
 curl -u admin:admin -k -X DELETE https://localhost:9200/event-all-10s-2023.01.*
 
 # Delete data by query that "rule" matches "116:281:1"
-curl -u admin:admin -k -X POST https://localhost:9200/event-all-10s-*/_delete_by_query -H 'Content-Type: application/json' -d'
+curl -u admin:admin -k -X POST https://localhost:9200/event-all-10s-*/_delete_by_query\
+ -H 'Content-Type: application/json' -d'
 {
   "query": {
     "term": {
@@ -341,7 +340,6 @@ curl -u admin:admin -k -X POST https://localhost:9200/event-all-10s-*/_delete_by
     }
   }
 }'
-
 ```
 
 
