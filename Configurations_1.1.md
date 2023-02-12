@@ -99,6 +99,16 @@ oinkcode = <your-oinkcode>
 
 *Reference : [What is an oinkcode?](https://www.snort.org/oinkcodes); [How to find your oinkcode.](https://snort.org/documents/how-to-find-and-use-your-oinkcode)*
 
+### ~/sensor/Dockerfile
+
+```
+FROM mataelang/snort-base:3.1.47.0
+```
+
+| Configuration | Description |
+| --- | --- |
+| FROM | Image name of snort-base. |
+
 ### /etc/network/interfaces
 
 ```
