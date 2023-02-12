@@ -105,9 +105,9 @@ oinkcode = <your-oinkcode>
 FROM mataelang/snort-base:3.1.47.0
 ```
 
-| Configuration | Description |
+| Instruction | Description |
 | --- | --- |
-| FROM | Image name of snort-base. |
+| FROM | Set Snort base image name. |
 
 ### /etc/network/interfaces
 
@@ -125,7 +125,7 @@ iface eth2 inet static
   address 172.16.2.10/24
 ```
 
-| Configuration | Description |
+| Instruction | Description |
 | --- | --- | 
 | auto [network interface]                                   | Specify the network interface to be brought up at system boot.<br />The network interface can be found with `ip a` command. |
 | iface [network interface] inet [static/manual]             | Define the configuration method of the network interface.<br />`static` is used to allocate a static IP address.<br />`manual` is used to configure with `up/down` commands as shown below. |
