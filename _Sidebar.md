@@ -31,3 +31,4 @@
 
 - [Operation Procedures](https://github.com/mata-elang-stable/mataelang-platform/wiki/operation-procedures)
 - [Troubleshooting](https://github.com/mata-elang-stable/mataelang-platform/wiki/troubleshooting)
+- [OpenSearch User Management](https://github.com/mata-elang-stable/MataElang-Platform/wiki/OpenSearch-User-Account-Management)
