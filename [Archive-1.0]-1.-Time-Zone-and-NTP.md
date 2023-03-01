@@ -1,4 +1,4 @@
-[Back to HOME](https://github.com/mata-elang-stable/mataelang-platform/wiki)
+[Back to HOME](/mata-elang-stable/mataelang-platform/wiki/%5barchive-1.0%5d-1.-time-zone-and-ntp)
 
 - [Time Synchronization](#time-synchronization)
 - [Setup NTP Clients](#setup-ntp-client)
@@ -159,8 +159,6 @@ ntpq -p
 *LOCAL(0)        .LOCL.          10 l   19   64    1    0.000    0.000   0.000
 ```
 
-
 ##
 
-
-[Back to HOME](https://github.com/mata-elang-stable/mataelang-platform/wiki)
+[Back to HOME](/mata-elang-stable/mataelang-platform/wiki)
