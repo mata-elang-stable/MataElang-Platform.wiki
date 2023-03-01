@@ -127,4 +127,4 @@ Please refer to [our wiki](/mata-elang-stable/mataelang-platform/wiki/zabbix) fo
 
 ### Reboot and startup
 
-Reboot machine and start each component in the [following order](https://github.com/mata-elang-stable/MataElang-Platform/wiki/Operation-Procedures_1.1).
+Reboot machine and start each component in the [following order](/mata-elang-stable/mataelang-platform/wiki/operation-procedures).
