@@ -1,4 +1,4 @@
-[Back to HOME](https://github.com/mata-elang-stable/mataelang-platform/wiki)
+[Back to HOME](/mata-elang-stable/mataelang-platform/wiki/%5barchive-1.0%5d-0.-home)
 
 - [Prerequisite](#prerequisite)
 - [Configure Promiscuous Mode](#configure-promiscuous-mode)
@@ -10,7 +10,7 @@
 ## Prerequisite
 
 - [x] Ubuntu 18.04.6 LTS installed and updated by `sudo apt update && sudo apt -y upgrade` command.
-- [x] [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) already set.
+- [x] [Time Zone and NTP](/mata-elang-stable/mataelang-platform/wiki/%5barchive-1.0%5d-1.-time-zone-and-ntp) already set.
 - [x] [Docker 20.10.11 or later](https://docs.docker.com/engine/install/ubuntu/) installed and ready.
 
 ## Configure Promiscuous Mode
