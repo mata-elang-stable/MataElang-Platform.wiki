@@ -1,6 +1,9 @@
 # Preparation
+
 ### Working PC
+
 Prepare Ubuntu with the following packages.
+
 - Python (3.8 or later)
 - Ansible (2.13 or later)
 - sshpass
@@ -13,20 +16,28 @@ export PATH=$PATH:$HOME/.local/bin
 pip install ansible
 sudo apt -y install sshpass
 ```
+
 ### Install media
-If you don’t have an install media yet, see [this page](https://github.com/mata-elang-stable/MataElang-Platform/wiki/How-to-make-offline-installation-media).
+
+If you don’t have an install media yet, see [this page](/mata-elang-stable/mataelang-platform/wiki/how-to-make-offline-installation-media).
 
 ### Get GeoLite2
-Download GeoLite2-City.mmdb. For details about how to download GeoLite2, see [this page](https://github.com/mata-elang-stable/MataElang-Platform/wiki/4.-Hadoop-_1.1#2-download-geolite2).
 
- 
+Download GeoLite2-City.mmdb. For details about how to download GeoLite2, see [this page](/mata-elang-stable/mataelang-platform/wiki/hadoop#2-download-geolite2).
+
+
 # Offline installation
+
 ### Get offline installer
+
 Copy files to `/home/USERNAME/me-ansible-playbook` from your offline installation media. 
+
 ### Deploy GeoLite2
+
 Copy GeoLite2-City.mmdb to `me-ansible-playbook/files/GeoLite2-City.mmdb`.
 
 ### Edit inventory
+
 Copy the `me-ansible-playbook/inventory.example` to ` me-ansible-playbook/inventory`. This file defines the grouping for each hostname that going to installed with ansible automation. Edit ansible_ssh_user, ansible_ssh_password, ansible_become_password, IP addresses, sensor_network_interface and sensor_home_net.
 This is an example for the inventory file.
 * Sensor node
@@ -82,6 +93,7 @@ force=True
 ```
 
 ### Copy SSH key to target node
+
 Generate ssh-key on control node and copy public key.
 This command should be executed on the control node.
 ```
@@ -96,16 +108,23 @@ nano ~/.ssh/authorized_keys
 ```
 
 ### Start ansible process
+
 ```
 cd me-ansible-playbook
 ansible-playbook -i inventory site.yaml
 ```
 ### Set promiscuous mode (if necessary)
-Please refer to [our wiki](https://github.com/mata-elang-stable/MataElang-Platform/wiki/2.-Snort-_1.1) for detail.
+
+Please refer to [our wiki](/mata-elang-stable/mataelang-platform/wiki/snort) for detail.
+
 ### Build a local NTP Server (if necessary)
-Please refer to [our wiki](https://github.com/mata-elang-stable/MataElang-Platform/wiki/1.-Time-Zone-and-NTP-_1.1) for detail.
+
+Please refer to [our wiki](/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) for detail.
+
 ### Install Zabbix
-Please refer to [our wiki](https://github.com/mata-elang-stable/MataElang-Platform/wiki/8.-Zabbix-_1.1) for detail.
+
+Please refer to [our wiki](/mata-elang-stable/mataelang-platform/wiki/zabbix) for detail.
 
 ### Reboot and startup
+
 Reboot machine and start each component in the [following order](https://github.com/mata-elang-stable/MataElang-Platform/wiki/Operation-Procedures_1.1).
