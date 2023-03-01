@@ -48,4 +48,4 @@ mosquitto_sub -h localhost -t snoqttv5 -v
 
 ## 
 
-[Next Step >>](/mataelang-platform/wiki/%5barchive-1.0%5d-4.-cassandra)
+[Next Step >>](/mata-elang-stable/mataelang-platform/wiki/%5barchive-1.0%5d-4.-cassandra)
