@@ -1,4 +1,4 @@
-[Back to HOME](https://github.com/mata-elang-stable/mataelang-platform/wiki)
+[Back to HOME](/mata-elang-stable/mataelang-platform/wiki/%5barchive-1.0%5d-0.-home)
 
 - [Prerequisite](#prerequisite)
 - [Install Java](#install-java)
@@ -16,7 +16,7 @@
 ## Prerequisite
 
 - [x] Ubuntu 18.04.6 LTS installed and updated by `sudo apt update && sudo apt -y upgrade` command.
-- [x] [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) already set.
+- [x] [Time Zone and NTP](/mata-elang-stable/mataelang-platform/wiki/%5barchive-1.0%5d-1.-time-zone-and-ntp) already set.
 
 ## Install Java
 
@@ -299,4 +299,4 @@ spark-submit --master spark://localhost:7077 --class me.mamotis.kaspacore.jobs.D
 
 ##
   
-[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/elk-dashboard)
+[Next Step >>](/mata-elang-stable/mataelang-platform/wiki/%5barchive-1.0%5d-8.-elk-dashboard)
