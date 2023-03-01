@@ -1,4 +1,4 @@
-[Back to HOME](https://github.com/Mata-Elang-Stable/MataElang-Platform/wiki/0.-HOME-_1.1)
+[Back to HOME](/mata-elang-stable/mataelang-platform/wiki/home)
 
 - [Prerequisite](#prerequisite)
 - [Setup Spark](#setup-spark)
@@ -26,7 +26,7 @@
 sudo apt update && sudo apt -y upgrade
 ```
 
-✅ [Time Zone and NTP](/mata-elang-stable/mataelang-platform/wiki/1.-time-zone-and-ntp-_1.1) already set.
+✅ [Time Zone and NTP](/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) already set.
 
 ✅ Docker 20.10 or later installed with the following command.
 
@@ -441,7 +441,6 @@ cat /etc/os-release
 </p>
 </details>
 
-
 ##
   
-[Next Step >>](https://github.com/mata-elang-stable/mataElang-platform/wiki/7.-OpenSearch-_1.1)
+[Next Step >>](/mata-elang-stable/mataElang-platform/wiki/opensearch)
