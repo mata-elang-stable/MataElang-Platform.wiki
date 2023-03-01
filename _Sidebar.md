@@ -16,12 +16,11 @@
 ### Defense Center
 
 3. [Mosquitto](https://github.com/mata-elang-stable/mataelang-platform/wiki/mosquitto)
-4. [Cassandra](https://github.com/mata-elang-stable/mataelang-platform/wiki/cassandra)
-5. [Hadoop](https://github.com/mata-elang-stable/mataelang-platform/wiki/hadoop)
-6. [Kafka](https://github.com/mata-elang-stable/mataelang-platform/wiki/kafka)
-7. [Spark & KaspaCore](https://github.com/mata-elang-stable/mataelang-platform/wiki/spark-&-kaspacore)
-8. [ELK Dashboard](https://github.com/mata-elang-stable/mataelang-platform/wiki/elk-dashboard)
-9. [Zabbix](https://github.com/mata-elang-stable/mataelang-platform/wiki/zabbix)
+4. [Hadoop](https://github.com/mata-elang-stable/mataelang-platform/wiki/hadoop)
+5. [Kafka](https://github.com/mata-elang-stable/mataelang-platform/wiki/kafka)
+6. [Spark & KaspaCore](https://github.com/mata-elang-stable/mataelang-platform/wiki/spark-&-kaspacore)
+7. [ELK Dashboard](https://github.com/mata-elang-stable/mataelang-platform/wiki/elk-dashboard)
+8. [Zabbix](https://github.com/mata-elang-stable/mataelang-platform/wiki/zabbix)
 
 ## Configurations
 
