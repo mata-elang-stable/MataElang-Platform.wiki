@@ -1,4 +1,4 @@
-[Back to HOME](/Mata-Elang-Stable/MataElang-Platform/wiki/0.-HOME-_1.1)
+[Back to HOME](/mata-elang-stable/mataelang-platform/wiki/home)
 
 **We use Zabbix as a monitoring system for Mata Elang.**
 
@@ -30,7 +30,7 @@
 sudo apt update && sudo apt -y upgrade
 ```
 
-✅ [Time Zone and NTP](/mata-elang-stable/mataelang-platform/wiki/1.-time-zone-and-ntp-_1.1) already set.
+✅ [Time Zone and NTP](/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) already set.
 
 ✅ Docker 20.10 or later installed with the following command.
 
@@ -449,7 +449,6 @@ cat /etc/os-release
 </p>
 </details>
 
-
 ## 
 
-[Back to HOME](/Mata-Elang-Stable/MataElang-Platform/wiki/0.-HOME-_1.1)
+[Back to HOME](/mata-elang-stable/mataelang-platform/wiki/home)
