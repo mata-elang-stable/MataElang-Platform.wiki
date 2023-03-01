@@ -1,4 +1,4 @@
-[Back to HOME](/Mata-Elang-Stable/MataElang-Platform/wiki/0.-HOME-_1.1)
+[Back to HOME](/Mata-Elang-Stable/MataElang-Platform/wiki/home)
 
 ### Time is of great importance.
 
