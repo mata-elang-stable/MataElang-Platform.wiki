@@ -486,7 +486,6 @@ cat /etc/os-release
 </p>
 </details>
 
-
 ##
 
 [Next Step >>](/mata-elang-stable/mataelang-platform/wiki/mosquitto)
