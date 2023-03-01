@@ -434,4 +434,4 @@ cat /etc/os-release
 
 ##
 
-[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/kafka)
+[Next Step >>](/mata-elang-stable/mataelang-platform/wiki/kafka)
