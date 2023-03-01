@@ -289,4 +289,4 @@ cat /etc/os-release
 
 ## 
 
-[Next Step >>](https://github.com/mata-elang-stable/mataElang-platform/wiki/spark-&-kaspacore)
+[Next Step >>](/mata-elang-stable/mataElang-platform/wiki/spark-&-kaspacore)
