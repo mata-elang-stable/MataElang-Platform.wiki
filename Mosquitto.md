@@ -251,4 +251,4 @@ sudo docker compose up -d
 
 ## 
 
-[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/4.-hadoop-_1.1)
+[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/hadoop)
