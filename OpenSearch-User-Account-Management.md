@@ -1,4 +1,4 @@
-# Create User From Dashboard
+# Create User
 
 1. Choose Security, Internal Users, and Create internal user.
 2. Provide a username and password. The security plugin automatically hashes the password and stores it in the .opendistro_security index.
@@ -6,7 +6,7 @@
 Attributes are optional user properties that you can use for variable substitution in index permissions or document-level security.
 4. Choose Submit.
 
-# Create Role From Dashboard
+# Create Role
 
 1. Choose Security, Roles, and Create role.
 2. Provide a name for the role.
@@ -14,14 +14,14 @@ Attributes are optional user properties that you can use for variable substituti
 For example, you might give a role no cluster permissions, read permissions to two indices, unlimited permissions to a third index, and read permissions to the analysts tenant.
 4. Choose Submit.
 
-# Map User for Role From Dashboard
+# Map User for Role
 
 1. Choose Security, Roles, and a role.
 2. Choose the Mapped users tab and Manage mapping.
 3. Specify users or external identities (also known as backend roles).
 4. Choose Map.
 
-# Predefined roles
+# Predefined Roles
 
 The security plugin includes several predefined roles that serve as useful defaults.
 
@@ -53,7 +53,7 @@ index_management_full_access | Grants full permissions to all index management a
 
 The following examples show how you might set up a read-only and a bulk access role.
 
-## Set up a read-only user in OpenSearch Dashboards
+## Set up a read-only user
 
 Create a new read_only_index role:
 
