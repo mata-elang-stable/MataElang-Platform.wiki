@@ -249,6 +249,9 @@ Restart mosquitto service with the following command
 sudo docker compose up -d
 ```
 
+</p>
+</details>
+
 ## 
 
 [Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/hadoop)
