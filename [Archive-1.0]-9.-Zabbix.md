@@ -1,4 +1,4 @@
-[Back to HOME](https://github.com/mata-elang-stable/mataelang-platform/wiki)
+[Back to HOME](/mata-elang-stable/mataelang-platform/wiki/%5barchive-1.0%5d-0.-home)
 
 We use Zabbix as a monitoring system for Mata Elang. 
 
@@ -8,9 +8,9 @@ https://www.zabbix.com/download?zabbix=6.0&os_distribution=ubuntu&os_version=18.
 ## Prerequisite
 
 - [x] Ubuntu 18.04.6 LTS installed and updated by `sudo apt update && sudo apt -y upgrade` command.
-- [x] [Time Zone and NTP](https://github.com/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) already set.
+- [x] [Time Zone and NTP](/mata-elang-stable/mataelang-platform/wiki/%5barchive-1.0%5d-1.-time-zone-and-ntp) already set.
 
-## Installation Procedure of Each Components
+## Installation Procedure of Each Component
 
 - [A. Zabbix Server](#a-zabbix-server)
   - [Install MariaDB for Zabbix Server](#install-mariadb-for-zabbix-server)
@@ -278,4 +278,4 @@ Please refer [Zabbix Notifications & Automatic actions](https://www.zabbix.com/n
 
 ##
 
-[Back to HOME](https://github.com/mata-elang-stable/mataelang-platform/wiki)
+[Back to HOME](/mata-elang-stable/mataelang-platform/wiki/%5barchive-1.0%5d-0.-home)
