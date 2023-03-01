@@ -1,4 +1,4 @@
-[Back to HOME](/Mata-Elang-Stable/MataElang-Platform/wiki/0.-HOME-_1.1)
+[Back to HOME](/mata-elang-stable/mataelang-platform/wiki/home)
 
 - [Prerequisite](#prerequisite)
 - [Setup Mosquitto](#setup-mosquitto)
