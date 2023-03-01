@@ -102,4 +102,4 @@ systemctl status mataelang-snort
 
 ##
 
-[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/mosquitto)
+[Next Step >>](/mata-elang-stable/mataelang-platform/wiki/%5barchive-1.0%5d-3.-mosquitto)
