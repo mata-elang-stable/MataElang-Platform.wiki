@@ -1,4 +1,4 @@
-[Back to HOME](/Mata-Elang-Stable/MataElang-Platform/wiki/home)
+[Back to HOME](/mata-elang-stable/mataelang-platform/wiki/home)
 
 ### Time is of great importance.
 
@@ -265,4 +265,5 @@ ntpq -p
 
 ##
 
-[Back to HOME](/Mata-Elang-Stable/MataElang-Platform/wiki/home)
+[Back to HOME](/mata-elang-stable/mataelang-platform/wiki/home)
+
