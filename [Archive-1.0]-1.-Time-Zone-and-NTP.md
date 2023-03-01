@@ -162,4 +162,3 @@ ntpq -p
 ##
 
 [Back to HOME](/mata-elang-stable/mataelang-platform/wiki/%5barchive-1.0%5d-0.-home)
-
