@@ -266,4 +266,3 @@ ntpq -p
 ##
 
 [Back to HOME](/mata-elang-stable/mataelang-platform/wiki/home)
-
