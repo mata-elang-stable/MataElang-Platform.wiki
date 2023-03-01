@@ -265,4 +265,4 @@ ntpq -p
 
 ##
 
-[Next Step >>](https://github.com/mata-elang-stable/mataelang-platform/wiki/2.-snort-_1.1)
+[Back to HOME](/Mata-Elang-Stable/MataElang-Platform/wiki/home)
