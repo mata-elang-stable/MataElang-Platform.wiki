@@ -15,37 +15,32 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 
 #### All Servers
 
-1. [Time Zone and NTP 1.1](/mata-elang-stable/mataelang-platform/wiki/1.-Time-Zone-and-NTP-_1.1)
+1. [Time Zone and NTP](/mata-elang-stable/mataelang-platform/wiki/time-zone-and-ntp) 
 
 #### Sensor
 
-2. [Snort 1.1](/mata-elang-stable/mataelang-platform/wiki/2.-snort-_1.1)
+2. [Snort](/mata-elang-stable/mataelang-platform/wiki/snort)
 
 #### Defense Center
 
-3. [Mosquitto 1.1](/mata-elang-stable/mataelang-platform/wiki/3.-mosquitto-_1.1)
-4. [Hadoop 1.1](/mata-elang-stable/mataelang-platform/wiki/4.-hadoop-_1.1)
-5. [Kafka 1.1](/mata-elang-stable/mataelang-platform/wiki/5.-kafka-_1.1)
-6. [Spark 1.1](/mata-elang-stable/mataElang-platform/wiki/6.-Spark-&-Kaspacore-_1.1)
-7. [OpenSearch 1.1](/mata-elang-stable/mataElang-platform/wiki/7.-OpenSearch-_1.1)
-8. [Zabbix 1.1](/mata-elang-stable/mataelang-platform/wiki/8.-zabbix-_1.1)
+3. [Mosquitto](/mata-elang-stable/mataelang-platform/wiki/mosquitto)
+4. [Hadoop](/mata-elang-stable/mataelang-platform/wiki/hadoop)
+5. [Kafka](/mata-elang-stable/mataelang-platform/wiki/kafka)
+6. [Spark & KaspaCore](/mata-elang-stable/mataelang-platform/wiki/spark-&-kaspacore)
+7. [OpenSearch](/mata-elang-stable/mataelang-platform/wiki/opensearch)
+8. [Zabbix](/mata-elang-stable/mataelang-platform/wiki/zabbix)
 
-## Configurations
+#### Configurations
 
-- [Configurations 1.1](/mata-elang-stable/mataelang-platform/wiki/Configurations_1.1)
+- [Configurations](/Mata-Elang-Stable/MataElang-Platform/wiki/configurations)
 
-## Others
+#### Operation and Maintenance
 
-- [Operation Procedures 1.1](/mata-elang-stable/mataelang-platform/wiki/operation-procedures_1.1)
-<!-- - [Troubleshooting](/mata-elang-stable/mataelang-platform/wiki/troubleshooting) -->
+- [Operation Procedures](/mata-elang-stable/mataelang-platform/wiki/operation-procedures)
+- [Troubleshooting](/mata-elang-stable/mataelang-platform/wiki/troubleshooting)
+- [OpenSearch User Management](/mata-elang-stable/MataElang-Platform/wiki/OpenSearch-User-Account-Management)
 
-## IP Addresses assignments in this wiki
+#### Offline Installation
 
-| Service | IP Address |
-| --- | :---: |
-| Snort             | 172.16.2.10 (Defense center side) <br /> 0.0.0.0 (Monitored network side) |
-| Mosquitto         | 172.16.2.30  |
-| Kafka             | 172.16.2.40  |
-| Spark<br />Hadoop | 172.16.2.50  |
-| OpenSearch        | 172.16.2.60  |
-| Zabbix            | 172.16.2.110 |
+- [Offline Installation](/mata-elang-stable/mataelang-platform/wiki/offline-installation)
+- [How to make offline installation media](/mata-elang-stable/mataelang-platform/wiki/how-to-make-offline-installation-media)
