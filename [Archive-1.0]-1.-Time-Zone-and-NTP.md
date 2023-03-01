@@ -1,4 +1,4 @@
-[Back to HOME](/mata-elang-stable/mataelang-platform/wiki/%5barchive-1.0%5d-1.-time-zone-and-ntp)
+[Back to HOME](/mata-elang-stable/mataelang-platform/wiki/%5barchive-1.0%5d-0.-home)
 
 - [Time Synchronization](#time-synchronization)
 - [Setup NTP Clients](#setup-ntp-client)
