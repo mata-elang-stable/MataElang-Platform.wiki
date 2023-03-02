@@ -23,7 +23,7 @@
 
 ✅ Ubuntu 20.04 LTS installed and updated with the following command.
 
-```
+```console
 sudo apt update && sudo apt -y upgrade
 ```
 
@@ -31,13 +31,13 @@ sudo apt update && sudo apt -y upgrade
 
 ✅ Docker 20.10 or later installed with the following command.
 
-```
+```console
 sudo apt -y install docker.io
 ```
 
 ✅ Docker Compose 2.13 or later installed with the following command.
 
-```
+```console
 sudo curl -L "https://github.com/docker/compose/releases/download/v2.13.0/docker-compose-$(uname -s)-$(uname -m)"\
  -o /usr/bin/docker-compose && sudo chmod +x /usr/bin/docker-compose
 ```
@@ -47,14 +47,14 @@ sudo curl -L "https://github.com/docker/compose/releases/download/v2.13.0/docker
 
 ▶️ Edit `sysctl.conf` to increase max virtual memory areas.
 
-```
+```console
 sudo nano /etc/sysctl.conf
 ```
 
 <details open><summary>Configuration</summary>
 <p>
 
-```
+```config:sysctl.conf
 ### Append to the end of the file.
 vm.max_map_count=262144
 ```
@@ -64,13 +64,13 @@ vm.max_map_count=262144
 
 ▶️ Reload the kernel parameters.
 
-```
+```console
 sudo sysctl -p
 ```
 
 ✅ Check the max virtual memory areas.
 
-```
+```console
 cat /proc/sys/vm/max_map_count
 ```
 
@@ -91,13 +91,13 @@ cat /proc/sys/vm/max_map_count
 
 ▶️ Clone [Mata-Elang-Stable/opensearch-asset](https://github.com/mata-elang-stable/opensearch-asset) from GitHub to your server.
 
-```
+```console
 git clone https://github.com/mata-elang-stable/opensearch-asset.git ~/opensearch
 ```
 
 ▶️ Configure `pipeline.conf`.
 
-```
+```console
 sudo nano ~/opensearch/pipeline.conf
 ```
 
@@ -108,7 +108,7 @@ sudo nano ~/opensearch/pipeline.conf
 
 🔑 Set `output.opensearch.user` and `password` for the initial Dashboard user.
 
-```
+```config:pipeline.conf
 input {
   kafka {
     bootstrap_servers => "172.17.0.1:9093"
@@ -130,13 +130,13 @@ output {
 
 ▶️ Start OpenSearch service.
 
-```
+```console
 sudo docker-compose -f ~/opensearch/docker-compose.yaml up -d
 ```
 
 ✅ Confirm the containers are running.
 
-```
+```console
 sudo docker-compose -f ~/opensearch/docker-compose.yaml ps -a
 ```
 
@@ -193,7 +193,7 @@ opensearch-node2        "./opensearch-docker…"   opensearch-node2        runni
 
 ✅ Show service status
 
-```
+```console
 sudo docker-compose -f ~/opensearch/docker-compose.yaml ps -a
 ```
 
@@ -213,25 +213,25 @@ opensearch-node2        "./opensearch-docker…"   opensearch-node2        runni
 
 ✅ Start services
 
-```
+```console
 sudo docker-compose -f ~/opensearch/docker-compose.yaml up -d
 ```
 
 ✅ Stop services (and remove containers)
 
-```
+```console
 sudo docker-compose -f ~/opensearch/docker-compose.yaml down
 ```
 
 ✅ Stop services (and keep containers)
 
-```
+```console
 sudo docker-compose -f ~/opensearch/docker-compose.yaml stop
 ```
 
 ✅ Restart services
 
-```
+```console
 sudo docker-compose -f ~/opensearch/docker-compose.yaml restart
 ```
 
@@ -239,7 +239,7 @@ sudo docker-compose -f ~/opensearch/docker-compose.yaml restart
 
 ✅ Show index list.
 
-```
+```console
 curl -u admin:admin -k -X GET https://localhost:9200/_cat/indices?v
 curl -u admin:admin -k -X GET https://localhost:9200/_cat/indices/event-all-10s-*?v
 curl -u admin:admin -k -X GET https://localhost:9200/_cat/indices/event-all-10s-2023.01.1*?v
@@ -247,14 +247,14 @@ curl -u admin:admin -k -X GET https://localhost:9200/_cat/indices/event-all-10s-
 
 ✅ Show the number of objects in the index.
 
-```
+```console
 curl -u admin:admin -k -X GET https://localhost:9200/_cat/count/event-all-10s-*?v
 curl -u admin:admin -k -X GET https://localhost:9200/_cat/count/event-all-10s-2023.01.20?v
 ```
 
 ✅ Query OpenSearch data.
 
-```
+```console
 curl -u admin:admin -k -X GET https://localhost:9200/event-all-10s-*/_search?pretty\
  -H 'Content-Type: application/json' -d'
 {
@@ -289,7 +289,7 @@ curl -u admin:admin -k -X GET https://localhost:9200/event-all-10s-*/_search?pre
 - Please prepare another host to backup date.
 - Full backup is NOT recommended. Specify the target date of backup and start it.
 
-```
+```console
 # update packages and install elasticdump
 sudo apt update && sudo apt -y upgrade
 sudo apt -y install nodejs npm
@@ -304,7 +304,7 @@ NODE_TLS_REJECT_UNAUTHORIZED=0 elasticdump\
  --input=https://admin:admin@<IP_OF_OPENSEARCH>:9200/event-all-10s-2023.02.01\
  --output=/home/ubuntu/backup/event-all-10s-2023.02.01.json --type=data
 ```
-```
+```console
 # Restore mapping and data
 NODE_TLS_REJECT_UNAUTHORIZED=0 elasticdump\
  --input=/home/ubuntu/backup/event-all-10s-2023.02.01-mapping.json\
@@ -317,7 +317,7 @@ NODE_TLS_REJECT_UNAUTHORIZED=0 elasticdump\
 
 ✅ Delete OpenSearch data.
 
-```
+```console
 # Delete data of January 2023
 curl -u admin:admin -k -X DELETE https://localhost:9200/event-all-10s-2023.01.*
 
@@ -338,19 +338,19 @@ curl -u admin:admin -k -X POST https://localhost:9200/event-all-10s-*/_delete_by
 
 ✅ Show environment variables
 
-```
+```console
 sudo docker inspect --format='{{range .Config.Env}}{{println .}}{{end}}' opensearch-node1
 ```
-```
+```console
 sudo docker inspect --format='{{range .Config.Env}}{{println .}}{{end}}' opensearch-dashboards
 ```
-```
+```console
 sudo docker inspect --format='{{range .Config.Env}}{{println .}}{{end}}' opensearch-logstash
 ```
 
 ✅ Show the loaded configurations
 
-```
+```console
 sudo docker-compose -f ~/opensearch/docker-compose.yaml exec opensearch-logstash\
  cat /usr/share/logstash/config/pipeline.conf
 ```
@@ -359,16 +359,16 @@ sudo docker-compose -f ~/opensearch/docker-compose.yaml exec opensearch-logstash
 
 ✅ Show OpenSearch log
 
-```
+```console
 sudo docker-compose -f ~/opensearch/docker-compose.yaml logs opensearch-node1
 ```
-```
+```console
 sudo docker-compose -f ~/opensearch/docker-compose.yaml logs opensearch-node2
 ```
-```
+```console
 sudo docker-compose -f ~/opensearch/docker-compose.yaml logs opensearch-dashboards
 ```
-```
+```console
 sudo docker-compose -f ~/opensearch/docker-compose.yaml logs opensearch-logstash
 ```
 
@@ -376,31 +376,31 @@ sudo docker-compose -f ~/opensearch/docker-compose.yaml logs opensearch-logstash
 
 ✅ Show OpenSearch version
 
-```
+```console
 curl -ku admin:admin https://localhost:9200/
 ```
 
 ✅ Show Logstash version
 
-```
+```console
 sudo docker-compose -f ~/opensearch/docker-compose.yaml exec opensearch-logstash logstash --version
 ```
 
 ✅ Show Docker version
 
-```
+```console
 sudo docker version
 ```
 
 ✅ Show Docker Compose version
 
-```
+```console
 docker-compose version
 ```
 
 ✅ Show OS version
 
-```
+```console
 cat /etc/os-release
 ```
 
