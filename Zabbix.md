@@ -26,7 +26,7 @@
 
 ✅ Ubuntu 20.04 LTS installed and updated with the following command.
 
-```
+```console
 sudo apt update && sudo apt -y upgrade
 ```
 
@@ -34,13 +34,13 @@ sudo apt update && sudo apt -y upgrade
 
 ✅ Docker 20.10 or later installed with the following command.
 
-```
+```console
 sudo apt -y install docker.io
 ```
 
 ✅ Docker Compose 2.13 or later installed with the following command.
 
-```
+```console
 sudo curl -L "https://github.com/docker/compose/releases/download/v2.13.0/docker-compose-$(uname -s)-$(uname -m)"\
  -o /usr/bin/docker-compose && sudo chmod +x /usr/bin/docker-compose
 ```
@@ -52,7 +52,7 @@ sudo curl -L "https://github.com/docker/compose/releases/download/v2.13.0/docker
 
 ▶️ Clone [Mata-Elang-Stable/zabbix-asset](https://github.com/mata-elang-stable/zabbix-asset.git) from GitHub to your server.
 
-```
+```console
 git clone https://github.com/mata-elang-stable/zabbix-asset.git ~/zabbix
 ```
 
@@ -60,13 +60,13 @@ git clone https://github.com/mata-elang-stable/zabbix-asset.git ~/zabbix
 
 ▶️ Edit `.MYSQL_ROOT_PASSWORD` to change the MySQL root password before initial setup.
 
-```
+```console
 nano ~/zabbix/env_vars/.MYSQL_ROOT_PASSWORD
 ```
 
 ▶️ Edit `.MYSQL_PASSWORD` to change the MySQL zabbix password before initial setup.
 
-```
+```console
 nano ~/zabbix/env_vars/.MYSQL_PASSWORD
 ```
 
@@ -74,13 +74,13 @@ nano ~/zabbix/env_vars/.MYSQL_PASSWORD
 
 ▶️ Start the Zabbix Server.
 
-```
+```console
 sudo docker-compose -f ~/zabbix/docker-compose.yaml up -d
 ```
 
 ✅ Confirm the containers are running.
 
-```
+```console
 sudo docker-compose -f ~/zabbix/docker-compose.yaml ps -a
 ```
 
@@ -105,17 +105,17 @@ zabbix-zabbix-web-nginx-mysql-1   "docker-entrypoint.sh"   zabbix-web-nginx-mysq
 
 ▶️ Download the package.
 
-```
+```console
 wget -P ~/zabbix https://repo.zabbix.com/zabbix/6.2/ubuntu/pool/main/z/zabbix-release/zabbix-release_6.2-4%2Bubuntu20.04_all.deb
 ```
 
 ▶️ Install the agent service.
 
-```
+```console
 sudo dpkg -i ~/zabbix/zabbix-release_6.2-4+ubuntu20.04_all.deb
 ```
 
-```
+```console
 sudo apt update && sudo apt -y install zabbix-agent
 ```
 
@@ -123,7 +123,7 @@ sudo apt update && sudo apt -y install zabbix-agent
 
 ▶️ Edit `zabbix_agentd.conf` to configure the agent.
 
-```
+```console
 sudo nano /etc/zabbix/zabbix_agentd.conf
 ```
 
@@ -136,7 +136,7 @@ sudo nano /etc/zabbix/zabbix_agentd.conf
 
 🔑 Set a hostname you like for the Zabbix agent to `HOSTNAME_OF_AGENT`. It's recommended to name differently for each agent to identify easily.
 
-```
+```config:zabbix_agentd.conf
 ### Line 117: Set the IP or DNS names of the Zabbix server
 #Server=127.0.0.1
 Server=<ZABBIX_SERVER_IP_OR_NAME (e.g. 172.16.2.110)>,172.16.238.0/24
@@ -153,19 +153,19 @@ Hostname=<HOSTNAME_OF_AGENT (e.g. zabbix)>
 
 ▶️ Enable service auto-start.
 
-```
+```console
 sudo systemctl enable zabbix-agent
 ```
 
 ▶️ Restart the agent service.
 
-```
+```console
 sudo systemctl restart zabbix-agent
 ```
 
 ✅ Confirm the agent service is active.
 
-```
+```console
 systemctl status zabbix-agent
 ```
 
@@ -265,7 +265,7 @@ systemctl status zabbix-agent
 
 ✅ Show service status
 
-```
+```console
 sudo docker-compose -f ~/zabbix/docker-compose.yaml ps -a
 ```
 
@@ -285,25 +285,25 @@ zabbix-zabbix-web-nginx-mysql-1   "docker-entrypoint.sh"   zabbix-web-nginx-mysq
 
 ✅ Start services
 
-```
+```console
 sudo docker-compose -f ~/zabbix/docker-compose.yaml up -d
 ```
 
 ✅ Stop services (and remove containers)
 
-```
+```console
 sudo docker-compose -f ~/zabbix/docker-compose.yaml down
 ```
 
 ✅ Stop services (and keep containers)
 
-```
+```console
 sudo docker-compose -f ~/zabbix/docker-compose.yaml stop
 ```
 
 ✅ Restart services
 
-```
+```console
 sudo docker-compose -f ~/zabbix/docker-compose.yaml restart
 ```
 
@@ -311,7 +311,7 @@ sudo docker-compose -f ~/zabbix/docker-compose.yaml restart
 
 ✅ Show agent status
 
-```
+```console
 systemctl status zabbix-agent
 ```
 
@@ -329,19 +329,19 @@ systemctl status zabbix-agent
 
 ✅ Start agent
 
-```
+```console
 sudo systemctl start zabbix-agent
 ```
 
 ✅ Stop agent
 
-```
+```console
 sudo systemctl stop zabbix-agent
 ```
 
 ✅ Restart agent
 
-```
+```console
 sudo systemctl restart zabbix-agent
 ```
 
@@ -349,16 +349,16 @@ sudo systemctl restart zabbix-agent
 
 ✅ Login to MySQL
 
-```
+```console
 sudo docker-compose -f ~/zabbix/docker-compose.yaml exec mysql-server mysql -u zabbix -p
 ```
-```
+```console
 sudo docker-compose -f ~/zabbix/docker-compose.yaml exec mysql-server mysql -u root -p
 ```
 
 ✅ Clean up the Zabbix server installation including MySQL database.
 
-```
+```console
 sudo docker ps -a
 sudo docker images -a
 sudo docker network ls
@@ -372,13 +372,13 @@ sudo rm -rf ~/zabbix/zbx_env
 
 ✅ Show environment variables
 
-```
+```console
 sudo docker inspect --format='{{range .Config.Env}}{{println .}}{{end}}' zabbix-zabbix-server-1
 ```
-```
+```console
 sudo docker inspect --format='{{range .Config.Env}}{{println .}}{{end}}' zabbix-zabbix-web-nginx-mysql-1
 ```
-```
+```console
 sudo docker inspect --format='{{range .Config.Env}}{{println .}}{{end}}' zabbix-mysql-server-1
 ```
 
@@ -386,19 +386,19 @@ sudo docker inspect --format='{{range .Config.Env}}{{println .}}{{end}}' zabbix-
 
 ✅ Show Zabbix Server log
 
-```
+```console
 sudo docker-compose -f ~/zabbix/docker-compose.yaml logs zabbix-server
 ```
-```
+```console
 sudo docker-compose -f ~/zabbix/docker-compose.yaml logs zabbix-web-nginx-mysql
 ```
-```
+```console
 sudo docker-compose -f ~/zabbix/docker-compose.yaml logs mysql-server
 ```
 
 ✅ Show Zabbix Agent log
 
-```
+```console
 cat /var/log/zabbix/zabbix_agentd.log
 ```
 
@@ -406,43 +406,43 @@ cat /var/log/zabbix/zabbix_agentd.log
 
 ✅ Show Zabbix Server version
 
-```
+```console
 sudo docker-compose -f ~/zabbix/docker-compose.yaml exec zabbix-server zabbix_server -V
 ```
 
 ✅ Show nginx version
 
-```
+```console
 sudo docker-compose -f ~/zabbix/docker-compose.yaml exec zabbix-web-nginx-mysql nginx -v
 ```
 
 ✅ Show MySQL version
 
-```
+```console
 sudo docker-compose -f ~/zabbix/docker-compose.yaml exec mysql-server mysql --version
 ```
 
 ✅ Show Zabbix Agent version
 
-```
+```console
 zabbix_agentd --version
 ```
 
 ✅ Show Docker version
 
-```
+```console
 sudo docker version
 ```
 
 ✅ Show Docker Compose version
 
-```
+```console
 docker-compose version
 ```
 
 ✅ Show OS version
 
-```
+```console
 cat /etc/os-release
 ```
 
