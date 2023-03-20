@@ -22,7 +22,7 @@
 
 ✅ Ubuntu 20.04 LTS installed and updated with the following command.
 
-```
+```console
 sudo apt update && sudo apt -y upgrade
 ```
 
@@ -30,13 +30,13 @@ sudo apt update && sudo apt -y upgrade
 
 ✅ Docker 20.10 or later installed with the following command.
 
-```
+```console
 sudo apt -y install docker.io
 ```
 
 ✅ Docker Compose 2.13 or later installed with the following command.
 
-```
+```console
 sudo curl -L "https://github.com/docker/compose/releases/download/v2.13.0/docker-compose-$(uname -s)-$(uname -m)"\
  -o /usr/bin/docker-compose && sudo chmod +x /usr/bin/docker-compose
 ```
@@ -48,13 +48,13 @@ sudo curl -L "https://github.com/docker/compose/releases/download/v2.13.0/docker
 
 ▶️ Clone [Mata-Elang-Stable/kafka-asset](https://github.com/mata-elang-stable/kafka-asset.git) from GitHub to your server.
 
-```
+```console
 git clone https://github.com/mata-elang-stable/kafka-asset.git ~/kafka
 ```
 
 ▶️ Configure `docker-compose.yaml`.
 
-```
+```console
 sudo nano ~/kafka/docker-compose.yaml
 ```
 
@@ -102,13 +102,13 @@ services:
 
 ❗ The MQTT service must be started before running the sensor service.
 
-```
+```console
 sudo docker-compose -f ~/kafka/docker-compose.yaml up -d
 ```
 
 ✅ Confirm the containers are running.
 
-```
+```console
 sudo docker-compose -f ~/kafka/docker-compose.yaml ps -a
 ```
 
@@ -151,7 +151,7 @@ mqtt-source         "/app/me-mqtt-source…"   mqtt-source         running
 
 ✅ Show service status
 
-```
+```console
 sudo docker-compose -f ~/kafka/docker-compose.yaml ps -a
 ```
 
@@ -171,25 +171,25 @@ mqtt-source         "/app/me-mqtt-source…"   mqtt-source         running
 
 ✅ Start services
 
-```
+```console
 sudo docker-compose -f ~/kafka/docker-compose.yaml up -d
 ```
 
 ✅ Stop services (and remove containers)
 
-```
+```console
 sudo docker-compose -f ~/kafka/docker-compose.yaml down
 ```
 
 ✅ Stop services (and keep containers)
 
-```
+```console
 sudo docker-compose -f ~/kafka/docker-compose.yaml stop
 ```
 
 ✅ Restart services
 
-```
+```console
 sudo docker-compose -f ~/kafka/docker-compose.yaml restart
 ```
 
@@ -199,7 +199,7 @@ sudo docker-compose -f ~/kafka/docker-compose.yaml restart
 
 - Please prepare another host to build the image.
 
-```
+```console
 # update packages and install docker
 sudo apt update && sudo apt -y upgrade
 sudo apt -y install docker.io
@@ -228,16 +228,16 @@ sudo docker push <REPOSITORY>/<IMAGE>[:TAG]
 
 ✅ Show environment variables
 
-```
+```console
 sudo docker inspect --format='{{range .Config.Env}}{{println .}}{{end}}' kafka-kafka-1
 ```
-```
+```console
 sudo docker inspect --format='{{range .Config.Env}}{{println .}}{{end}}' mqtt-source
 ```
-```
+```console
 sudo docker inspect --format='{{range .Config.Env}}{{println .}}{{end}}' kafka-zookeeper-1
 ```
-```
+```console
 sudo docker inspect --format='{{range .Config.Env}}{{println .}}{{end}}' control-center
 ```
 
@@ -245,16 +245,16 @@ sudo docker inspect --format='{{range .Config.Env}}{{println .}}{{end}}' control
 
 ✅ Show Kafka log
 
-```
+```console
 sudo docker-compose -f ~/kafka/docker-compose.yaml logs kafka
 ```
-```
+```console
 sudo docker-compose -f ~/kafka/docker-compose.yaml logs mqtt-source
 ```
-```
+```console
 sudo docker-compose -f ~/kafka/docker-compose.yaml logs zookeeper
 ```
-```
+```console
 sudo docker-compose -f ~/kafka/docker-compose.yaml logs control-center
 ```
 
@@ -262,25 +262,25 @@ sudo docker-compose -f ~/kafka/docker-compose.yaml logs control-center
 
 ✅ Show Kafka version
 
-```
+```console
 sudo docker-compose -f ~/kafka/docker-compose.yaml exec kafka /bin/kafka-configs --version
 ```
 
 ✅ Show Docker version
 
-```
+```console
 sudo docker version
 ```
 
 ✅ Show Docker Compose version
 
-```
+```console
 docker-compose version
 ```
 
 ✅ Show OS version
 
-```
+```console
 cat /etc/os-release
 ```
 
