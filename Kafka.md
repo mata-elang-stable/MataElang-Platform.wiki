@@ -67,7 +67,7 @@ sudo nano ~/kafka/docker-compose.yaml
 
 🔑 Set `MQTT_USERNAME` and `MQTT_PASSWORD` in `services.mqtt-source.environment` for MQTT authentication. (e.g. `mataelang` / `mataelang`)
 
-```
+```config:docker-compose.yaml
 services:
   mqtt-source:
     environment:
