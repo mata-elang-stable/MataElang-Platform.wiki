@@ -33,7 +33,7 @@
 
 - [Start/Shutdown Procedures](/mata-elang-stable/mataelang-platform/wiki/operation-procedures)
 - [User Management](/mata-elang-stable/MataElang-Platform/wiki/User-Management)
-  - [OpenSearch User Management](/mata-elang-stable/MataElang-Platform/wiki/OpenSearch-User-Account-Management)
+  - [OpenSearch](/mata-elang-stable/MataElang-Platform/wiki/OpenSearch-User-Account-Management)
   - [Mosquitto: Change Username and Password](/mata-elang-stable/mataelang-platform/wiki/mosquitto#change-username-and-password)
 - [Sensor Management](/mata-elang-stable/MataElang-Platform/wiki/Sensor-Management)
 - [Backup](/mata-elang-stable/mataelang-docs/blob/main/BACKUP.md)
