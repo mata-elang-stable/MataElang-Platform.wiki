@@ -30,17 +30,17 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 7. [OpenSearch](/mata-elang-stable/mataelang-platform/wiki/opensearch)
 8. [Zabbix](/mata-elang-stable/mataelang-platform/wiki/zabbix)
 
-#### Configurations
+## Configurations
 
 - [Configurations](/Mata-Elang-Stable/MataElang-Platform/wiki/configurations)
 
-#### Operation and Maintenance
+## Operation and Maintenance
 
 - [Operation Procedures](/mata-elang-stable/mataelang-platform/wiki/operation-procedures)
 - [Troubleshooting](/mata-elang-stable/mataelang-platform/wiki/troubleshooting)
 - [OpenSearch User Management](/mata-elang-stable/MataElang-Platform/wiki/OpenSearch-User-Account-Management)
 
-#### Offline Installation
+## Offline Installation
 
 - [Offline Installation](/mata-elang-stable/mataelang-platform/wiki/offline-installation)
 - [How to make offline installation media](/mata-elang-stable/mataelang-platform/wiki/how-to-make-offline-installation-media)
