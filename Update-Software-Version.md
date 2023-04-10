@@ -1,4 +1,4 @@
-- [GeoLite2]()
+- [GeoLite2](https://github.com/mata-elang-stable/MataElang-Platform/wiki/Update-Software-Version#geolite2)
 
 ## GeoLite2
 Download the latest GeoLite2 database and upload it to your server via PC.
