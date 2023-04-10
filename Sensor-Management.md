@@ -1,0 +1,3 @@
+- [Update sensor rule](/mata-elang-stable/sensor-snort#configure-snort-rule-auto-update-optional)
+- [Capture sensor log and change log limit size](/mata-elang-stable/sensor-snort#get-pcap-files)
+- [Security consideration](/mata-elang-stable/MataElang-Platform/wiki/Snort#warning-warning-warning)
