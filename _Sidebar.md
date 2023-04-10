@@ -31,7 +31,7 @@
 
 ## Operation and Maintenance
 
-- [Operation Procedures](/mata-elang-stable/mataelang-platform/wiki/operation-procedures)
+- [Start/Shutdown Procedures](/mata-elang-stable/mataelang-platform/wiki/operation-procedures)
 - [Troubleshooting](/mata-elang-stable/mataelang-platform/wiki/troubleshooting)
 - [User Management](/mata-elang-stable/MataElang-Platform/wiki/User-Management)
   - [OpenSearch User Management](/mata-elang-stable/MataElang-Platform/wiki/OpenSearch-User-Account-Management)
