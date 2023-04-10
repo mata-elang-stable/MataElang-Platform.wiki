@@ -230,6 +230,9 @@ docker-compose version
 cat /etc/os-release
 ```
 
+</p>
+</details>
+
 ### Change Username and Password
 > **Warning**<br>
 > Remember to change the username and password in snort-parser and mqtt-source and restart them!
@@ -248,9 +251,6 @@ Restart mosquitto service with the following command
 ```
 sudo docker compose up -d
 ```
-
-</p>
-</details>
 
 ## 
 
