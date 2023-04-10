@@ -391,7 +391,7 @@ hdfs dfs -put ~/kaspacore.jar hdfs://localhost:9000/user/ubuntu/kaspacore/files/
 
 ✅ Replace GeoLite2 database
 
-https://github.com/mata-elang-stable/MataElang-Platform/wiki/Update-Software-Version#geolite2
+Refer to https://github.com/mata-elang-stable/MataElang-Platform/wiki/Update-Software-Version#geolite2
 
 ### Version Commands
 
