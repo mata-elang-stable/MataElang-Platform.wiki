@@ -35,7 +35,7 @@
 - [Troubleshooting](/mata-elang-stable/mataelang-platform/wiki/troubleshooting)
 - [User Management](/mata-elang-stable/MataElang-Platform/wiki/User-Management)
   - [OpenSearch User Management](/mata-elang-stable/MataElang-Platform/wiki/OpenSearch-User-Account-Management)
-  - [Mosquitto](/mata-elang-stable/mataelang-platform/wiki/mosquitto#change-username-and-password)
+  - [Mosquitto: Change username and password](/mata-elang-stable/mataelang-platform/wiki/mosquitto#change-username-and-password)
 
 ## Offline Installation
 
