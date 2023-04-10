@@ -37,6 +37,8 @@
   - [OpenSearch User Management](/mata-elang-stable/MataElang-Platform/wiki/OpenSearch-User-Account-Management)
   - [Mosquitto: Change username and password](/mata-elang-stable/mataelang-platform/wiki/mosquitto#change-username-and-password)
 - [Sensor Management](/mata-elang-stable/MataElang-Platform/wiki/Sensor-Management)
+- [Backup](/mata-elang-stable/mataelang-docs/blob/main/BACKUP.md)
+- [Update software version]()
 
 ## Offline Installation
 
