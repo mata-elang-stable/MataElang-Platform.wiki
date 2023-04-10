@@ -2,6 +2,7 @@
 
 ## GeoLite2
 Download the latest GeoLite2 database and upload it to your server via PC.
+
 (Refer to https://github.com/mata-elang-stable/mataelang-platform/wiki/hadoop#2-download-geolite2)
 
 ```
