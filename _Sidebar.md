@@ -33,8 +33,9 @@
 
 - [Operation Procedures](/mata-elang-stable/mataelang-platform/wiki/operation-procedures)
 - [Troubleshooting](/mata-elang-stable/mataelang-platform/wiki/troubleshooting)
-- [User Management](https://github.com/mata-elang-stable/MataElang-Platform/wiki/User-Management)
+- [User Management](/mata-elang-stable/MataElang-Platform/wiki/User-Management)
   - [OpenSearch User Management](/mata-elang-stable/MataElang-Platform/wiki/OpenSearch-User-Account-Management)
+  - [Mosquitto](/mata-elang-stable/mataelang-platform/wiki/mosquitto#change-username-and-password)
 
 ## Offline Installation
 
