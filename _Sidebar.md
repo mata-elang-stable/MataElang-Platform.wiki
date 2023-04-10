@@ -33,7 +33,8 @@
 
 - [Operation Procedures](/mata-elang-stable/mataelang-platform/wiki/operation-procedures)
 - [Troubleshooting](/mata-elang-stable/mataelang-platform/wiki/troubleshooting)
-- [OpenSearch User Management](/mata-elang-stable/MataElang-Platform/wiki/OpenSearch-User-Account-Management)
+- [User Management](https://github.com/mata-elang-stable/MataElang-Platform/wiki/User-Management)
+  - [OpenSearch User Management](/mata-elang-stable/MataElang-Platform/wiki/OpenSearch-User-Account-Management)
 
 ## Offline Installation
 
