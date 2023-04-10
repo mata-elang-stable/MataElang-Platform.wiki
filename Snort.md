@@ -44,7 +44,8 @@ sudo apt -y install docker.io
 sudo curl -L "https://github.com/docker/compose/releases/download/v2.13.0/docker-compose-$(uname -s)-$(uname -m)"\
  -o /usr/bin/docker-compose && sudo chmod +x /usr/bin/docker-compose
 ```
-> :warning: **Warning** :warning:
+
+### :warning: **Warning** :warning:
 > 
 > Docker networking system is capaple of bypassing system Firewall (UFW).
 > 
