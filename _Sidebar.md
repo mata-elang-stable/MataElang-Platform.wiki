@@ -35,7 +35,10 @@
 - User Management
   - [Mosquitto](/mata-elang-stable/mataelang-platform/wiki/mosquitto#change-username-and-password)
   - [OpenSearch](/mata-elang-stable/MataElang-Platform/wiki/OpenSearch-User-Account-Management)
-- [Sensor Management](/mata-elang-stable/MataElang-Platform/wiki/Sensor-Management)
+- Sensor Management
+  - [Update Sensor Rule](/mata-elang-stable/sensor-snort#configure-snort-rule-auto-update-optional)
+  - [Capture Sensor Log and Change Log Limit Size](/mata-elang-stable/sensor-snort#get-pcap-files)
+  - [Security Consideration](/mata-elang-stable/MataElang-Platform/wiki/Snort#warning-warning-warning)
 - [Backup](/mata-elang-stable/mataelang-docs/blob/main/BACKUP.md)
 - [Update Software Version](/mata-elang-stable/MataElang-Platform/wiki/Update-Software-Version)
 - [Troubleshooting](/mata-elang-stable/mataelang-platform/wiki/troubleshooting)
