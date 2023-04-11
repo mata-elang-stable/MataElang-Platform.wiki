@@ -40,7 +40,10 @@ Here, as an example, we will show you how to set up the Mata Elang Platform.
 - User Management
   - [Mosquitto](/mata-elang-stable/mataelang-platform/wiki/mosquitto#change-username-and-password)
   - [OpenSearch](/mata-elang-stable/MataElang-Platform/wiki/OpenSearch-User-Account-Management)
-- [Sensor Management](/mata-elang-stable/MataElang-Platform/wiki/Sensor-Management)
+- Sensor Management
+  - [Update sensor rule](/mata-elang-stable/sensor-snort#configure-snort-rule-auto-update-optional)
+  - [Capture sensor log and change log limit size](/mata-elang-stable/sensor-snort#get-pcap-files)
+  - [Security consideration](/mata-elang-stable/MataElang-Platform/wiki/Snort#warning-warning-warning)
 - [Backup](/mata-elang-stable/mataelang-docs/blob/main/BACKUP.md)
 - [Update Software Version](/mata-elang-stable/MataElang-Platform/wiki/Update-Software-Version)
 - [Troubleshooting](/mata-elang-stable/mataelang-platform/wiki/troubleshooting)
