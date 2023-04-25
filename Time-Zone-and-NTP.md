@@ -69,7 +69,7 @@ sudo nano /etc/systemd/timesyncd.conf
 
 🔑 If the network is closed, specify the local NTP server here.
 
-```
+```config:timesyncd.conf
 #NTP=
 NTP=0.id.pool.ntp.org
 ```
@@ -198,7 +198,7 @@ sudo nano /etc/ntp.conf
 
 🔑 Set the network address for the Defence Center network to `YOUR_NETWORK_ADDRESS` and `YOUR_NETMASK`.
 
-```
+```config:ntp.conf
 ### Line 21-24: Comment out the default NTP servers.
 #pool 0.ubuntu.pool.ntp.org iburst
 #pool 1.ubuntu.pool.ntp.org iburst
