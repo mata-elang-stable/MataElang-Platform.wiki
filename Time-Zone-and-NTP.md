@@ -40,13 +40,13 @@ As for the time zone, this document assumes that you use **"Asia/Jakarta"** time
 
 - To see a list of time zones, use `timedatectl list-timezones` command.
 
-```
+```console
 sudo timedatectl set-timezone Asia/Jakarta
 ```
 
 ▶️ RTC (Real Time Clock) is set to UTC.
 
-```
+```console
 sudo timedatectl set-local-rtc false
 ```
 
@@ -54,13 +54,13 @@ sudo timedatectl set-local-rtc false
 
 ▶️ Enable NTP client for time synchronization.
 
-```
+```console
 sudo timedatectl set-ntp true
 ```
 
 ▶️ Edit `timesyncd.conf` to specify NTP servers you use.
 
-```
+```console
 sudo nano /etc/systemd/timesyncd.conf
 ```
 
@@ -79,13 +79,13 @@ NTP=0.id.pool.ntp.org
 
 ▶️ Restart the time synchronization service.
 
-```
+```console
 sudo systemctl restart systemd-timesyncd
 ```
 
 ✅ Confirm the time synchronization service is active.
 
-```
+```console
 systemctl status systemd-timesyncd
 ```
 
@@ -105,7 +105,7 @@ systemctl status systemd-timesyncd
 
 ✅ Check time and date settings.
 
-```
+```console
 timedatectl
 ```
 
@@ -142,13 +142,13 @@ In this case, please follow the steps below. If not, skip here and go to the nex
 
 - To see a list of time zones, use `timedatectl list-timezones` command.
 
-```
+```console
 sudo timedatectl set-timezone Asia/Jakarta
 ```
 
 ▶️ RTC (Real Time Clock) is set to UTC.
 
-```
+```console
 sudo timedatectl set-local-rtc false
 ```
 
@@ -156,7 +156,7 @@ sudo timedatectl set-local-rtc false
 
 ✅ Check time and date settings.
 
-```
+```console
 timedatectl
 ```
 
@@ -180,7 +180,7 @@ System clock synchronized: yes
 
 ▶️ Install an NTP server.
 
-```
+```console
 sudo apt update && sudo apt -y upgrade
 sudo apt -y install ntp
 ```
@@ -189,7 +189,7 @@ sudo apt -y install ntp
 
 ▶️ Edit `ntp.conf` for a closed network.
 
-```
+```console
 sudo nano /etc/ntp.conf
 ```
 
@@ -223,13 +223,13 @@ fudge   127.127.1.0 stratum 10
 
 ▶️ Restart the NTP service.
 
-```
+```console
 sudo systemctl restart ntp
 ```
 
 ✅ Confirm the NTP service is active.
 
-```
+```console
 systemctl status ntp
 ```
 
@@ -247,7 +247,7 @@ systemctl status ntp
 
 ✅ Confirm the NTP server is working with its own clock.
 
-```
+```console
 ntpq -p
 ```
 
